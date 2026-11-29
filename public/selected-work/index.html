@@ -336,6 +336,32 @@ img{display:block;max-width:100%}
 .cta a{color:#fff;text-decoration:none;border-bottom:1px solid var(--hair-hi)}
 .cta a:hover{border-color:#fff}
 @media print{.tile .player,.hero .player{break-inside:avoid}}
+
+/* v2 — bigger films: tighter pad, title row, then the grid */
+.slide .pad.wide{padding:60px 72px 56px}
+.slide .pad.wide .reelhead{margin-top:20px}
+.slide .pad.wide .d2{font-size:54px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px;margin-top:auto}
+.ent{display:grid;grid-template-columns:470px 1fr;gap:28px;margin-top:auto;padding-top:22px;align-items:end}
+.ent .stack{display:flex;flex-direction:column;gap:20px}
+.ent .tall{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile .who{font-size:21px}
+/* Cover: lockup left, contents right (Anne Klein deck pattern) */
+.cov{position:absolute;inset:0;display:grid;grid-template-columns:1fr 520px;z-index:2}
+.cov-l{padding:78px 92px;display:flex;flex-direction:column}
+.cov-r{padding:78px 72px;display:flex;flex-direction:column;justify-content:center;
+  background:rgba(8,9,12,.72);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  border-left:1px solid var(--hair)}
+.lockup{font-family:var(--display);font-weight:600;font-size:108px;line-height:.95;letter-spacing:-.045em}
+.lockup .x{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--ash);margin:0 .12em}
+.toc{list-style:none;margin-top:26px}
+.toc li{border-bottom:1px solid var(--hair);transition:border-color .2s}
+.toc li:first-child{border-top:1px solid var(--hair)}
+.toc a{display:flex;align-items:baseline;gap:22px;padding:22px 0;color:var(--ash);text-decoration:none;
+  font-family:var(--display);font-weight:500;font-size:28px;letter-spacing:-.02em;transition:color .2s,padding-left .2s}
+.toc a span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--faint)}
+.toc a small{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.toc li:hover{border-bottom-color:#fff}.toc li:hover a{color:#fff;padding-left:8px}
 </style>
 </head>
 <body>
@@ -344,37 +370,43 @@ img{display:block;max-width:100%}
 
 <div class="deck" id="deck">
 
-  <!-- ══════════ 01 — COVER ══════════ -->
-  <div class="frame"><section class="slide">
-    <div class="bleed cast" style="opacity:.7"><img src="/experiential-examples/img/zootopia.jpg" alt=""></div>
-    <div class="scrim even"></div><div class="scrim top"></div><div class="scrim bottom"></div>
-    <div class="pad">
-      <div class="slate"><span class="wm">Illusia</span><span class="pill lime">NJ / NYC · Worldwide</span></div>
-      <div class="glass dense" style="margin-top:auto;padding:52px 56px 48px;max-width:1060px">
-        <p class="label" style="margin-bottom:24px;color:rgba(255,255,255,.72)">Selected work — 2026</p>
-        <h1 class="d1" style="text-wrap:normal">Premieres, activations<br><span class="serif">and builds.</span></h1>
-        <div class="rule" style="margin:36px 0 26px"></div>
-        <div class="pills">
-          <span class="pill">The Odyssey</span><span class="pill">Predator: Badlands</span><span class="pill">Play Dirty · Amazon</span>
-          <span class="pill">Jurassic World Rebirth</span><span class="pill">Hoppers</span><span class="pill">Ready or Not 2</span>
-          <span class="pill">Blade · Ryder Cup</span><span class="pill">Salesforce · AdWeek</span><span class="pill">Expedia Group</span>
-          <span class="pill">TruNorth</span><span class="pill">Hatteras</span>
+  <!-- ══════════ 01 — COVER: Illusia × <company> + contents ══════════
+       The company comes from the personal deck link (?v=token via deck-track.js)
+       or ?for=Name for a manual send. Without either it reads "Illusia". -->
+  <div class="frame" id="cover"><section class="slide">
+    <div class="bleed cast" style="opacity:.62"><img src="/experiential-examples/img/zootopia.jpg" alt=""></div>
+    <div class="scrim even"></div><div class="scrim bottom"></div>
+    <div class="cov">
+      <div class="cov-l">
+        <div class="slate"><span class="pill lime">NJ / NYC · Worldwide</span></div>
+        <div style="margin-top:auto">
+          <p class="label" style="margin-bottom:26px;color:rgba(255,255,255,.72)">Selected work — 2026</p>
+          <h1 class="lockup">Illusia<span data-company-wrap hidden><span class="x">×</span><br><span data-company></span></span></h1>
+          <p class="lede" style="margin-top:30px">Experiential recaps and enterprise films. Press play on anything.</p>
         </div>
+      </div>
+      <div class="cov-r">
+        <p class="label">Contents</p>
+        <ol class="toc">
+          <li><a href="#experiential"><span>02</span><div>Experiential recaps<small>Premieres · activations · builds</small></div></a></li>
+          <li><a href="#enterprise"><span>03</span><div>Enterprise<small>Salesforce · Expedia · Joby · TruNorth</small></div></a></li>
+          <li><a href="#contact"><span>04</span><div>Contact<small>Let's make yours</small></div></a></li>
+        </ol>
       </div>
     </div>
   </section></div>
 
-  <!-- ══════════ 02 — FEATURED: THE ODYSSEY ══════════ -->
-  <div class="frame" id="featured"><section class="slide lift">
+  <!-- ══════════ 02 — EXPERIENTIAL RECAPS ══════════ -->
+  <div class="frame" id="experiential"><section class="slide lift">
     <img class="watermark" src="/experiential-examples/logo/illusia-mark.svg" alt="">
-    <div class="pad">
-      <div class="slate"><span class="wm">Illusia</span><span class="tag">Featured film · <span class="folio">02</span></span></div>
-      <div class="hero" style="display:grid;grid-template-columns:1040px 1fr;gap:40px;margin-top:auto;align-items:end">
-        <div class="player card" id="h1" style="aspect-ratio:16/9">
+    <div class="pad wide">
+      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <span data-company></span></span></span><span class="tag">Experiential recaps · <span class="folio">02</span></span></div>
+      <div class="reelhead"><h2 class="d2">Experiential <span class="serif">recaps.</span></h2><p class="tag" style="padding-bottom:8px">Premieres · activations · builds</p></div>
+      <div class="grid3"><div class="tile"><div class="player card sm" id="e1" style="aspect-ratio:16/9">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/odyssey-poster.jpg" alt="" aria-hidden="true"><video id="h1v" playsinline preload="none" poster="/experiential-examples/img/odyssey-poster.jpg" src="/experiential-examples/img/odyssey-sizzle.mp4"></video>
-          <span class="vcap">The Odyssey · Overall sizzle</span>
-          <button class="vbig" aria-label="Play The Odyssey · Overall sizzle"><span></span></button>
+          <img class="filmposter" src="/experiential-examples/img/odyssey-poster.jpg" alt="" aria-hidden="true"><video id="e1v" playsinline preload="none" poster="/experiential-examples/img/odyssey-poster.jpg" src="/experiential-examples/img/odyssey-sizzle.mp4"></video>
+          <span class="vcap">The Odyssey · Experiential premiere · NYC</span>
+          <button class="vbig" aria-label="Play The Odyssey · Experiential premiere · NYC"><span></span></button>
           <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
           <div class="vbar">
             <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -382,30 +414,9 @@ img{display:block;max-width:100%}
             <span class="vtime">0:00</span>
           </div>
           <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div>
-        <div style="padding-bottom:6px">
-          <p class="label" style="margin-bottom:14px">New York City</p>
-          <h2 class="d2">The Odyssey</h2>
-          <p class="tag" style="margin-top:10px">Experiential premiere</p>
-          <div class="rule" style="margin:28px 0 24px"></div>
-          <div class="res">
-            <div><b>323K+</b><span>Views across social</span></div>
-            <div><b>1,700+</b><span>New followers for the client</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section></div>
-
-  <!-- ══════════ 03 — PREMIERES, ACTIVATIONS & EVENTS (16:9) ══════════ -->
-  <div class="frame" id="films"><section class="slide lift">
-    <img class="watermark" src="/experiential-examples/logo/illusia-mark.svg" alt="">
-    <div class="pad">
-      <div class="slate"><span class="wm">Illusia</span><span class="tag">Recaps and sizzles · <span class="folio">03</span></span></div>
-      <div class="reelhead"><h2 class="d2">Premieres, activations <span class="serif">and events.</span></h2><p class="tag" style="padding-bottom:10px">Press play on any film</p></div>
-      <div class="grid16"><div class="tile"><div class="player card sm" id="w1" style="aspect-ratio:16/9">
+        </div><p class="who">The Odyssey</p><p class="what">Experiential premiere · NYC</p></div><div class="tile"><div class="player card sm" id="e2" style="aspect-ratio:16/9">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/predator-poster.jpg" alt="" aria-hidden="true"><video id="w1v" playsinline preload="none" poster="/experiential-examples/img/predator-poster.jpg" src="/experiential-examples/img/predator-recap.mp4"></video>
+          <img class="filmposter" src="/experiential-examples/img/predator-poster.jpg" alt="" aria-hidden="true"><video id="e2v" playsinline preload="none" poster="/experiential-examples/img/predator-poster.jpg" src="/experiential-examples/img/predator-recap.mp4"></video>
           <span class="vcap">Predator: Badlands · Red carpet premiere · LA</span>
           <button class="vbig" aria-label="Play Predator: Badlands · Red carpet premiere · LA"><span></span></button>
           <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
@@ -415,9 +426,9 @@ img{display:block;max-width:100%}
             <span class="vtime">0:00</span>
           </div>
           <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Predator: Badlands</p><p class="what">Red carpet premiere · LA</p></div><div class="tile"><div class="player card sm" id="w2" style="aspect-ratio:16/9">
+        </div><p class="who">Predator: Badlands</p><p class="what">Red carpet premiere · LA</p></div><div class="tile"><div class="player card sm" id="e3" style="aspect-ratio:16/9">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/playdirty-poster.jpg" alt="" aria-hidden="true"><video id="w2v" playsinline preload="none" poster="/experiential-examples/img/playdirty-poster.jpg" src="/experiential-examples/img/playdirty-sizzle.mp4"></video>
+          <img class="filmposter" src="/experiential-examples/img/playdirty-poster.jpg" alt="" aria-hidden="true"><video id="e3v" playsinline preload="none" poster="/experiential-examples/img/playdirty-poster.jpg" src="/experiential-examples/img/playdirty-sizzle.mp4"></video>
           <span class="vcap">Play Dirty · Amazon launch activation · NY</span>
           <button class="vbig" aria-label="Play Play Dirty · Amazon launch activation · NY"><span></span></button>
           <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
@@ -427,9 +438,9 @@ img{display:block;max-width:100%}
             <span class="vtime">0:00</span>
           </div>
           <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Play Dirty</p><p class="what">Amazon launch activation · NY</p></div><div class="tile"><div class="player card sm" id="w3" style="aspect-ratio:16/9">
+        </div><p class="who">Play Dirty</p><p class="what">Amazon launch activation · NY</p></div><div class="tile"><div class="player card sm" id="e4" style="aspect-ratio:16/9">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/jurassic-poster.jpg" alt="" aria-hidden="true"><video id="w3v" playsinline preload="none" poster="/experiential-examples/img/jurassic-poster.jpg" src="/experiential-examples/img/jurassic-recap.mp4"></video>
+          <img class="filmposter" src="/experiential-examples/img/jurassic-poster.jpg" alt="" aria-hidden="true"><video id="e4v" playsinline preload="none" poster="/experiential-examples/img/jurassic-poster.jpg" src="/experiential-examples/img/jurassic-recap.mp4"></video>
           <span class="vcap">Jurassic World Rebirth · Overnight build · Rockefeller Center</span>
           <button class="vbig" aria-label="Play Jurassic World Rebirth · Overnight build · Rockefeller Center"><span></span></button>
           <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
@@ -439,9 +450,9 @@ img{display:block;max-width:100%}
             <span class="vtime">0:00</span>
           </div>
           <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Jurassic World Rebirth</p><p class="what">Overnight build · Rockefeller Center</p></div><div class="tile"><div class="player card sm" id="w4" style="aspect-ratio:16/9">
+        </div><p class="who">Jurassic World Rebirth</p><p class="what">Overnight build · Rockefeller Center</p></div><div class="tile"><div class="player card sm" id="e5" style="aspect-ratio:16/9">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/hoppers-poster.jpg" alt="" aria-hidden="true"><video id="w4v" playsinline preload="none" poster="/experiential-examples/img/hoppers-poster.jpg" src="/experiential-examples/img/hoppers-sizzle.mp4"></video>
+          <img class="filmposter" src="/experiential-examples/img/hoppers-poster.jpg" alt="" aria-hidden="true"><video id="e5v" playsinline preload="none" poster="/experiential-examples/img/hoppers-poster.jpg" src="/experiential-examples/img/hoppers-sizzle.mp4"></video>
           <span class="vcap">Hoppers · Multi-day activation · LA</span>
           <button class="vbig" aria-label="Play Hoppers · Multi-day activation · LA"><span></span></button>
           <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
@@ -451,11 +462,11 @@ img{display:block;max-width:100%}
             <span class="vtime">0:00</span>
           </div>
           <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Hoppers</p><p class="what">Multi-day activation · LA</p></div><div class="tile"><div class="player card sm" id="w5" style="aspect-ratio:16/9">
+        </div><p class="who">Hoppers</p><p class="what">Multi-day activation · LA</p></div><div class="tile"><div class="player card sm" id="e6" style="aspect-ratio:16/9">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/ron2-poster.jpg" alt="" aria-hidden="true"><video id="w5v" playsinline preload="none" poster="/experiential-examples/img/ron2-poster.jpg" src="/experiential-examples/img/ron2-sizzle.mp4"></video>
-          <span class="vcap">Ready or Not 2 · Custom 4D screening · LA</span>
-          <button class="vbig" aria-label="Play Ready or Not 2 · Custom 4D screening · LA"><span></span></button>
+          <img class="filmposter" src="/experiential-examples/img/ron2-bts-poster.jpg" alt="" aria-hidden="true"><video id="e6v" playsinline preload="none" poster="/experiential-examples/img/ron2-bts-poster.jpg" src="/experiential-examples/img/ron2-bts.mp4"></video>
+          <span class="vcap">Ready or Not 2 · Custom 4D screening · the build</span>
+          <button class="vbig" aria-label="Play Ready or Not 2 · Custom 4D screening · the build"><span></span></button>
           <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
           <div class="vbar">
             <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -463,33 +474,20 @@ img{display:block;max-width:100%}
             <span class="vtime">0:00</span>
           </div>
           <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Ready or Not 2</p><p class="what">Custom 4D screening · LA</p></div><div class="tile"><div class="player card sm" id="w6" style="aspect-ratio:16/9">
+        </div><p class="who">Ready or Not 2</p><p class="what">Custom 4D screening · the build</p></div></div>
+    </div>
+  </section></div>
+
+  <!-- ══════════ 03 — ENTERPRISE ══════════ -->
+  <div class="frame" id="enterprise"><section class="slide lift">
+    <img class="watermark" src="/experiential-examples/logo/illusia-mark.svg" alt="">
+    <div class="pad wide">
+      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <span data-company></span></span></span><span class="tag">Enterprise · <span class="folio">03</span></span></div>
+      <div class="reelhead"><h2 class="d2">Enterprise.</h2><p class="tag" style="padding-bottom:8px">Conferences · launches · brand activations</p></div>
+      <div class="ent">
+        <div class="stack"><div class="tile"><div class="player card sm" id="n1" style="aspect-ratio:16/9">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/ron2-bts-poster.jpg" alt="" aria-hidden="true"><video id="w6v" playsinline preload="none" poster="/experiential-examples/img/ron2-bts-poster.jpg" src="/experiential-examples/img/ron2-bts.mp4"></video>
-          <span class="vcap">Ready or Not 2 · The build film</span>
-          <button class="vbig" aria-label="Play Ready or Not 2 · The build film"><span></span></button>
-          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
-          <div class="vbar">
-            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="vtrack"><i></i></div>
-            <span class="vtime">0:00</span>
-          </div>
-          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Ready or Not 2</p><p class="what">The build film</p></div><div class="tile"><div class="player card sm" id="w7" style="aspect-ratio:16/9">
-          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/selected-work/img/trunorth-poster.jpg" alt="" aria-hidden="true"><video id="w7v" playsinline preload="none" poster="/selected-work/img/trunorth-poster.jpg" src="/selected-work/img/trunorth-recap.mp4"></video>
-          <span class="vcap">TruNorth · Creator Playbook · One Times Square</span>
-          <button class="vbig" aria-label="Play TruNorth · Creator Playbook · One Times Square"><span></span></button>
-          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
-          <div class="vbar">
-            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="vtrack"><i></i></div>
-            <span class="vtime">0:00</span>
-          </div>
-          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">TruNorth</p><p class="what">Creator Playbook · One Times Square</p></div><div class="tile"><div class="player card sm" id="w8" style="aspect-ratio:16/9">
-          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/salesforce-poster.jpg" alt="" aria-hidden="true"><video id="w8v" playsinline preload="none" poster="/experiential-examples/img/salesforce-poster.jpg" src="/experiential-examples/img/salesforce-adweek.mp4"></video>
+          <img class="filmposter" src="/experiential-examples/img/salesforce-poster.jpg" alt="" aria-hidden="true"><video id="n1v" playsinline preload="none" poster="/experiential-examples/img/salesforce-poster.jpg" src="/experiential-examples/img/salesforce-adweek.mp4"></video>
           <span class="vcap">Salesforce · AdWeek · New York</span>
           <button class="vbig" aria-label="Play Salesforce · AdWeek · New York"><span></span></button>
           <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
@@ -499,98 +497,66 @@ img{display:block;max-width:100%}
             <span class="vtime">0:00</span>
           </div>
           <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Salesforce</p><p class="what">AdWeek · New York</p></div></div>
+        </div><p class="who">Salesforce</p><p class="what">AdWeek · New York</p></div><div class="tile"><div class="player card sm" id="n2" style="aspect-ratio:16/9">
+          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
+          <img class="filmposter" src="/selected-work/img/trunorth-poster.jpg" alt="" aria-hidden="true"><video id="n2v" playsinline preload="none" poster="/selected-work/img/trunorth-poster.jpg" src="/selected-work/img/trunorth-recap.mp4"></video>
+          <span class="vcap">TruNorth · Creator Playbook · One Times Square</span>
+          <button class="vbig" aria-label="Play TruNorth · Creator Playbook · One Times Square"><span></span></button>
+          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+          <div class="vbar">
+            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="vtrack"><i></i></div>
+            <span class="vtime">0:00</span>
+          </div>
+          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
+        </div><p class="who">TruNorth</p><p class="what">Creator Playbook · One Times Square</p></div></div>
+        <div class="tall"><div class="tile"><div class="player card sm" id="n3" style="aspect-ratio:9/16">
+          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
+          <img class="filmposter" src="/experiential-examples/img/expedia-poster.jpg" alt="" aria-hidden="true"><video id="n3v" playsinline preload="none" poster="/experiential-examples/img/expedia-poster.jpg" src="/experiential-examples/img/expedia-recap.mp4"></video>
+          <span class="vcap">Expedia Group · Product launch</span>
+          <button class="vbig" aria-label="Play Expedia Group · Product launch"><span></span></button>
+          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+          <div class="vbar">
+            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="vtrack"><i></i></div>
+            <span class="vtime">0:00</span>
+          </div>
+          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
+        </div><p class="who">Expedia Group</p><p class="what">Product launch</p></div><div class="tile"><div class="player card sm" id="n4" style="aspect-ratio:9/16">
+          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
+          <img class="filmposter" src="/experiential-examples/img/blade-poster.jpg" alt="" aria-hidden="true"><video id="n4v" playsinline preload="none" poster="/experiential-examples/img/blade-poster.jpg" src="/experiential-examples/img/blade-recap.mp4"></video>
+          <span class="vcap">Blade · Joby · Ryder Cup activation</span>
+          <button class="vbig" aria-label="Play Blade · Joby · Ryder Cup activation"><span></span></button>
+          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+          <div class="vbar">
+            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="vtrack"><i></i></div>
+            <span class="vtime">0:00</span>
+          </div>
+          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
+        </div><p class="who">Blade · Joby</p><p class="what">Ryder Cup activation</p></div><div class="tile"><div class="player card sm" id="n5" style="aspect-ratio:9/16">
+          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
+          <img class="filmposter" src="/experiential-examples/img/blade-micd-poster.jpg" alt="" aria-hidden="true"><video id="n5v" playsinline preload="none" poster="/experiential-examples/img/blade-micd-poster.jpg" src="/experiential-examples/img/blade-micd.mp4"></video>
+          <span class="vcap">Blade · Joby · Mic'd up</span>
+          <button class="vbig" aria-label="Play Blade · Joby · Mic'd up"><span></span></button>
+          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+          <div class="vbar">
+            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="vtrack"><i></i></div>
+            <span class="vtime">0:00</span>
+          </div>
+          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
+        </div><p class="who">Blade · Joby</p><p class="what">Mic'd up</p></div></div>
+      </div>
     </div>
   </section></div>
 
-  <!-- ══════════ 04 — SOCIAL-FIRST (9:16) ══════════ -->
-  <div class="frame" id="social"><section class="slide lift">
-    <img class="watermark" src="/experiential-examples/logo/illusia-mark.svg" alt="">
-    <div class="pad">
-      <div class="slate"><span class="wm">Illusia</span><span class="tag">Vertical and social · <span class="folio">04</span></span></div>
-      <div class="reelhead"><h2 class="d2">Made for <span class="serif">the feed.</span></h2><p class="tag" style="padding-bottom:10px">Recaps, POV, mic'd up, skits</p></div>
-      <div class="grid916"><div class="tile"><div class="player card sm" id="t1" style="aspect-ratio:9/16">
-          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/blade-poster.jpg" alt="" aria-hidden="true"><video id="t1v" playsinline preload="none" poster="/experiential-examples/img/blade-poster.jpg" src="/experiential-examples/img/blade-recap.mp4"></video>
-          <span class="vcap">Blade · Ryder Cup activation</span>
-          <button class="vbig" aria-label="Play Blade · Ryder Cup activation"><span></span></button>
-          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
-          <div class="vbar">
-            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="vtrack"><i></i></div>
-            <span class="vtime">0:00</span>
-          </div>
-          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Blade</p><p class="what">Ryder Cup activation</p></div><div class="tile"><div class="player card sm" id="t2" style="aspect-ratio:9/16">
-          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/blade-micd-poster.jpg" alt="" aria-hidden="true"><video id="t2v" playsinline preload="none" poster="/experiential-examples/img/blade-micd-poster.jpg" src="/experiential-examples/img/blade-micd.mp4"></video>
-          <span class="vcap">Blade · Mic'd up</span>
-          <button class="vbig" aria-label="Play Blade · Mic'd up"><span></span></button>
-          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
-          <div class="vbar">
-            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="vtrack"><i></i></div>
-            <span class="vtime">0:00</span>
-          </div>
-          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Blade</p><p class="what">Mic'd up</p></div><div class="tile"><div class="player card sm" id="t3" style="aspect-ratio:9/16">
-          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/blade-ugc-poster.jpg" alt="" aria-hidden="true"><video id="t3v" playsinline preload="none" poster="/experiential-examples/img/blade-ugc-poster.jpg" src="/experiential-examples/img/blade-ugc.mp4"></video>
-          <span class="vcap">Blade · UGC · POV</span>
-          <button class="vbig" aria-label="Play Blade · UGC · POV"><span></span></button>
-          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
-          <div class="vbar">
-            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="vtrack"><i></i></div>
-            <span class="vtime">0:00</span>
-          </div>
-          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Blade</p><p class="what">UGC · POV</p></div><div class="tile"><div class="player card sm" id="t4" style="aspect-ratio:9/16">
-          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/experiential-examples/img/expedia-poster.jpg" alt="" aria-hidden="true"><video id="t4v" playsinline preload="none" poster="/experiential-examples/img/expedia-poster.jpg" src="/experiential-examples/img/expedia-recap.mp4"></video>
-          <span class="vcap">Expedia Group · Hosted product launch</span>
-          <button class="vbig" aria-label="Play Expedia Group · Hosted product launch"><span></span></button>
-          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
-          <div class="vbar">
-            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="vtrack"><i></i></div>
-            <span class="vtime">0:00</span>
-          </div>
-          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Expedia Group</p><p class="what">Hosted product launch</p></div><div class="tile"><div class="player card sm" id="t5" style="aspect-ratio:9/16">
-          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/selected-work/img/hatteras-skit-poster.jpg" alt="" aria-hidden="true"><video id="t5v" playsinline preload="none" poster="/selected-work/img/hatteras-skit-poster.jpg" src="/selected-work/img/hatteras-skit.mp4"></video>
-          <span class="vcap">Hatteras · Approval skit</span>
-          <button class="vbig" aria-label="Play Hatteras · Approval skit"><span></span></button>
-          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
-          <div class="vbar">
-            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="vtrack"><i></i></div>
-            <span class="vtime">0:00</span>
-          </div>
-          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Hatteras</p><p class="what">Approval skit</p></div><div class="tile"><div class="player card sm" id="t6" style="aspect-ratio:9/16">
-          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
-          <img class="filmposter" src="/selected-work/img/hatteras-greg-poster.jpg" alt="" aria-hidden="true"><video id="t6v" playsinline preload="none" poster="/selected-work/img/hatteras-greg-poster.jpg" src="/selected-work/img/hatteras-greg.mp4"></video>
-          <span class="vcap">Hatteras · Explainer</span>
-          <button class="vbig" aria-label="Play Hatteras · Explainer"><span></span></button>
-          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
-          <div class="vbar">
-            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="vtrack"><i></i></div>
-            <span class="vtime">0:00</span>
-          </div>
-          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Hatteras</p><p class="what">Explainer</p></div></div>
-    </div>
-  </section></div>
-
-  <!-- ══════════ 05 — CLOSE ══════════ -->
+  <!-- ══════════ 04 — CONTACT ══════════ -->
   <div class="frame" id="contact"><section class="slide">
     <div class="bleed push" style="opacity:.5"><img src="/experiential-examples/img/zootopia.jpg" alt=""></div>
     <div class="scrim even"></div><div class="scrim bottom"></div>
     <div class="pad">
-      <div class="slate"><span class="wm">Illusia</span><span class="tag">Let's talk · <span class="folio">05</span></span></div>
+      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <span data-company></span></span></span><span class="tag">Contact · <span class="folio">04</span></span></div>
       <div class="glass dense cta" style="margin-top:auto;padding:52px 56px 48px;max-width:980px">
         <p class="label" style="margin-bottom:22px;color:rgba(255,255,255,.72)">Illusia · NJ / NYC · Worldwide</p>
         <h2 class="d1" style="text-wrap:normal">Let's make <span class="serif">yours.</span></h2>
@@ -601,6 +567,26 @@ img{display:block;max-width:100%}
   </section></div>
 
 </div>
+
+<script>
+/* ── Company name ── "Illusia × <Company>". deck-track.js fills [data-company] from the
+   personal link; ?for=Name covers a manual send. Text only, never HTML. */
+(function(){
+  function show(name){
+    name=String(name||'').trim().slice(0,60); if(!name) return;
+    document.querySelectorAll('[data-company]').forEach(function(e){ e.textContent=name; });
+    document.querySelectorAll('[data-company-wrap]').forEach(function(e){ e.removeAttribute('hidden'); });
+    document.title='Illusia × '+name;
+  }
+  try{ show(new URLSearchParams(location.search).get('for')); }catch(e){}
+  document.addEventListener('illusia:company',function(e){ if(e.detail&&e.detail.company) show(e.detail.company); });
+  /* Contents links page the deck like the arrow keys do. */
+  document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(ev){
+    var t=document.querySelector(a.getAttribute('href')); if(!t) return; ev.preventDefault();
+    window.scrollTo({top:t.offsetTop-Math.max(0,(innerHeight-t.offsetHeight)/2),behavior:'smooth'});
+  }); });
+})();
+</script>
 
 <div class="counter">Slide <b id="cur">01</b> / <b id="tot">04</b> <kbd>↑</kbd><kbd>↓</kbd></div>
 
