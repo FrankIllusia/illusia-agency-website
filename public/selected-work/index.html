@@ -381,8 +381,7 @@ img{display:block;max-width:100%}
 html.light.mono .brandglow i{opacity:.16}html.light.mono .brandglow i:nth-child(2){opacity:.12}html.light.mono .brandglow i:nth-child(3){opacity:.06}
 html:not(.light).mono .brandglow i{background:#3a3a40;opacity:.5}
 /* long company names: smaller lockup so it stays on two lines */
-.longname .lockup{font-size:84px}
-@media (max-width:820px){.longname .lockup{font-size:40px!important}}
+@media (max-width:820px){.longname .covh{font-size:38px!important}}
 .social{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   display:flex;align-items:center;gap:22px}
 .social a{display:flex;align-items:center;justify-content:center;
@@ -437,6 +436,16 @@ html:not(.light).mono .brandglow i{background:#3a3a40;opacity:.5}
 .aboutr .crew{grid-template-columns:repeat(6,1fr);gap:16px 14px}
 .aboutr .person b{font-size:13.5px}.aboutr .person span{font-size:9px}
 .toc a{padding:16px 0!important}
+/* Cover lockup v2 (Frank: v1 read "off"): co-brand row up top, one balanced headline below. */
+.cobrand{display:inline-flex;align-items:center;gap:14px;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
+.cobrand [data-company-wrap]:not([hidden]){display:inline-flex;align-items:center;gap:14px}
+.cobrand .cx{font-weight:400;letter-spacing:0;font-size:20px;opacity:.55}
+.cblogo{width:40px;height:40px;border-radius:10px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.18),0 0 0 1px var(--hair)}
+.covlabel{margin-bottom:22px}
+.covh{font-family:var(--display);font-weight:600;font-size:96px;line-height:.98;letter-spacing:-.045em;text-wrap:balance;max-width:11.5em}
+.covh .covco{color:var(--b1)}
+html.mono .covh .covco{color:inherit}
+.longname .covh{font-size:84px}
 /* Cover: lockup left, contents right (Anne Klein deck pattern) */
 .cov{position:absolute;inset:0;display:grid;grid-template-columns:1fr 520px;z-index:2}
 .cov-l{padding:78px 92px;display:flex;flex-direction:column}
@@ -489,11 +498,12 @@ html:not(.light).mono .brandglow i{background:#3a3a40;opacity:.5}
     <div class="brandglow"><i></i><i></i><i></i></div><div class="grain"></div>
     <div class="cov">
       <div class="cov-l">
-        <div class="slate"><span class="pill lime">NJ / NYC · Worldwide</span></div>
+        <div class="slate"><span class="cobrand">Illusia<span data-company-wrap hidden><span class="cx">×</span><img class="cblogo" data-company-logo alt="" hidden><span data-company></span></span></span></div>
         <div style="margin-top:auto">
-          <p class="label" style="margin-bottom:26px;color:rgba(255,255,255,.72)">Selected work — 2026</p>
-          <h1 class="lockup">Illusia<span data-company-wrap hidden><span class="x">×</span><br><span class="co"><img class="cologo" data-company-logo alt="" hidden><span data-company></span></span></span></h1>
-          <p class="lede" style="margin-top:30px">Who we are, recent work and enterprise films. Press play on anything.</p>
+          <p class="label covlabel" data-prepared-for>Film portfolio · 2026</p>
+          <h1 class="covh">Selected work<span data-company-wrap hidden> for <span class="covco" data-company></span></span>.</h1>
+          <p class="lede" style="margin-top:28px">Who we are, recent work and enterprise films. Press play on anything.</p>
+          <div style="margin-top:30px"><span class="pill lime">NJ / NYC · Worldwide</span></div>
         </div>
       </div>
       <div class="cov-r">
@@ -1049,7 +1059,7 @@ html:not(.light).mono .brandglow i{background:#3a3a40;opacity:.5}
 (function(){
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var EASE_STEP = 0.07, CAP = 1.4;
-  var targets = '.label,.tag,.lede,.body,.note,.pills,.glass,.tile,.toc li,.lockup,.rule,.res>div,.stat,.pill,.person,.reel,.chan';
+  var targets = '.label,.tag,.lede,.body,.note,.pills,.glass,.tile,.toc li,.covh,.cobrand,.rule,.res>div,.stat,.pill,.person,.reel,.chan';
   document.querySelectorAll('.frame').forEach(function(frame){
     var slide = frame.querySelector('.slide');
     // headlines: split into masked words
@@ -1142,9 +1152,10 @@ html.light .player,html.light .card{border-color:rgba(20,20,22,.14)}
   .player .vbar{opacity:1}
   /* cover */
   .cov{position:relative!important;display:block!important}
-  .cov-l{padding:56px 18px 30px!important;min-height:74svh}
+  .cov-l{padding:48px 18px 34px!important;min-height:0}
   .cov-r{padding:22px 18px 34px!important;border-left:0!important;border-top:1px solid var(--hair)}
-  .lockup{font-size:54px!important}
+  .covh{font-size:42px!important}
+  .cobrand{font-size:12px;gap:9px;letter-spacing:.22em}.cobrand [data-company-wrap]:not([hidden]){gap:9px}.cblogo{width:30px;height:30px;border-radius:8px}
   .lockup .co{gap:14px}
   .cologo{width:58px;height:58px;border-radius:15px}
   .toc a{font-size:19px!important;padding:13px 0!important;gap:14px}
