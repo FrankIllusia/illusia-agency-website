@@ -377,6 +377,60 @@ img{display:block;max-width:100%}
 .toc li:hover a span{color:var(--b1)}
 .cov-r{background:rgba(6,6,8,.55)!important}
 @media (prefers-reduced-motion:reduce){.brandglow i{animation:none}}
+.social{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:22px}
+.social a{display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;opacity:.62;
+  transition:opacity .18s ease,background .18s ease}
+.social a:hover,.social a:focus-visible{opacity:1;background:rgba(255,255,255,.1)}
+.social svg{width:22px;height:22px;display:block}
+.ask{display:flex;flex-direction:column}
+.ask div{border-top:1px solid var(--hair);padding:11px 0;font-size:15.5px;color:var(--ash)}
+.ask div:first-child{border-top:0}
+.ask b{color:#fff;font-weight:600}
+.crew{display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
+.person{display:flex;flex-direction:column;gap:9px;min-width:0}
+.person .ph{aspect-ratio:1;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);background:#101114;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 24px rgba(0,0,0,.4)}
+.person .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.person b{font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:#fff}
+.person span{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);line-height:1.4}
+.chan{display:grid;grid-template-columns:130px 1fr;gap:20px;align-items:baseline;
+  border-top:1px solid var(--hair);padding:15px 0}
+.chan:first-child{border-top:0}
+.chan dt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.chan dd{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.022em}
+.chan a{color:#fff;text-decoration:none;border-bottom:1px solid var(--hair-hi);padding-bottom:2px}
+.chan a:hover,.chan a:focus-visible{border-bottom-color:#fff}
+.reel{display:flex;align-items:center;justify-content:center;text-decoration:none;
+  background:#0b0c0f;transition:border-color .2s}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Scrim so the handle and counts stay legible over the frame. */
+.reel::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;
+  background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.6) 45%,transparent 100%);pointer-events:none}
+.reel .play{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.10);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}
+.reel .play::after{content:'';border-left:12px solid rgba(255,255,255,.92);
+  border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.reel .reelcap{z-index:2;position:absolute;left:7px;right:7px;bottom:10px;text-align:center;
+  font-family:var(--mono);font-size:7.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);line-height:1.65}
+.reel .reelcap b{display:block;color:rgba(255,255,255,.82);font-weight:500;margin-bottom:3px}
+.viewcap{margin-top:9px;text-align:center;font-family:var(--mono);font-size:12px;
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#12B05C}
+.reel:hover,.reel:focus-visible{border-color:rgba(255,255,255,.36)}
+.about{display:grid;grid-template-columns:560px 1fr;gap:56px;margin-top:34px;flex:1;min-height:0}
+.aboutl{display:flex;flex-direction:column}
+.aboutl .pills{gap:7px;flex-wrap:nowrap}
+.aboutl .pill{padding:7px 12px;font-size:11px;letter-spacing:.1em}
+.aboutstats{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.aboutstats .stat b{font-size:38px}
+.aboutr{display:flex;flex-direction:column;justify-content:flex-end}
+.aboutr .crew{grid-template-columns:repeat(6,1fr);gap:16px 14px}
+.aboutr .person b{font-size:13.5px}.aboutr .person span{font-size:9px}
+.toc a{padding:16px 0!important}
 /* Cover: lockup left, contents right (Anne Klein deck pattern) */
 .cov{position:absolute;inset:0;display:grid;grid-template-columns:1fr 520px;z-index:2}
 .cov-l{padding:78px 92px;display:flex;flex-direction:column}
@@ -433,25 +487,55 @@ img{display:block;max-width:100%}
         <div style="margin-top:auto">
           <p class="label" style="margin-bottom:26px;color:rgba(255,255,255,.72)">Selected work — 2026</p>
           <h1 class="lockup">Illusia<span data-company-wrap hidden><span class="x">×</span><br><span class="co"><img class="cologo" data-company-logo alt="" hidden><span data-company></span></span></span></h1>
-          <p class="lede" style="margin-top:30px">Recent work and enterprise films. Press play on anything.</p>
+          <p class="lede" style="margin-top:30px">Who we are, recent work, enterprise films and a case study. Press play on anything.</p>
         </div>
       </div>
       <div class="cov-r">
         <p class="label">Contents</p>
         <ol class="toc">
-          <li><a href="#recent"><span>02</span><div>Some recent work<small>Odyssey · Devil Wears Prada 2 · Ciara · Tyson · Champion · Celsius</small></div></a></li>
-          <li><a href="#enterprise"><span>03</span><div>Enterprise<small>Salesforce · Joby · Blade F1 · Expedia · TruNorth</small></div></a></li>
-          <li><a href="#contact"><span>04</span><div>Contact<small>Let's make yours</small></div></a></li>
+          <li><a href="#about"><span>02</span><div>Who we are<small>One team, in house · NJ / NYC</small></div></a></li>
+          <li><a href="#recent"><span>03</span><div>Some recent work<small>Odyssey · Devil Wears Prada 2 · Ciara · Tyson · Celsius</small></div></a></li>
+          <li><a href="#enterprise"><span>04</span><div>Enterprise<small>Salesforce · Joby · Blade F1 · Expedia · TruNorth</small></div></a></li>
+          <li><a href="#cases"><span>05</span><div>Case studies<small>The Mummy · 11.9M views</small></div></a></li>
+          <li><a href="#contact"><span>06</span><div>Let's scope it<small>frank@illusiaagency.com</small></div></a></li>
         </ol>
       </div>
     </div>
   </section></div>
 
-  <!-- ══════════ 02 — RECENT WORK ══════════ -->
+  <!-- ══════════ 02 — WHO WE ARE ══════════ -->
+  <div class="frame" id="about"><section class="slide lift">
+    <img class="watermark" src="/experiential-examples/logo/illusia-mark.svg" alt="">
+    <div class="pad wide">
+      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><span class="tag">Who we are · <span class="folio">02</span></span></div>
+      <div class="about">
+        <div class="aboutl">
+          <p class="label" style="margin-bottom:18px">Who we are</p>
+          <h2 class="d2" style="font-size:50px">A creative production company built for brands and public figures worldwide.</h2>
+          <p class="lede" style="margin-top:24px;font-size:20px">We become the full content marketing arm of your business — strategy, production, post and distribution — so your brand shows up with consistency and authority on every platform.</p>
+          <div class="pills" style="margin-top:24px"><span class="pill">Strategy</span><span class="pill">Pre-production</span><span class="pill">Production</span><span class="pill">Post</span><span class="pill">Distribution</span></div>
+          <div class="aboutstats">
+            <div class="glass stat"><b>850M+</b><span>Organic views</span></div>
+            <div class="glass stat"><b>50+</b><span>Active brands</span></div>
+            <div class="glass stat"><b>18</b><span>Full-time crew</span></div>
+            <div class="glass stat"><b style="font-size:32px">NJ / NYC</b><span>Headquarters</span></div>
+          </div>
+        </div>
+        <div class="aboutr">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px">
+            <h3 class="d3">One team, in house.</h3><span class="pill">18 full-time · NJ / NYC</span>
+          </div>
+          <div class="crew"><div class="person"><div class="ph"><img src="/our-deck/team/parker.jpg" alt=""></div><b>Parker Russo</b><span>Co-Founder, CEO</span></div><div class="person"><div class="ph"><img src="/our-deck/team/danny.jpg" alt=""></div><b>Danny Drew</b><span>Co-Founder, Dir. Videography</span></div><div class="person"><div class="ph"><img src="/our-deck/team/frank.jpg" alt=""></div><b>Frank Bonilla</b><span>Managing Dir., Exec Producer</span></div><div class="person"><div class="ph"><img src="/our-deck/team/jack-v2.jpg" alt=""></div><b>Jack Masella</b><span>Exec Producer, Videographer</span></div><div class="person"><div class="ph"><img src="/our-deck/team/chris.jpg" alt=""></div><b>Chris Corradino</b><span>Lead Director, Videographer</span></div><div class="person"><div class="ph"><img src="/our-deck/team/brian.jpg" alt=""></div><b>Brian Kohn</b><span>Head of Ops &amp; Client Strategy</span></div><div class="person"><div class="ph"><img src="/our-deck/team/brendan.jpg" alt=""></div><b>Brendan Yasuk</b><span>Head of Pre-Pro Strategy</span></div><div class="person"><div class="ph"><img src="/our-deck/team/kevin.jpg" alt=""></div><b>Kevin Drew</b><span>Podcast Production Mgr.</span></div><div class="person"><div class="ph"><img src="/our-deck/team/jordin.jpg" alt=""></div><b>Jordin Hugger</b><span>Content &amp; Brand Coordinator</span></div><div class="person"><div class="ph"><img src="/our-deck/team/juice.jpg" alt=""></div><b>"Juice" Sherard</b><span>Videographer, Editor</span></div><div class="person"><div class="ph"><img src="/our-deck/team/cory.jpg" alt=""></div><b>Cory Morales</b><span>Videographer, Editor</span></div><div class="person"><div class="ph"><img src="/our-deck/team/lecky-v2.jpg" alt=""></div><b>Alex "Lecky" Harford</b><span>Videographer</span></div><div class="person"><div class="ph"><img src="/our-deck/team/tony.jpg" alt=""></div><b>Anthony Densieski</b><span>Editor, Videographer</span></div><div class="person"><div class="ph"><img src="/our-deck/team/joe.jpg" alt=""></div><b>Joe Gervase</b><span>Editor</span></div><div class="person"><div class="ph"><img src="/our-deck/team/nolan.jpg" alt=""></div><b>Nolan Mariziti</b><span>Editor</span></div><div class="person"><div class="ph"><img src="/our-deck/team/kiley-v2.jpg" alt=""></div><b>Kiley Baker</b><span>Social Media Manager</span></div><div class="person"><div class="ph"><img src="/our-deck/team/jason.jpg" alt=""></div><b>Jason Keats</b><span>Social Media Manager</span></div><div class="person"><div class="ph"><img src="/our-deck/team/sofia-v2.jpg" alt=""></div><b>Sofia Lynn</b><span>Social Media Manager</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section></div>
+
+  <!-- ══════════ 03 — RECENT WORK ══════════ -->
   <div class="frame" id="recent"><section class="slide lift">
     <img class="watermark" src="/experiential-examples/logo/illusia-mark.svg" alt="">
     <div class="pad wide">
-      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><span class="tag">Recent work · <span class="folio">02</span></span></div>
+      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><span class="tag">Recent work · <span class="folio">03</span></span></div>
       <div class="reelhead"><h2 class="d2">Some recent <span class="serif">work.</span></h2><p class="tag" style="padding-bottom:8px">Premieres · launches · talent · culture</p></div>
       <div class="grid4"><div class="tile"><div class="player card sm" id="r1" style="aspect-ratio:16/9">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
@@ -553,11 +637,11 @@ img{display:block;max-width:100%}
     </div>
   </section></div>
 
-  <!-- ══════════ 03 — ENTERPRISE ══════════ -->
+  <!-- ══════════ 04 — ENTERPRISE ══════════ -->
   <div class="frame" id="enterprise"><section class="slide lift">
     <img class="watermark" src="/experiential-examples/logo/illusia-mark.svg" alt="">
     <div class="pad wide">
-      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><span class="tag">Enterprise · <span class="folio">03</span></span></div>
+      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><span class="tag">Enterprise · <span class="folio">04</span></span></div>
       <div class="ent">
         <div class="vert"><div class="enttitle"><h2 class="d2">Enterprise.</h2><p class="tag" style="margin-top:14px">Conferences · launches · operations</p></div><div class="tile"><div class="player card sm" id="n3" style="aspect-ratio:9/16">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
@@ -625,19 +709,85 @@ img{display:block;max-width:100%}
     </div>
   </section></div>
 
-  <!-- ══════════ 04 — CONTACT ══════════ -->
-  <div class="frame" id="contact"><section class="slide">
-    <div class="brandglow low"><i></i><i></i><i></i></div><div class="grain"></div>
+  <!-- ══════════ 05 — CASE STUDIES ══════════
+       Copied from /illusia-capabilities (campaign case study). Per-clip view counts there are
+       placeholders, so they are left out here; every other figure is from campaign reporting. -->
+  <div class="frame" id="cases"><section class="slide lift">
     <div class="pad">
-      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><span class="tag">Contact · <span class="folio">04</span></span></div>
-      <div class="glass dense cta" style="margin-top:auto;padding:52px 56px 48px;max-width:980px">
-        <p class="label" style="margin-bottom:22px;color:rgba(255,255,255,.72)">Illusia · NJ / NYC · Worldwide</p>
-        <h2 class="d1" style="text-wrap:normal">Let's make <span class="serif">yours.</span></h2>
-        <div class="rule" style="margin:34px 0 24px"></div>
-        <p class="lede"><a href="mailto:frank@illusiaagency.com">frank@illusiaagency.com</a> &nbsp;·&nbsp; <a href="https://illusiaagency.com">illusiaagency.com</a></p>
+      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><span class="tag">Case studies · <span class="folio">05</span></span></div>
+      <div style="display:grid;grid-template-columns:7fr 5fr;gap:56px;margin-top:52px">
+        <div>
+          <p class="label" style="margin-bottom:18px">Experiential Supply · The Mummy</p>
+          <h2 class="d2">11.9M views on a $6,125 budget.</h2>
+          <p class="lede" style="margin-top:24px;max-width:30em">
+            We shot the Mummy truck through Coachella and Las Vegas, cut the footage down to
+            the moments most likely to travel, and handed that library to the network. Ninety-one
+            creators published 506 approved clips across Instagram, TikTok, YouTube and X —
+            landing a $0.51 effective CPM against a $1.00 target.
+          </p>
+        </div>
+
+        <div>
+          <p class="tag" style="margin-bottom:12px">Selected clips</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+            <div><a class="card reel" href="https://www.instagram.com/reel/DXLOxAnEcOc/" target="_blank" rel="noreferrer noopener" style="aspect-ratio:9/16"><img src="/our-deck/img/clip-1.jpg" alt=""><span class="play"></span><span class="reelcap"><b>@crazyfactscorner</b>32.3K likes · 666 shares</span></a></div>
+            <div><a class="card reel" href="https://www.instagram.com/reel/DXLE7AHuxy2/" target="_blank" rel="noreferrer noopener" style="aspect-ratio:9/16"><img src="/our-deck/img/clip-2.jpg" alt=""><span class="play"></span><span class="reelcap"><b>@meme.ig</b>5,969 likes · 100 comments</span></a></div>
+            <div><a class="card reel" href="https://www.instagram.com/reel/DXK4vOOupW9/" target="_blank" rel="noreferrer noopener" style="aspect-ratio:9/16"><img src="/our-deck/img/clip-3.jpg" alt=""><span class="play"></span><span class="reelcap"><b>@meme.ig</b>2,775 likes · 38 comments</span></a></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
+        <div class="glass stat"><b>11.9M</b><span>Total views</span></div>
+        <div class="glass stat"><b>$0.51</b><span>Effective CPM</span></div>
+        <div class="glass stat"><b>506</b><span>Approved clips</span></div>
+        <div class="glass stat"><b>91</b><span>Active clippers</span></div>
+        <div class="glass stat"><b>195%</b><span>Of view target</span></div>
+      </div>
+
+      <p class="note" style="margin-top:20px;max-width:74em">
+        Apr 15–16 · Instagram, TikTok, YouTube, X · budget fully deployed · 99,696 likes · 1,104 comments · 0.84% engagement rate. Figures from campaign reporting; results vary by brief, budget and category.
+      </p>
+    </div>
+  </section></div>
+
+  <!-- ══════════ 06 — LET'S SCOPE THE PRODUCTION (from /illusia-capabilities "Start here") ══════════ -->
+  <div class="frame" id="contact"><section class="slide">
+    <div class="bleed push"><img src="/our-deck/img/tyson-soho.jpg" alt="Mike Tyson walking a SoHo street with his team"></div>
+    <div class="scrim even"></div>
+    <div class="scrim bottom"></div>
+    <div class="pad">
+      <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><nav class="social" aria-label="Illusia on social">
+        <a href="https://www.instagram.com/illusiaagency" target="_blank" rel="noreferrer noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/illusiaagency/" target="_blank" rel="noreferrer noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.tiktok.com/@illusiaagency" target="_blank" rel="noreferrer noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg></a>
+        <a href="https://www.youtube.com/@IllusiaAgency" target="_blank" rel="noreferrer noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon fill="#0b0c0e" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+        <a href="https://www.linkedin.com/company/100301560/" target="_blank" rel="noreferrer noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </nav><span class="pill">Next step · <span class="folio">06</span></span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:auto">
+        <div class="glass" style="padding:44px 46px 40px;display:flex;flex-direction:column">
+          <h2 class="d2">Let's scope the production.</h2>
+          <dl style="margin-top:auto;padding-top:32px">
+            <div class="chan"><dt>Email</dt><dd><a href="mailto:frank@illusiaagency.com">frank@illusiaagency.com</a></dd></div>
+            <div class="chan"><dt>Web</dt><dd><a href="https://illusiaagency.com">illusiaagency.com</a></dd></div>
+            <div class="chan"><dt>Instagram</dt><dd><a href="https://instagram.com/illusiaagency">@illusiaagency</a></dd></div>
+          </dl>
+        </div>
+        <div class="glass" style="padding:40px 42px 36px;display:flex;flex-direction:column">
+          <p class="label" style="margin-bottom:18px;color:rgba(255,255,255,.72)">Start with these five — we'll ask if the job needs more</p>
+          <div class="ask">
+            <div><b>Date, times &amp; location</b> — call time to wrap, load-in included</div>
+            <div><b>Run of show</b> — what's happening, and when</div>
+            <div><b>Deliverables</b> — what has to exist afterward</div>
+            <div><b>Turnaround</b> — when the first asset has to post</div>
+            <div><b>Usage</b> — organic, paid, press, or internal</div>
+          </div>
+          <p class="tag" style="margin-top:auto;padding-top:22px">Typical lead time: 2–3 weeks. Faster when the date demands it.</p>
+        </div>
       </div>
     </div>
   </section></div>
+
 
 </div>
 
@@ -934,7 +1084,7 @@ img{display:block;max-width:100%}
 (function(){
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var EASE_STEP = 0.07, CAP = 1.4;
-  var targets = '.label,.tag,.lede,.body,.note,.pills,.glass,.tile,.toc li,.lockup,.rule,.res>div,.stat,.pill';
+  var targets = '.label,.tag,.lede,.body,.note,.pills,.glass,.tile,.toc li,.lockup,.rule,.res>div,.stat,.pill,.person,.reel,.chan';
   document.querySelectorAll('.frame').forEach(function(frame){
     var slide = frame.querySelector('.slide');
     // headlines: split into masked words
