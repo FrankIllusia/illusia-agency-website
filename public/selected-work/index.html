@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
 <meta charset="utf-8">
 <title>Illusia — Selected Work</title>
@@ -775,7 +775,8 @@ img{display:block;max-width:100%}
       img.onerror=function(){img.hidden=true;}; img.onload=function(){img.hidden=false;}; img.src=d.logo; });
   }
   var qs=new URLSearchParams(location.search), who=qs.get('for');
-  if(qs.get('theme')==='light') document.documentElement.classList.add('light');
+  /* White is the default (Frank, 2026-11-29); ?theme=dark gives the black version. */
+  if(qs.get('theme')==='dark') document.documentElement.classList.remove('light');
   /* Hand-sent link: look the brand up on the OS (same origin deck-track.js loads from). */
   if(who){ show(who);
     var os=(qs.get('os')&&/^http:\/\/localhost:\d+$/.test(qs.get('os')))?qs.get('os'):'https://illusiaos.com';
@@ -1080,7 +1081,7 @@ img{display:block;max-width:100%}
 })();
 </script>
 <style id="light">
-/* ═══ Light theme — white + the recipient's colour (?theme=light). Everything that rides
+/* ═══ Light theme — DEFAULT (class on <html>); white + the recipient's colour. ?theme=dark removes it. Everything that rides
    on footage (player controls, captions) and the contact slide's photograph stay dark. ═══ */
 html.light{--ink:#F7F5F1;--riser:#FFFFFF;--paper:#141416;--ash:rgba(20,20,22,.74);--dim:rgba(20,20,22,.56);--faint:rgba(20,20,22,.42);
   --hair:rgba(20,20,22,.12);--hair-hi:rgba(20,20,22,.26);
