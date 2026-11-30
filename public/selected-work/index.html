@@ -496,7 +496,7 @@ img{display:block;max-width:100%}
           <li><a href="#about"><span>02</span><div>Who we are<small>One team, in house · NJ / NYC</small></div></a></li>
           <li><a href="#recent"><span>03</span><div>Some recent work<small>Odyssey · Devil Wears Prada 2 · Ciara · Tyson · Celsius</small></div></a></li>
           <li><a href="#enterprise"><span>04</span><div>Enterprise<small>Salesforce · Joby · Blade F1 · Expedia · TruNorth</small></div></a></li>
-          <li><a href="#cases"><span>05</span><div>Case studies<small>The Mummy · 11.9M views</small></div></a></li>
+          <li><a href="#cases"><span>05</span><div>Case studies<small>Case study · The Mummy · 11.9M views</small></div></a></li>
           <li><a href="#contact"><span>06</span><div>Let's scope it<small>frank@illusiaagency.com</small></div></a></li>
         </ol>
       </div>
@@ -717,7 +717,7 @@ img{display:block;max-width:100%}
       <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><span class="tag">Case studies · <span class="folio">05</span></span></div>
       <div style="display:grid;grid-template-columns:7fr 5fr;gap:56px;margin-top:52px">
         <div>
-          <p class="label" style="margin-bottom:18px">Experiential Supply · The Mummy</p>
+          <p class="label" style="margin-bottom:18px">Case study · The Mummy</p>
           <h2 class="d2">11.9M views on a $6,125 budget.</h2>
           <p class="lede" style="margin-top:24px;max-width:30em">
             We shot the Mummy truck through Coachella and Las Vegas, cut the footage down to
@@ -751,11 +751,9 @@ img{display:block;max-width:100%}
     </div>
   </section></div>
 
-  <!-- ══════════ 06 — LET'S SCOPE THE PRODUCTION (from /illusia-capabilities "Start here") ══════════ -->
+  <!-- ══════════ 06 — LET'S SCOPE THE PRODUCTION (from /illusia-capabilities "Start here"; brand glow, no photo) ══════════ -->
   <div class="frame" id="contact"><section class="slide">
-    <div class="bleed push"><img src="/our-deck/img/tyson-soho.jpg" alt="Mike Tyson walking a SoHo street with his team"></div>
-    <div class="scrim even"></div>
-    <div class="scrim bottom"></div>
+    <div class="brandglow"><i></i><i></i><i></i></div><div class="grain"></div>
     <div class="pad">
       <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><nav class="social" aria-label="Illusia on social">
         <a href="https://www.instagram.com/illusiaagency" target="_blank" rel="noreferrer noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></a>
@@ -1141,6 +1139,10 @@ html.light .grain{opacity:.06;mix-blend-mode:multiply}
 html.light .cov-r{background:rgba(255,255,255,.62)!important}
 html.light [style*="color:rgba(255,255,255,.72)"],html.light [style*="rgba(255, 255, 255, 0.72)"]{color:var(--dim)!important}
 html.light .reel .reelcap{color:rgba(255,255,255,.62)}
+html.light .chan a,html.light .ask b{color:#141416}
+html.light .chan a{border-bottom-color:var(--hair-hi)}
+html.light .chan a:hover{border-bottom-color:#141416}
+html.light .social svg{filter:invert(1)}html.light .social a:hover{background:rgba(20,20,22,.06)}
 html.light .tile .who,html.light .person b,html.light .stat b,html.light .toc li:hover a{color:#141416}
 html.light .pill:not(.lime){background:#fff;border-color:var(--hair-hi);color:var(--ash);box-shadow:none}
 html.light .lockup .co .cologo{box-shadow:0 14px 34px rgba(20,20,22,.16)}
@@ -1148,12 +1150,6 @@ html.light .rail{background:rgba(20,20,22,.07)}
 html.light .counter{background:rgba(255,255,255,.85);color:var(--ash);border-color:var(--hair)}
 html.light .counter b{color:#141416}
 html.light .player,html.light .card{border-color:rgba(20,20,22,.14)}
-/* contact sits on a photograph: keep it in the dark scheme */
-html.light #contact .slide{--paper:#fff;--ash:rgba(255,255,255,.74);--dim:rgba(255,255,255,.54);--faint:rgba(255,255,255,.36);
-  --hair:rgba(255,255,255,.12);--hair-hi:rgba(255,255,255,.24);
-  --glass-fill:linear-gradient(145deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.03) 46%,rgba(255,255,255,.05) 100%);
-  --glass-edge:rgba(255,255,255,.18);--glass-rim:inset 0 1px 0 rgba(255,255,255,.32);--glass-cast:0 28px 70px rgba(0,0,0,.55);color:#fff;background:#000}
-html.light #contact .pill{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.17);color:#fff}
 </style>
 <style id="mobile">
 /* ═══ Phone layout (after the Devon deck) ═══
@@ -1212,7 +1208,6 @@ html.light #contact .pill{background:rgba(255,255,255,.09);border-color:rgba(255
   .chan{grid-template-columns:84px 1fr!important;gap:10px}
   .chan dd{font-size:16px!important;word-break:break-word}
   .ask div{font-size:14px}
-  #contact .bleed img{object-position:60% 30%}
 }
 </style>
 </body>
