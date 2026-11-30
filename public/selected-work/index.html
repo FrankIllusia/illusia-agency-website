@@ -820,6 +820,7 @@ img{display:block;max-width:100%}
       img.onerror=function(){img.hidden=true;}; img.onload=function(){img.hidden=false;}; img.src=d.logo; });
   }
   var qs=new URLSearchParams(location.search), who=qs.get('for');
+  if(qs.get('theme')==='light') document.documentElement.classList.add('light');
   /* Hand-sent link: look the brand up on the OS (same origin deck-track.js loads from). */
   if(who){ show(who);
     var os=(qs.get('os')&&/^http:\/\/localhost:\d+$/.test(qs.get('os')))?qs.get('os'):'https://illusiaos.com';
@@ -1123,6 +1124,37 @@ img{display:block;max-width:100%}
   document.querySelectorAll('.frame').forEach(function(f){ io.observe(f); });
 })();
 </script>
+<style id="light">
+/* ═══ Light theme — white + the recipient's colour (?theme=light). Everything that rides
+   on footage (player controls, captions) and the contact slide's photograph stay dark. ═══ */
+html.light{--ink:#F7F5F1;--riser:#FFFFFF;--paper:#141416;--ash:rgba(20,20,22,.74);--dim:rgba(20,20,22,.56);--faint:rgba(20,20,22,.42);
+  --hair:rgba(20,20,22,.12);--hair-hi:rgba(20,20,22,.26);
+  --glass-fill:linear-gradient(145deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.72) 100%);--glass-edge:rgba(20,20,22,.10);
+  --glass-rim:inset 0 1px 0 #fff;--glass-cast:0 16px 40px rgba(20,20,22,.07)}
+html.light,html.light body{background:#ECEAE5;color:#141416}
+html.light .slide{background:#F7F5F1;color:#141416}
+html.light .slide.lift{background:radial-gradient(110% 70% at 50% -10%,color-mix(in srgb,var(--b1) 9%,transparent) 0%,transparent 60%),#F7F5F1}
+html.light .watermark{filter:blur(8px) invert(1);opacity:.045}
+html.light .brandglow{background:#FBFAF7}
+html.light .brandglow i{opacity:.42}html.light .brandglow i:nth-child(2){opacity:.3}html.light .brandglow i:nth-child(3){opacity:.14}
+html.light .grain{opacity:.06;mix-blend-mode:multiply}
+html.light .cov-r{background:rgba(255,255,255,.62)!important}
+html.light [style*="color:rgba(255,255,255,.72)"],html.light [style*="rgba(255, 255, 255, 0.72)"]{color:var(--dim)!important}
+html.light .reel .reelcap{color:rgba(255,255,255,.62)}
+html.light .tile .who,html.light .person b,html.light .stat b,html.light .toc li:hover a{color:#141416}
+html.light .pill:not(.lime){background:#fff;border-color:var(--hair-hi);color:var(--ash);box-shadow:none}
+html.light .lockup .co .cologo{box-shadow:0 14px 34px rgba(20,20,22,.16)}
+html.light .rail{background:rgba(20,20,22,.07)}
+html.light .counter{background:rgba(255,255,255,.85);color:var(--ash);border-color:var(--hair)}
+html.light .counter b{color:#141416}
+html.light .player,html.light .card{border-color:rgba(20,20,22,.14)}
+/* contact sits on a photograph: keep it in the dark scheme */
+html.light #contact .slide{--paper:#fff;--ash:rgba(255,255,255,.74);--dim:rgba(255,255,255,.54);--faint:rgba(255,255,255,.36);
+  --hair:rgba(255,255,255,.12);--hair-hi:rgba(255,255,255,.24);
+  --glass-fill:linear-gradient(145deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.03) 46%,rgba(255,255,255,.05) 100%);
+  --glass-edge:rgba(255,255,255,.18);--glass-rim:inset 0 1px 0 rgba(255,255,255,.32);--glass-cast:0 28px 70px rgba(0,0,0,.55);color:#fff;background:#000}
+html.light #contact .pill{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.17);color:#fff}
+</style>
 <style id="mobile">
 /* ═══ Phone layout (after the Devon deck) ═══
    Desktop scales a fixed 1600×900 stage; on a phone that makes type ~4px. Below 820px
@@ -1137,7 +1169,7 @@ img{display:block;max-width:100%}
   .slate{flex-wrap:wrap;gap:8px;margin-bottom:4px}
   .slate .tag{font-size:9.5px}
   .wm{font-size:12px;letter-spacing:.22em}
-  [style*="margin-top:auto"]{margin-top:24px!important}
+  [style*="margin-top:auto"],[style*="margin-top: auto"]{margin-top:24px!important}
   [style*="grid-template-columns"]{grid-template-columns:1fr!important;gap:16px!important}
   .d1{font-size:42px!important} .d2{font-size:32px!important;max-width:none!important} .d3{font-size:24px!important}
   .lede{font-size:16.5px!important;max-width:none!important}
