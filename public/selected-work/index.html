@@ -377,6 +377,12 @@ img{display:block;max-width:100%}
 .toc li:hover a span{color:var(--b1)}
 .cov-r{background:rgba(6,6,8,.55)!important}
 @media (prefers-reduced-motion:reduce){.brandglow i{animation:none}}
+/* black brand (mono logo): keep the black glow soft on white, a touch stronger on black */
+html.light.mono .brandglow i{opacity:.16}html.light.mono .brandglow i:nth-child(2){opacity:.12}html.light.mono .brandglow i:nth-child(3){opacity:.06}
+html:not(.light).mono .brandglow i{background:#3a3a40;opacity:.5}
+/* long company names: smaller lockup so it stays on two lines */
+.longname .lockup{font-size:84px}
+@media (max-width:820px){.longname .lockup{font-size:40px!important}}
 .social{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   display:flex;align-items:center;gap:22px}
 .social a{display:flex;align-items:center;justify-content:center;
@@ -755,6 +761,7 @@ img{display:block;max-width:100%}
     document.querySelectorAll('[data-company]').forEach(function(e){ e.textContent=name; });
     document.querySelectorAll('[data-company-wrap]').forEach(function(e){ e.removeAttribute('hidden'); });
     document.title='Illusia × '+name;
+    document.documentElement.classList.toggle('longname',name.length>14);
   }
   function hx(h){h=h.replace('#','');return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)/255;});}
   function lum(h){var c=hx(h).map(function(v){return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
@@ -770,7 +777,8 @@ img{display:block;max-width:100%}
       R.setProperty('--b1',d.accent);
       R.setProperty('--b2',(d.accent2&&/^#[0-9a-f]{6}$/i.test(d.accent2))?d.accent2:shift(d.accent,-38));
       R.setProperty('--b1ink',lum(d.accent)>.45?'#000':'#fff');
-    } else if(d.company){ R.setProperty('--b1','#f2f2f2'); R.setProperty('--b2','#6b6b72'); R.setProperty('--b1ink','#000'); }
+    } else if(d.company){ /* black-and-white logo (e.g. A&F): brand in black — subtle black gradient, black pill and × */
+      R.setProperty('--b1','#141416'); R.setProperty('--b2','#5b5b63'); R.setProperty('--b1ink','#fff'); document.documentElement.classList.add('mono'); }
     if(d.logo&&/^https:\/\//.test(d.logo)) document.querySelectorAll('[data-company-logo]').forEach(function(img){
       img.onerror=function(){img.hidden=true;}; img.onload=function(){img.hidden=false;}; img.src=d.logo; });
   }
