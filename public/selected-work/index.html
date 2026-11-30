@@ -1115,12 +1115,73 @@ img{display:block;max-width:100%}
   /* Replays every time a slide comes back into view (Frank, 2026-11-29), not just the first time. */
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){
-      if (e.isIntersecting && e.intersectionRatio >= 0.35) e.target.classList.add('in');
+      /* Tall stacked slides on phones can never reach 35% visible, so "fills 40% of the screen" also counts. */
+      if (e.isIntersecting && (e.intersectionRatio >= 0.35 || e.intersectionRect.height >= innerHeight * 0.4)) e.target.classList.add('in');
       else if (!e.isIntersecting) e.target.classList.remove('in');
     });
-  }, { threshold: [0, 0.35] });
+  }, { threshold: [0,.05,.1,.15,.2,.25,.3,.35,.5,.75,1] });
   document.querySelectorAll('.frame').forEach(function(f){ io.observe(f); });
 })();
 </script>
+<style id="mobile">
+/* ═══ Phone layout (after the Devon deck) ═══
+   Desktop scales a fixed 1600×900 stage; on a phone that makes type ~4px. Below 820px
+   the stage is dropped and each slide becomes a normal stacked section. Desktop untouched. */
+@media (max-width:820px){
+  html,body{scroll-snap-type:none}
+  .deck{gap:0;padding:0 0 40px}
+  .frame{width:100%!important;height:auto!important}
+  .slide{width:100%!important;height:auto!important;transform:none!important;font-size:16px}
+  .pad,.pad.wide{position:relative!important;inset:auto!important;padding:30px 18px 38px!important}
+  .watermark,.counter,.rail{display:none!important}
+  .slate{flex-wrap:wrap;gap:8px;margin-bottom:4px}
+  .slate .tag{font-size:9.5px}
+  .wm{font-size:12px;letter-spacing:.22em}
+  [style*="margin-top:auto"]{margin-top:24px!important}
+  [style*="grid-template-columns"]{grid-template-columns:1fr!important;gap:16px!important}
+  .d1{font-size:42px!important} .d2{font-size:32px!important;max-width:none!important} .d3{font-size:24px!important}
+  .lede{font-size:16.5px!important;max-width:none!important}
+  .label{font-size:10.5px} .tag{font-size:10px}
+  .reelhead{flex-direction:column;align-items:flex-start;gap:6px;margin-top:14px!important}
+  .tile .who{font-size:17px} .tile .what{font-size:9.5px}
+  .vcap{font-size:9px!important;padding:5px 8px!important}
+  .player .vbar{opacity:1}
+  /* cover */
+  .cov{position:relative!important;display:block!important}
+  .cov-l{padding:56px 18px 30px!important;min-height:74svh}
+  .cov-r{padding:22px 18px 34px!important;border-left:0!important;border-top:1px solid var(--hair)}
+  .lockup{font-size:54px!important}
+  .lockup .co{gap:14px}
+  .cologo{width:58px;height:58px;border-radius:15px}
+  .toc a{font-size:19px!important;padding:13px 0!important;gap:14px}
+  .toc a small{font-size:9.5px}
+  /* films: one per row, full width */
+  .grid4,.grid3{grid-template-columns:1fr!important;gap:22px!important;margin:22px 0 0!important}
+  .ent{display:flex!important;flex-direction:column;gap:22px!important;margin-top:18px!important}
+  .ent .quad{grid-template-columns:1fr!important;gap:22px!important}
+  .ent .vert{gap:18px}
+  .ent .vert .tile{width:64%;margin:0 auto}
+  /* who we are */
+  .about{display:flex!important;flex-direction:column;gap:28px!important;margin-top:16px!important}
+  .aboutl .pills{flex-wrap:wrap!important}
+  .aboutstats{margin-top:20px!important;grid-template-columns:1fr 1fr!important}
+  .aboutstats .stat{padding:14px 14px 16px} .aboutstats .stat b{font-size:28px!important}
+  .aboutr>div:first-child{flex-direction:column;align-items:flex-start!important;gap:10px}
+  .aboutr .crew{grid-template-columns:repeat(3,1fr)!important;gap:14px 10px!important}
+  .aboutr .person b{font-size:12px} .aboutr .person span{font-size:8px}
+  /* case study */
+  #cases [style*="repeat(3,1fr)"]{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+  #cases [style*="repeat(5,1fr)"]{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  #cases .stat{padding:14px} #cases .stat b{font-size:28px}
+  #cases .reelcap{font-size:7px}
+  /* contact */
+  #contact .social{position:static!important;transform:none!important;order:3;width:100%;justify-content:flex-start}
+  #contact .glass{padding:26px 20px!important}
+  .chan{grid-template-columns:84px 1fr!important;gap:10px}
+  .chan dd{font-size:16px!important;word-break:break-word}
+  .ask div{font-size:14px}
+  #contact .bleed img{object-position:60% 30%}
+}
+</style>
 </body>
 </html>
