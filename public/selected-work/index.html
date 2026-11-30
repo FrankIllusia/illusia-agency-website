@@ -1110,9 +1110,15 @@ img{display:block;max-width:100%}
       el.style.setProperty('--d', Math.min(base + i * EASE_STEP, CAP).toFixed(2) + 's');
     });
   });
+  /* Team grid: its own quick ripple, left to right, row by row (the shared cap made half the crew land together). */
+  document.querySelectorAll('#about .person').forEach(function(el, i){ el.style.setProperty('--d', (0.45 + i * 0.045).toFixed(2) + 's'); });
+  /* Replays every time a slide comes back into view (Frank, 2026-11-29), not just the first time. */
   var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.18 });
+    es.forEach(function(e){
+      if (e.isIntersecting && e.intersectionRatio >= 0.35) e.target.classList.add('in');
+      else if (!e.isIntersecting) e.target.classList.remove('in');
+    });
+  }, { threshold: [0, 0.35] });
   document.querySelectorAll('.frame').forEach(function(f){ io.observe(f); });
 })();
 </script>
