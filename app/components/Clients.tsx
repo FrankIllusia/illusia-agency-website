@@ -70,7 +70,9 @@ export default function Clients() {
               key={i}
               className={`client-logo${c.ml ? ' client-logo--tight' : ''}`}
               src={c.src}
-              alt={c.name}
+              alt={`${c.name} logo`}
+              loading="lazy"
+              decoding="async"
               style={{
                 height: `${c.h ?? LOGO_HEIGHT}px`,
                 width: 'auto',
