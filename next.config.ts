@@ -2,6 +2,21 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["*.ngrok-free.dev", "*.ngrok-free.app", "*.ngrok.io"],
+  /* Permanent redirects for URLs that already exist out in the world.
+     /contact-us is the link on the public Google place record and was a 404;
+     the rest are old-site paths that may still carry links, plus /talent,
+     which search engines indexed before the page became /team. Each target
+     is a page that returns 200 today — repoint them at /contact, /about and
+     /work as those pages ship. */
+  async redirects() {
+    return [
+      { source: "/contact-us", destination: "/#contact", permanent: true },
+      { source: "/about-us",   destination: "/#about",   permanent: true },
+      { source: "/talent",     destination: "/team",     permanent: true },
+      { source: "/portfolio",  destination: "/#work",    permanent: true },
+      { source: "/case-studies", destination: "/#work",  permanent: true },
+    ];
+  },
   // The decks are self-contained static pages under public/. Next does not
   // serve a directory index, so each one is mapped to its file.
   async rewrites() {
