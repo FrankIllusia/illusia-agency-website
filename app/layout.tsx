@@ -35,11 +35,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'website',
   },
-  // SEO-030. Search Console's URL-prefix property is verified by this tag,
-  // so removing it un-verifies the property and the sitemap stops being
-  // read. Not a secret — it is public in the page source by design.
+  // SEO-030. Both the Search Console and Bing Webmaster properties are
+  // verified by these tags, so removing one un-verifies that property and
+  // the sitemap stops being read. Neither is a secret — they are public in
+  // the page source by design.
   verification: {
     google: 'vR0B5DMiDn03v6v5Lr6P_6fOTESFcRNSnORtgh08cZU',
+    other: { 'msvalidate.01': '5AC3660CE6A1DFD9E6438C3A442BC273' },
   },
   twitter: {
     card: 'summary_large_image',
