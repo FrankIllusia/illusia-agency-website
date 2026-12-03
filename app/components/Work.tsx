@@ -18,6 +18,7 @@ const projects = [
     img: '/images/work/odyssey-thumb.jpg',
     videoSrc: '/images/work/odyssey-web.mp4',
     thumbnail: '/images/work/odyssey-thumb.jpg',
+    alt: 'The Odyssey official movie premiere: red carpet and activation coverage by Illusia Agency',
     wide: true,
   },
   {
@@ -26,9 +27,10 @@ const projects = [
     title: 'Devil Wears Prada 2',
     category: '20th Century Studios',
     year: '2024',
-    img: '/images/work/ig-thumb-1.png',
+    img: '/images/work/ig-thumb-1.jpg',
     videoSrc: '/images/work/dwp2-sizzle-web.mp4',
-    thumbnail: '/images/work/ig-thumb-1.png',
+    thumbnail: '/images/work/ig-thumb-1.jpg',
+    alt: 'Devil Wears Prada 2 premiere content for 20th Century Studios',
     wide: false,
   },
   {
@@ -37,9 +39,10 @@ const projects = [
     title: 'Rove - Summer Launch Hero',
     category: 'Branding · Identity',
     year: '2024',
-    img: '/images/work/rove-thumb.png',
+    img: '/images/work/rove-thumb.jpg',
     videoSrc: '/images/work/rove-web.mp4',
-    thumbnail: '/images/work/rove-thumb.png',
+    thumbnail: '/images/work/rove-thumb.jpg',
+    alt: 'Rove summer launch hero campaign',
     wide: false,
   },
   {
@@ -48,9 +51,10 @@ const projects = [
     title: 'Joby NYC Launch',
     category: 'Illusia Agency 2026',
     year: '2026',
-    img: '/images/work/joby.png',
+    img: '/images/work/joby.jpg',
     videoSrc: '/images/work/ig-reel-5.mp4',
-    thumbnail: '/images/work/joby.png',
+    thumbnail: '/images/work/joby.jpg',
+    alt: 'Joby Aviation NYC vertiport launch event coverage',
     wide: false,
   },
   {
@@ -59,9 +63,10 @@ const projects = [
     title: 'Predator Red Carpet Premiere',
     category: 'Video Marketing',
     year: '2025',
-    img: '/images/work/predator-thumb.png',
+    img: '/images/work/predator-thumb.jpg',
     videoSrc: '/images/work/predator-web.mp4',
-    thumbnail: '/images/work/predator-thumb.png',
+    thumbnail: '/images/work/predator-thumb.jpg',
+    alt: 'Predator red carpet premiere video for 20th Century Studios',
     thumbPosition: 'center 100%',
     wide: false,
   },
@@ -97,7 +102,10 @@ export default function Work() {
                 </RiseIn>
               </div>
               <Reveal delay={0.2}>
-                <a href="#contact" style={{ fontSize: '12px', color: 'rgba(0,0,0,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', borderBottom: '1px solid rgba(0,0,0,0.2)', paddingBottom: '2px' }}>
+                {/* Pointed at #contact, i.e. past the work it promised. Until
+                    /work ships, the capabilities deck is the real "all
+                    projects" page — and it had no inbound link at all. */}
+                <a href="/our-deck" style={{ fontSize: '12px', color: 'rgba(0,0,0,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', borderBottom: '1px solid rgba(0,0,0,0.2)', paddingBottom: '2px' }}>
                   View All Projects →
                 </a>
               </Reveal>
@@ -167,6 +175,8 @@ export default function Work() {
                           src={(p as { videoSrc: string }).videoSrc}
                           playsInline
                           loop
+                          preload="none"
+                          poster={(p as { thumbnail: string }).thumbnail}
                           onClick={() => {
                             const vid = videoRefs.current[p.id];
                             if (vid && playing === p.id) { vid.pause(); setPlaying(null); }
@@ -178,7 +188,11 @@ export default function Work() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={(p as { thumbnail: string }).thumbnail}
-                            alt=""
+                            alt={p.alt}
+                            loading={i === 0 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            width={1280}
+                            height={720}
                             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'thumbPosition' in p ? (p as { thumbPosition: string }).thumbPosition : 'center', display: 'block', zIndex: 2 }}
                           />
                         )}
@@ -219,7 +233,11 @@ export default function Work() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={p.img}
-                          alt={`${p.client} — ${p.title}`}
+                          alt={p.alt}
+                          loading="lazy"
+                          decoding="async"
+                          width={1280}
+                          height={720}
                           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                           onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
                         />

@@ -189,8 +189,9 @@ export default function Services() {
           ))}
         </div>
 
-        {/* Contact header */}
-        <div style={{ marginTop: '64px', maxWidth: '680px', margin: '64px auto 40px' }}>
+        {/* Contact header. Carries id="contact" so the nav and hero CTAs land
+            on the form itself; the anchor used to point at the footer. */}
+        <div id="contact" style={{ marginTop: '64px', maxWidth: '680px', margin: '64px auto 40px', scrollMarginTop: '96px' }}>
           <p className="section-label" style={{ marginBottom: '14px' }}>Let&apos;s Build</p>
           <h2 style={{ fontSize: 'clamp(36px, 5vw, 64px)', fontWeight: 500, color: '#fff', lineHeight: 1.05 }}>
             Ready to elevate your brand?
