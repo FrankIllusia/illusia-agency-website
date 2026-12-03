@@ -801,6 +801,17 @@ html.mono .covh .covco{color:inherit}
       img.onerror=function(){img.hidden=true;}; img.onload=function(){img.hidden=false;}; img.src=d.logo; });
   }
   var qs=new URLSearchParams(location.search), who=qs.get('for');
+  /* ?plain=1 — Illusia only, black & white: no company name/logo/colours even on a tracked link (Frank, 2026-12-03).
+     The link still tracks; "Prepared for <first>" and the sender's email still fill in. */
+  var plain=qs.get('plain')==='1';
+  function plainIllusia(){
+    var R=document.documentElement.style;
+    R.setProperty('--b1','#141416'); R.setProperty('--b2','#5b5b63'); R.setProperty('--b1ink','#fff');
+    document.documentElement.classList.add('mono'); document.documentElement.classList.remove('longname');
+    document.querySelectorAll('[data-company-wrap]').forEach(function(e){ e.setAttribute('hidden',''); });
+    document.title='Illusia — Selected work';
+  }
+  if(plain){ who=null; plainIllusia(); }
   /* White is the default (Frank, 2026-11-29); ?theme=dark gives the black version. */
   if(qs.get('theme')==='dark') document.documentElement.classList.remove('light');
   /* Hand-sent link: look the brand up on the OS (same origin deck-track.js loads from). */
@@ -808,7 +819,7 @@ html.mono .covh .covco{color:inherit}
     var os=(qs.get('os')&&/^http:\/\/localhost:\d+$/.test(qs.get('os')))?qs.get('os'):'https://illusiaos.com';
     fetch(os+'/api/deck/brand?for='+encodeURIComponent(who)).then(function(r){return r.json();}).then(brand).catch(function(){});
   }
-  document.addEventListener('illusia:company',function(e){ brand(e.detail); });
+  document.addEventListener('illusia:company',function(e){ if(plain){ sender(e.detail&&e.detail.from); plainIllusia(); } else brand(e.detail); });
   /* Contents links page the deck like the arrow keys do. */
   document.querySelectorAll('.toc a').forEach(function(a){ a.addEventListener('click',function(ev){
     var t=document.querySelector(a.getAttribute('href')); if(!t) return; ev.preventDefault();
