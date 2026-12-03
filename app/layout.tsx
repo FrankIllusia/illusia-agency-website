@@ -35,6 +35,12 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'website',
   },
+  // SEO-030. Search Console's URL-prefix property is verified by this tag,
+  // so removing it un-verifies the property and the sitemap stops being
+  // read. Not a secret — it is public in the page source by design.
+  verification: {
+    google: 'vR0B5DMiDn03v6v5Lr6P_6fOTESFcRNSnORtgh08cZU',
+  },
   twitter: {
     card: 'summary_large_image',
     site: '@illusiaagency',
