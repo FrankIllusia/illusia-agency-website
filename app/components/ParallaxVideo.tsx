@@ -1,30 +1,32 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SIZZLE_CLIPS = [
-  '/images/airo-web.mp4',
-  '/images/disney-tron-web.mp4',
-  '/images/hunger-games-web.mp4',
-  '/images/wooooo-energy-web.mp4',
-  '/images/innovation-vertiport-web.mp4',
-  '/images/mike-tyson-recap-web.mp4',
-];
+/* ── Hero reel ───────────────────────────────────────────────────────────────
+   One cut film, replacing the six full-length recaps (5.5 minutes, 55MB) that
+   used to rotate through here on a 10s timer. 42 shots, ~1.6s each.
 
-/* Frame from the first clip — without it the section was a black box until
-   the video buffered. */
-const SIZZLE_POSTER = '/images/sizzle-poster.jpg';
+   Two encodes: the sources top out at 960x540, so 720p is already above native
+   for most shots and 1080p mostly buys a cleaner upscale on large displays.
+   We pick per-viewport rather than making phones pull the big one.
+──────────────────────────────────────────────────────────────────────────── */
+const REEL_1080 = '/images/hero-reel-1080.mp4';
+const REEL_720 = '/images/hero-reel-720.mp4';
+const REEL_POSTER = '/images/hero-reel-poster.jpg';
+
+/* Fine grain, as an inline SVG so it costs no request. Grain is what keeps
+   upscaled footage from reading as soft — it gives the eye a consistent
+   high-frequency texture to land on instead of the mush between real detail. */
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")";
 
 export default function ParallaxVideo() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [fading, setFading] = useState(false);
-  const clipIndexRef = useRef(0);
-  const clipTimesRef = useRef<number[]>(SIZZLE_CLIPS.map(() => 0));
 
   /* Safari refuses inline autoplay in Low Power Mode and Low Data Mode, and
      paints its own play button over the clip when it does. There's no way to
@@ -32,14 +34,20 @@ export default function ParallaxVideo() {
      on every signal that might let it through.
 
      Every retry is gated on the section being in view. play() forces a load
-     no matter what `preload` says, so an ungated attempt on mount fetched the
-     whole clip at scroll 0 — the thing preload="none" is there to prevent. */
+     no matter what `preload` says, so an ungated attempt on mount fetches the
+     whole reel at scroll 0 — the thing preload="none" is there to prevent. */
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    /* Muted has to hold as a property, not just the server-rendered attribute. */
-    video.muted = true;
+    video.muted = true; // has to hold as a property, not just the attribute
+
+    // Chose here rather than with <source media>, which browsers ignore for
+    // video. Honour Data Saver when the browser exposes it.
+    type Conn = { saveData?: boolean };
+    const conn = (navigator as Navigator & { connection?: Conn }).connection;
+    const wantsLight = conn?.saveData === true || window.innerWidth < 1280;
+    video.src = wantsLight ? REEL_720 : REEL_1080;
 
     let inView = false;
     const attempt = () => { if (inView) video.play().catch(() => {}); };
@@ -71,41 +79,7 @@ export default function ParallaxVideo() {
     };
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const video = videoRef.current;
-
-      // Save where this clip is up to
-      if (video) clipTimesRef.current[clipIndexRef.current] = video.currentTime;
-
-      setFading(true);
-
-      setTimeout(() => {
-        const nextIndex = (clipIndexRef.current + 1) % SIZZLE_CLIPS.length;
-        clipIndexRef.current = nextIndex;
-
-        const v = videoRef.current;
-        if (!v) return;
-
-        const resumeAt = clipTimesRef.current[nextIndex];
-
-        const seekAndPlay = () => {
-          v.currentTime = resumeAt;
-          v.play().catch(() => {});
-        };
-
-        v.src = SIZZLE_CLIPS[nextIndex];
-        v.addEventListener('loadedmetadata', seekAndPlay, { once: true });
-        v.load();
-
-        setFading(false);
-      }, 300);
-    }, 10000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  // Parallax scroll effect
+  // Parallax drift
   useEffect(() => {
     const section = sectionRef.current;
     const video = videoRef.current;
@@ -117,43 +91,32 @@ export default function ParallaxVideo() {
       {
         yPercent: 15,
         ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true },
       }
     );
 
     return () => {
-      ScrollTrigger.getAll().forEach(st => {
-        if (st.vars.trigger === section) st.kill();
-      });
+      ScrollTrigger.getAll().forEach(st => { if (st.vars.trigger === section) st.kill(); });
     };
   }, []);
+
+  const layer: React.CSSProperties = { position: 'absolute', inset: 0, pointerEvents: 'none' };
 
   return (
     <section
       ref={sectionRef}
-      style={{
-        position: 'relative',
-        height: '80vh',
-        overflow: 'hidden',
-        background: '#000',
-      }}
+      style={{ position: 'relative', height: '80vh', overflow: 'hidden', background: '#000' }}
     >
       <video
         ref={videoRef}
-        src={SIZZLE_CLIPS[0]}
-        poster={SIZZLE_POSTER}
+        poster={REEL_POSTER}
         muted
         loop
         playsInline
-        /* No `autoPlay`: it overrides preload="none" and Chrome fetched the
-           whole 2.3MB clip at scroll 0, while the section was still two
-           screens away. The IntersectionObserver below calls play() when it
-           actually comes into view, which is what autoPlay was for. */
+        /* No `autoPlay`: it overrides preload="none" and Chrome pulls the whole
+           reel at scroll 0, while the section is still two screens away. The
+           IntersectionObserver above calls play() when it actually comes into
+           view, which is what autoPlay was for. `src` is set there too. */
         preload="none"
         style={{
           position: 'absolute',
@@ -163,15 +126,31 @@ export default function ParallaxVideo() {
           top: '-15%',
           objectFit: 'cover',
           display: 'block',
-          opacity: fading ? 0 : 1,
-          transition: 'opacity 0.3s ease',
+          /* The reel is upscaled from 960x540 masters. A touch of saturation
+             and contrast makes it read richer rather than washed. */
+          filter: 'saturate(1.06) contrast(1.03)',
         }}
       />
+
+      {/* ── Glass treatment ──────────────────────────────────────────────────
+          Three stacked layers that together stop the eye settling on the
+          softness of the upscale: a top/bottom scrim, a vignette that pulls
+          attention to the centre of frame, and fine grain over the top. */}
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        background: 'linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.25) 100%)',
-        pointerEvents: 'none',
+        ...layer,
+        background:
+          'linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.08) 38%, rgba(0,0,0,0.10) 62%, rgba(0,0,0,0.50) 100%)',
+      }} />
+      <div style={{
+        ...layer,
+        background: 'radial-gradient(120% 85% at 50% 50%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.38) 100%)',
+      }} />
+      <div style={{
+        ...layer,
+        backgroundImage: GRAIN,
+        backgroundSize: '160px 160px',
+        opacity: 0.16,
+        mixBlendMode: 'overlay',
       }} />
     </section>
   );
