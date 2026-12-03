@@ -123,9 +123,9 @@ export default function LoadingScreen() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img ref={bodyRef}     src="/images/illusia-icon-body.png"      alt="Illusia" style={layerStyle} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={dotLeftRef}  src="/images/illusia-icon-dot-left.png"  alt="" style={layerStyle} />
+        <img ref={dotLeftRef}  src="/images/illusia-icon-dot-left.png"  alt="" aria-hidden="true" style={layerStyle} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={dotRightRef} src="/images/illusia-icon-dot-right.png" alt="" style={layerStyle} />
+        <img ref={dotRightRef} src="/images/illusia-icon-dot-right.png" alt="" aria-hidden="true" style={layerStyle} />
       </div>
     </>
   );

@@ -9,7 +9,7 @@ const examples = [
     title: 'Carmelo Anthony — STAYME7O Brooklyn Tour',
     type: 'video',
     src: '/images/ai/carmelo-web.mp4',
-    poster: '/images/ai/carmelo-thumb.png',
+    poster: '/images/ai/carmelo-thumb.jpg',
     tool: 'Video',
   },
   {
@@ -17,7 +17,7 @@ const examples = [
     title: 'Miami Swim Week — Renuvion',
     type: 'video',
     src: '/images/ai/miami-swim-web.mp4',
-    poster: '/images/ai/miami-swim-thumb.png',
+    poster: '/images/ai/miami-swim-thumb.jpg',
     tool: 'Video',
   },
   {
@@ -33,7 +33,7 @@ const examples = [
     title: 'Garmany Goodfellas Promo',
     type: 'video',
     src: '/images/ai/one-shot-web.mp4',
-    poster: '/images/ai/garmany-thumb.png',
+    poster: '/images/ai/garmany-thumb.jpg',
     tool: 'Video',
   },
   {
@@ -142,6 +142,7 @@ function AICard({ item }: { item: typeof examples[0] }) {
           ref={videoRef}
           className="ai-video"
           loop playsInline
+          preload="none"
           poster={item.poster || undefined}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', zIndex: 1 }}
           src={item.src}
@@ -153,6 +154,8 @@ function AICard({ item }: { item: typeof examples[0] }) {
         <img
           src={item.src}
           alt={item.title}
+          loading="lazy"
+          decoding="async"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', zIndex: 1 }}
           onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
         />

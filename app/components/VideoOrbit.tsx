@@ -126,7 +126,10 @@ export default function VideoFan() {
                 muted
                 loop
                 playsInline
-                preload="auto"
+                /* The three reels are ~32MB together and only play on hover
+                   (or on mount on touch). "auto" fetched all of them on page
+                   load; play() loads on demand and the poster covers the gap. */
+                preload="none"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
               {/* Project label — subtle, over a faint gradient for legibility.

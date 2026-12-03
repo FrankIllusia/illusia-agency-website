@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import VideoOrbit from './VideoOrbit';
 import { ParallaxY, Reveal, ScrubText } from './fx';
+import { SITE } from '@/lib/site';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,6 +80,8 @@ export default function About() {
             setTimeout(() => scrambleTo(el as HTMLElement, final, 1.1), i * 120);
           });
         },
+        // The values are rendered server-side (see below), so there is
+        // nothing to reveal if the animation never runs.
       });
     });
     return () => ctx.revert();
@@ -128,29 +131,58 @@ export default function About() {
 
           {/* Right — description + CTA */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
-            <Reveal><p style={{
-              fontSize: 'clamp(15px, 1.6vw, 18px)',
-              color: 'rgba(255,255,255,0.5)',
-              lineHeight: 1.75,
-              maxWidth: '480px',
-            }}>
-              We become the full content marketing arm of your business — managing strategy, production, and distribution so your brand shows up with consistency and authority across every platform. Every partner we take on gets a team fully committed to building a high-end, trustworthy presence worth following.
-            </p></Reveal>
+            {/* Two paragraphs share one slot so the column's 48px gap still
+                separates copy from stats, not sentence from sentence. */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <Reveal><p style={{
+                fontSize: 'clamp(15px, 1.6vw, 18px)',
+                color: 'rgba(255,255,255,0.65)',
+                lineHeight: 1.75,
+                maxWidth: '480px',
+              }}>
+                {SITE.boilerplate}
+              </p></Reveal>
+
+              <Reveal><p style={{
+                fontSize: 'clamp(15px, 1.6vw, 18px)',
+                color: 'rgba(255,255,255,0.5)',
+                lineHeight: 1.75,
+                maxWidth: '480px',
+              }}>
+                We become the full content marketing arm of your business — managing strategy, production, and distribution so your brand shows up with consistency and authority across every platform. Every partner we take on gets a team fully committed to building a high-end, trustworthy presence worth following.
+              </p></Reveal>
+            </div>
 
             {/* Stats */}
+            {/* The values used to ship as "—" and be filled in by the
+                scramble animation, so crawlers and AI fetchers read
+                "— Organic views — Active brands". They are server-rendered
+                now; the count-up just animates over text that is already
+                there. Figures come from lib/site.ts. */}
             <div ref={statsRef} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', maxWidth: '360px' }}>
               {[
-                { stat: '800M+', label: 'Organic views' },
-                { stat: '50+',   label: 'Active brands' },
-                { stat: '2023',  label: 'Founded' },
-                { stat: 'NJ/NYC', label: 'HQ' },
+                { stat: SITE.stats.views,   label: 'Organic views' },
+                { stat: SITE.stats.brands,  label: 'Active brands' },
+                { stat: SITE.stats.founded, label: 'Founded' },
+                { stat: SITE.stats.hq,      label: 'HQ' },
               ].map(item => (
-                <div key={item.stat} style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '16px' }}>
+                <div key={item.label} style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '16px' }}>
                   <p
                     data-stat={item.stat}
-                    style={{ fontSize: '24px', fontWeight: 600, color: '#fff', letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}
+                    style={{
+                      // "Howell, NJ · NYC" is twice the length of the figures
+                      // it sits beside and wrapped onto two lines at 24px,
+                      // shunting its label out of alignment with the others.
+                      fontSize: item.stat.length > 8 ? '17px' : '24px',
+                      fontWeight: 600,
+                      color: '#fff',
+                      letterSpacing: '-0.02em',
+                      fontVariantNumeric: 'tabular-nums',
+                      whiteSpace: 'nowrap',
+                      lineHeight: item.stat.length > 8 ? 1.6 : 1.2,
+                    }}
                   >
-                    —
+                    {item.stat}
                   </p>
                   <p style={{ fontSize: '11px', color: 'rgba(255,255,255,0.35)', marginTop: '4px', letterSpacing: '0.06em', textTransform: 'uppercase' }}>{item.label}</p>
                 </div>

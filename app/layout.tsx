@@ -2,28 +2,46 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import Nav from './components/Nav';
+import Footer from './components/Footer';
 import LoadingScreen from './components/LoadingScreen';
 import { SmoothScroll } from './components/fx';
+import { JsonLd, organizationGraph } from '@/lib/schema';
+import { SITE } from '@/lib/site';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
   // Without this, OG/Twitter image URLs resolve against localhost and every
-  // shared link previews broken once deployed.
-  metadataBase: new URL('https://illusiaagency.com'),
-  title: 'Illusia Agency — Creative Production',
-  description: 'We build empires. Cinematic content, brand campaigns, and creative strategy for the world\'s most recognizable brands.',
+  // shared link previews broken once deployed. It also makes the relative
+  // `alternates.canonical` on each route resolve to an absolute URL.
+  metadataBase: new URL(SITE.url),
+  // Title and description lead with the service and the place. The old pair
+  // ("Creative Production" / "We build empires") carried neither, so nothing
+  // told Google or an answer engine what Illusia does or where.
+  title: 'Illusia Agency | Social-First Video & Content Production, NJ & NYC',
+  description:
+    'Illusia is a social-first content production agency in Howell, NJ serving New Jersey, New York City and nationwide: event and activation video, short-form social content, brand films, UGC and podcasts.',
+  // Next normalises this to the apex with no trailing slash, matching the
+  // URL it actually serves. Any route added from here on must set its own
+  // `alternates.canonical`, or it silently inherits the homepage's.
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Illusia Agency',
-    description: 'Creative Production Agency',
-    url: 'https://illusiaagency.com',
-    siteName: 'Illusia Agency',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
+    title: 'Illusia Agency — Social-First Brand Content, NJ & NYC',
+    description:
+      'Event and activation video, short-form social content and brand films from an 18-person in-house team in Howell, NJ, with priority edits inside 24 hours.',
+    url: SITE.url,
+    siteName: SITE.name,
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Illusia Agency — social-first content production, NJ & NYC' }],
+    locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     site: '@illusiaagency',
+    title: 'Illusia Agency — Social-First Brand Content, NJ & NYC',
+    description:
+      'Event and activation video, short-form social content and brand films from an 18-person in-house team in Howell, NJ, with priority edits inside 24 hours.',
+    images: ['/og-image.jpg'],
   },
 };
 
@@ -37,6 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LoadingScreen />
         <Nav />
         <main>{children}</main>
+        <Footer />
+        <JsonLd data={organizationGraph()} />
       </body>
     </html>
   );

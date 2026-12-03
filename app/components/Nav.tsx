@@ -4,11 +4,15 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { scrollToEl } from './fx';
 
+/* Real routes, not hash fragments: these render as <a href> so the homepage
+   has a crawlable internal link graph. Work, Services and About are still
+   homepage sections, so they point at root-relative anchors — swap each one
+   for its own route as that page ships. Team is already a real page. */
 const links = [
-  { label: 'Work',     href: '#work'     },
-  { label: 'Services', href: '#services' },
-  { label: 'About',    href: '#about'    },
-  { label: 'Team',     href: '#team'     },
+  { label: 'Work',     href: '/#work'     },
+  { label: 'Services', href: '/#services' },
+  { label: 'About',    href: '/#about'    },
+  { label: 'Team',     href: '/team'      },
 ];
 
 export default function Nav() {
@@ -34,12 +38,18 @@ export default function Nav() {
     return () => window.removeEventListener('illusiaLoaded', onLoaded);
   }, []);
 
-  const scrollTo = (href: string) => {
+  // Same-page anchors ("/#work") scroll through Lenis — native
+  // scrollIntoView fights it for scroll position and lands short. Anything
+  // else (and any anchor followed from another route) falls through to the
+  // link's own navigation.
+  const onNavClick = (href: string) => (e: React.MouseEvent) => {
     setMenuOpen(false);
-    const el = document.querySelector(href);
-    // Route through Lenis — native scrollIntoView fights it for scroll
-    // position and lands short. Falls back to native when Lenis is off.
-    if (el) scrollToEl(el);
+    const hash = href.startsWith('/#') ? href.slice(1) : null;
+    if (!hash || window.location.pathname !== '/') return;
+    const el = document.querySelector(hash);
+    if (!el) return;
+    e.preventDefault();
+    scrollToEl(el);
   };
 
   return (
@@ -122,7 +132,8 @@ export default function Nav() {
 
           {/* Right — CTA pill */}
           <a
-            href="mailto:parker@illusiaagency.com?subject=We%27re%20Interested%20In%20Working%20Together!"
+            href="/#contact"
+            onClick={onNavClick('/#contact')}
             style={{
               display: 'flex', alignItems: 'center', gap: '4px',
               background: '#fff',
@@ -159,26 +170,28 @@ export default function Nav() {
         transition: 'opacity 0.3s',
       }}>
         {links.map(l => (
-          <button
+          <Link
             key={l.href}
-            onClick={() => scrollTo(l.href)}
+            href={l.href}
+            onClick={onNavClick(l.href)}
             style={{
-              background: 'none', border: 'none',
               color: '#fff',
               fontSize: 'clamp(36px, 7vw, 72px)',
               fontWeight: 500,
               letterSpacing: '-0.03em',
+              textDecoration: 'none',
               cursor: 'pointer',
               transition: 'opacity 0.2s',
             }}
-            onMouseEnter={e => ((e.currentTarget as HTMLButtonElement).style.opacity = '0.4')}
-            onMouseLeave={e => ((e.currentTarget as HTMLButtonElement).style.opacity = '1')}
+            onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.opacity = '0.4')}
+            onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.opacity = '1')}
           >
             {l.label}
-          </button>
+          </Link>
         ))}
         <a
-          href="mailto:parker@illusiaagency.com?subject=We%27re%20Interested%20In%20Working%20Together!"
+          href="/#contact"
+          onClick={onNavClick('/#contact')}
           style={{
             marginTop: '32px',
             background: '#fff', color: '#000',
