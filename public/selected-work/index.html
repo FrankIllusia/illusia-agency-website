@@ -513,7 +513,7 @@ html.mono .covh .covco{color:inherit}
           <li><a href="#about"><span>02</span><div>Who we are<small>One team, in house · NJ / NYC</small></div></a></li>
           <li><a href="#recent"><span>03</span><div>Some recent work<small>Odyssey · Devil Wears Prada 2 · Ciara · Tyson · Celsius</small></div></a></li>
           <li><a href="#enterprise"><span>04</span><div>Enterprise<small>Salesforce · Joby · Blade F1 · Expedia · TruNorth</small></div></a></li>
-          <li><a href="#contact"><span>05</span><div>Let's scope it<small>frank@illusiaagency.com</small></div></a></li>
+          <li><a href="#contact"><span>05</span><div>Let's scope it<small data-from-email>frank@illusiaagency.com</small></div></a></li>
         </ol>
       </div>
     </div>
@@ -740,7 +740,7 @@ html.mono .covh .covco{color:inherit}
         <div class="glass" style="padding:44px 46px 40px;display:flex;flex-direction:column">
           <h2 class="d2">Let's scope the production.</h2>
           <dl style="margin-top:auto;padding-top:32px">
-            <div class="chan"><dt>Email</dt><dd><a href="mailto:frank@illusiaagency.com">frank@illusiaagency.com</a></dd></div>
+            <div class="chan"><dt>Email</dt><dd><a href="mailto:frank@illusiaagency.com" data-from-email>frank@illusiaagency.com</a></dd></div>
             <div class="chan"><dt>Web</dt><dd><a href="https://illusiaagency.com">illusiaagency.com</a></dd></div>
             <div class="chan"><dt>Instagram</dt><dd><a href="https://instagram.com/illusiaagency">@illusiaagency</a></dd></div>
           </dl>
@@ -780,8 +780,15 @@ html.mono .covh .covco{color:inherit}
     if(d){H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;}H=(H*60+deg+360)%360;
     var C=(1-Math.abs(2*l-1))*s,X=C*(1-Math.abs((H/60)%2-1)),m=l-C/2,rgb=H<60?[C,X,0]:H<120?[X,C,0]:H<180?[0,C,X]:H<240?[0,X,C]:H<300?[X,0,C]:[C,0,X];
     return '#'+rgb.map(function(v){return Math.round((v+m)*255).toString(16).padStart(2,'0');}).join('');}
+  /* Contact email = whoever sent this personal link (Frank or Parker), from /api/deck/t → from. */
+  function sender(f){
+    var em=f&&String(f.email||'').toLowerCase();
+    if(!em||!/^[a-z0-9._-]+@illusiaagency\.com$/.test(em)) return;
+    document.querySelectorAll('[data-from-email]').forEach(function(e){ e.textContent=em; if(e.tagName==='A') e.href='mailto:'+em; });
+  }
   function brand(d){
     if(!d) return;
+    sender(d.from);
     if(d.company) show(d.company);
     var R=document.documentElement.style;
     if(d.accent&&/^#[0-9a-f]{6}$/i.test(d.accent)){
