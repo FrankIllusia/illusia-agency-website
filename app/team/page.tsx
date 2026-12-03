@@ -1,4 +1,19 @@
-'use client';
+import type { Metadata } from 'next';
+import { SITE } from '@/lib/site';
+
+export const metadata: Metadata = {
+  title: 'Our Team | Illusia Agency — Directors, Editors & Producers, NJ & NYC',
+  description:
+    'Meet the 18-person in-house team behind Illusia Agency: co-founders Parker Russo and Danny Drew plus directors, videographers, editors, producers and social media managers in Howell, NJ.',
+  alternates: { canonical: '/team' },
+  openGraph: {
+    title: 'Our Team | Illusia Agency',
+    description:
+      'The 18-person in-house team behind Illusia Agency — directors, videographers, editors, producers and social media managers in Howell, NJ.',
+    url: `${SITE.url}/team`,
+    type: 'profile',
+  },
+};
 
 const team = [
   { name: 'Parker Russo',       role: 'Co-Founder, Chief Executive Officer',          img: '/images/team/parker.jpg'  },
@@ -20,9 +35,9 @@ const team = [
   { name: 'Jordin Hugger',      role: 'Content & Brand Coordinator',                  img: '/images/team/jordin.jpg'  },
 ];
 
-export default function TalentPage() {
+export default function TeamPage() {
   return (
-    <main style={{ background: '#000', minHeight: '100vh', paddingTop: '64px' }}>
+    <div style={{ background: '#000', minHeight: '100vh', paddingTop: '64px' }}>
 
       {/* ── Header ───────────────────────────────────────────────── */}
       <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '80px 32px 64px' }}>
@@ -75,7 +90,11 @@ export default function TalentPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={member.img}
-                  alt={member.name}
+                  alt={`${member.name}, ${member.role} at Illusia Agency`}
+                  loading="lazy"
+                  decoding="async"
+                  width={390}
+                  height={520}
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -86,7 +105,6 @@ export default function TalentPage() {
                     zIndex: 1,
                     filter: 'grayscale(100%)',
                   }}
-                  onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
               </div>
 
@@ -130,6 +148,6 @@ export default function TalentPage() {
         </div>
       </div>
 
-    </main>
+    </div>
   );
 }

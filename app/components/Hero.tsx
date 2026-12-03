@@ -100,9 +100,12 @@ export default function Hero() {
             maxWidth: '960px',
           }}
         >
-          <p className="section-label" style={{ marginBottom: '28px' }}>Content Production Agency</p>
-
           <h1 className="hero-headline">
+            {/* The eyebrow lives inside the H1: engines lean on the H1 to
+                decide what a business is, and "We make content impossible to
+                scroll past" names neither a service nor a place. It reads as
+                the small-caps label it always was. */}
+            <span className="section-label hero-eyebrow">Social-First Content Production Agency in NJ &amp; NYC</span>
             <div style={{ overflow: 'hidden' }}><span ref={line1Ref} style={{ display: 'block' }}>We make content</span></div>
             <div style={{ overflow: 'hidden' }}><span ref={line2Ref} style={{ display: 'block', fontWeight: 800, color: '#fff' }}>impossible to</span></div>
             <div style={{ overflow: 'hidden' }}><span ref={line3Ref} style={{ display: 'block' }}>scroll past.</span></div>
@@ -111,6 +114,14 @@ export default function Hero() {
           <div ref={subRef} style={{ marginTop: '36px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '24px' }}>
             <p style={{ fontSize: 'clamp(15px, 1.8vw, 18px)', color: 'rgba(255,255,255,0.55)', maxWidth: '520px', lineHeight: 1.6 }}>
               Trusted by hundreds of brands. Seen by hundreds of millions. Built by one creative team.
+            </p>
+            {/* First paragraph under the hero — the passage engines and LLMs
+                quote. States who, what and where in plain language. */}
+            <p style={{ fontSize: 'clamp(13px, 1.4vw, 15px)', color: 'rgba(255,255,255,0.4)', maxWidth: '660px', lineHeight: 1.75 }}>
+              Illusia Agency is a social-first creative production company based in Howell, New
+              Jersey. Our in-house team of directors, editors and producers films events, brand
+              activations, premieres and ongoing social content for brands and agencies in New
+              Jersey, New York City and nationwide, with priority edits delivered within 24 hours.
             </p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
               <a
@@ -148,6 +159,20 @@ export default function Hero() {
            390px with no margin. Below 700px the size scales with the
            viewport instead. The 48px cap meets the desktop clamp exactly at
            700px, so there's no jump at the breakpoint. */
+        /* Inside the H1 but visually the old eyebrow: block-level, its own
+           small type, and the 28px gap the <p> used to leave. */
+        .hero-eyebrow {
+          display: block;
+          margin-bottom: 28px;
+          font-weight: 400;
+          line-height: 1.4;
+          letter-spacing: 0.15em;
+        }
+
+        @media (max-width: 700px) {
+          .hero-eyebrow { font-size: 10px; margin-bottom: 20px; letter-spacing: 0.12em; }
+        }
+
         .hero-headline {
           font-size: clamp(48px, 6.8vw, 88px);
           font-weight: 500;
