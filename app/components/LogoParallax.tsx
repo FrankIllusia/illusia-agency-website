@@ -68,16 +68,69 @@ export default function LogoParallax() {
     setSize();
     window.addEventListener('resize', setSize);
 
-    // Preload all frames; draw frame 0 immediately when ready
+    /* The 358 frames are ~18MB. Firing them all on mount — 358 parallel
+       requests — saturated the connection while the hero was still painting
+       and was, by a wide margin, the heaviest thing on the page.
+
+       Instead: frame 0 immediately, so the canvas is never blank, and the
+       rest once the section is within a viewport of the scroll position, in
+       small sequential batches. onUpdate below already no-ops on a frame
+       that has not arrived, so a partially loaded sequence just means a
+       coarser flipbook for a moment, never a broken one. */
     framesRef.current = new Array(FRAME_COUNT).fill(null);
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      const img = new Image();
-      img.src = `/images/blade-frames/${String(i).padStart(4, '0')}.jpg`;
-      img.onload = () => {
-        framesRef.current[i] = img;
-        if (i === 0) drawFrame(img);
-      };
-    }
+    let cancelled = false;
+
+    const loadFrame = (i: number) =>
+      new Promise<void>(resolve => {
+        const img = new Image();
+        img.src = `/images/blade-frames/${String(i).padStart(4, '0')}.webp`;
+        const done = () => {
+          framesRef.current[i] = img;
+          if (i === 0 && currentFrameRef.current < 0) drawFrame(img);
+          resolve();
+        };
+        img.onload = done;
+        img.onerror = () => resolve();
+      });
+
+    void loadFrame(0);
+
+    const BATCH = 8;
+    const loadRest = async () => {
+      for (let i = 1; i < FRAME_COUNT && !cancelled; i += BATCH) {
+        await Promise.all(
+          Array.from({ length: Math.min(BATCH, FRAME_COUNT - i) }, (_, k) => loadFrame(i + k))
+        );
+      }
+    };
+
+    /* Two gates, both of which must open. The section sits directly under
+       the hero, so an IntersectionObserver alone fires at scroll 0 and the
+       sequence still races the hero for bandwidth. Waiting for `load` as
+       well means the hero's LCP is already settled before 18MB of frames
+       starts arriving. */
+    let seen = false;
+    let loaded = document.readyState === 'complete';
+    const maybeStart = () => {
+      if (!seen || !loaded) return;
+      void loadRest();
+    };
+
+    const io = new IntersectionObserver(
+      entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        seen = true;
+        maybeStart();
+      },
+      // Half a viewport of lead time: the frames are arriving well before
+      // the section is actually scrubbing.
+      { rootMargin: '50% 0px' }
+    );
+    io.observe(container);
+
+    const onLoad = () => { loaded = true; maybeStart(); };
+    if (!loaded) window.addEventListener('load', onLoad, { once: true });
 
     const st = ScrollTrigger.create({
       trigger: container,
@@ -99,6 +152,9 @@ export default function LogoParallax() {
     });
 
     return () => {
+      cancelled = true;
+      io.disconnect();
+      window.removeEventListener('load', onLoad);
       window.removeEventListener('resize', setSize);
       st.kill();
     };
