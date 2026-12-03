@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
       { source: "/illusia-capabilities", destination: "/illusia-capabilities/index.html" },
       { source: "/anne-klein-ss27", destination: "/anne-klein-ss27/index.html" },
       { source: "/selected-work", destination: "/selected-work/index.html" },
+      { source: "/gpj-deck", destination: "/gpj-deck/index.html" },
     ];
   },
 };
