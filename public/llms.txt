@@ -1,6 +1,6 @@
 # Illusia Agency
 
-> Illusia Agency (Illusia Agency LLC, formerly PJR Agency) is a social-first creative production company based in Howell, New Jersey (2212 US Highway 9, Howell, NJ 07731). An 18-person in-house team of strategists, directors, photographers, editors and creatives produces event and brand-activation video, short-form social content, brand films, UGC, AI-generated campaigns, live-stream and podcast production for brands, agencies and public figures across New Jersey, New York City and nationwide.
+> Illusia Agency (Illusia Agency LLC, formerly PJR Agency) is a social-first creative production company based in Howell, New Jersey (2212 US Highway 9, Howell, NJ 07731). A 17-person in-house team of strategists, directors, photographers, editors and creatives produces event and brand-activation video, short-form social content, brand films, UGC, AI-generated campaigns, live-stream and podcast production for brands, agencies and public figures across New Jersey, New York City and nationwide.
 
 Key facts:
 - Positioning: social-first brand content, premium production built to perform on Instagram, TikTok, YouTube and X.
@@ -13,8 +13,12 @@ Key facts:
 
 ## Company
 - [Illusia Agency](https://illusiaagency.com/): homepage — work, services, team and enquiry form
+- [Work](https://illusiaagency.com/work): premieres, red carpets, brand activations and social campaigns
+- [Services](https://illusiaagency.com/services): video marketing, social strategy, AI content, live production, branding, web design, podcasting
+- [About](https://illusiaagency.com/about): who Illusia is, founders, studio and clients
+- [Team](https://illusiaagency.com/team): the 17-person in-house team
+- [Contact](https://illusiaagency.com/contact): start a project — address, phone and enquiry form
 - [Capabilities & credentials deck](https://illusiaagency.com/our-deck): services, output model, case studies and team
-- [Team](https://illusiaagency.com/team): the 18-person in-house team
 
 ## Services
 Illusia produces, as sections of the homepage today and as dedicated pages in progress:
@@ -36,6 +40,6 @@ Case studies are published in the capabilities deck at https://illusiaagency.com
 - Ready or Not 2 premiere BTS for Searchlight Pictures, produced for Experiential Supply Co.
 
 # Notes
-Dedicated service, location and case-study pages (/services/*, /new-jersey-video-production,
-/nyc-video-production, /studio, /work/*, /about, /faq, /contact) are in progress and will be
-added here as each goes live. Only URLs listed above currently resolve.
+Dedicated service-detail, location and case-study pages (/services/*,
+/new-jersey-video-production, /nyc-video-production, /studio, /work/<project>, /faq) are in
+progress and will be added here as each goes live. Only URLs listed above currently resolve.

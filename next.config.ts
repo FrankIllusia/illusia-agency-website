@@ -22,20 +22,24 @@ export const DECK_REWRITES = [
 export const PUBLIC_DECKS = ["/our-deck"];
 
 const nextConfig: NextConfig = {
+  // One URL form: /work, never /work/. Canonicals, sitemap and og:url agree.
+  trailingSlash: false,
   allowedDevOrigins: ["*.ngrok-free.dev", "*.ngrok-free.app", "*.ngrok.io"],
   /* Permanent redirects for URLs that already exist out in the world.
-     /contact-us is the link on the public Google place record and was a 404;
-     the rest are old-site paths that may still carry links, plus /talent,
-     which search engines indexed before the page became /team. Each target
-     is a page that returns 200 today — repoint them at /contact, /about and
-     /work as those pages ship. */
+     /contact-us is the link on the public Google place record; the rest are
+     old-site paths that may still carry links, plus /talent, which search
+     engines indexed before the page became /team. Every target is a real
+     page — a redirect to a /#fragment resolves to the homepage as far as
+     Google is concerned and passes nothing on. */
   async redirects() {
     return [
-      { source: "/contact-us", destination: "/#contact", permanent: true },
-      { source: "/about-us",   destination: "/#about",   permanent: true },
-      { source: "/talent",     destination: "/team",     permanent: true },
-      { source: "/portfolio",  destination: "/#work",    permanent: true },
-      { source: "/case-studies", destination: "/#work",  permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/about-us",   destination: "/about",   permanent: true },
+      { source: "/talent",     destination: "/team",    permanent: true },
+      { source: "/portfolio",  destination: "/work",    permanent: true },
+      { source: "/case-studies", destination: "/work",  permanent: true },
+      { source: "/our-work",   destination: "/work",    permanent: true },
+      { source: "/service",    destination: "/services", permanent: true },
     ];
   },
   // The decks are self-contained static pages under public/. Next does not

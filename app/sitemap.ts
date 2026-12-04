@@ -1,30 +1,44 @@
 import type { MetadataRoute } from 'next';
-import { SITE } from '@/lib/site';
+import { execFileSync } from 'node:child_process';
+import { PAGES, canonicalFor, type PageKey } from '@/lib/seo';
 
-/* Indexable routes only — the client decks listed in robots.ts are
-   deliberately absent, as are the noindex ones.
+/* Indexable routes only. Private decks carry X-Robots-Tag: noindex
+   (next.config.ts) and are deliberately absent; /our-deck is the one public
+   deck and stays in.
 
-   `lastModified` is a literal per route rather than a file mtime: Vercel
-   builds from a fresh clone, so every file's mtime is the checkout time and
-   an mtime-based sitemap would claim the whole site changed on every deploy.
-   Crawlers learn to ignore that. Bump the date here when a page's content
-   actually changes. */
-const ROUTES: Array<{
-  path: string;
-  lastModified: string;
-  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
-  priority: number;
-}> = [
-  { path: '/',          lastModified: '2026-12-03', changeFrequency: 'weekly',  priority: 1.0 },
-  { path: '/our-deck',  lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/team',      lastModified: '2026-12-03', changeFrequency: 'monthly', priority: 0.7 },
+   `changefreq` and `priority` are omitted on purpose — Google ignores both. */
+const ROUTES: Array<{ path: PageKey; source: string }> = [
+  { path: '/', source: 'app/page.tsx' },
+  { path: '/work', source: 'app/work/page.tsx' },
+  { path: '/services', source: 'app/services/page.tsx' },
+  { path: '/about', source: 'app/about/page.tsx' },
+  { path: '/team', source: 'app/team/page.tsx' },
+  { path: '/contact', source: 'app/contact/page.tsx' },
+  { path: '/our-deck', source: 'public/our-deck/index.html' },
 ];
 
+/* Real last-modified dates, from git rather than the filesystem: Vercel builds
+   from a fresh clone, so every mtime is the checkout time and an mtime-based
+   sitemap would claim the whole site changed on every deploy. Crawlers learn
+   to ignore that. Falls back to build time if git isn't available. */
+function lastCommit(path: string): Date {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', path], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (out) return new Date(out);
+  } catch {
+    /* no git in the build image — fall through */
+  }
+  return new Date();
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map(({ path, lastModified, changeFrequency, priority }) => ({
-    url: new URL(path, SITE.url).toString(),
-    lastModified: new Date(lastModified),
-    changeFrequency,
-    priority,
+  return ROUTES.map(({ path, source }) => ({
+    url: canonicalFor(path),
+    lastModified: lastCommit(source),
   }));
 }
+
+export const dynamic = 'force-static';
