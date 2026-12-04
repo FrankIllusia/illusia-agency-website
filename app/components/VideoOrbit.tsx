@@ -4,8 +4,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const CARDS = [
   { src: '/images/work/ig-reel-1.mp4', poster: '/images/work/hamilton-thumb.jpg', label: 'Hamilton Watch x Call of Duty' },
-  { src: '/images/work/ig-reel-2.mp4', poster: '/images/work/dodgers-thumb.jpg', label: 'LA Dodger Parade' },
-  { src: '/images/work/ig-reel-3.mp4', poster: '/images/work/surfside-thumb.jpg', label: 'Illusia x Surfside' },
+  { src: '/images/work/ig-reel-2.mp4', poster: '/images/work/dodgers-thumb.jpg', label: 'LA Dodgers Championship Parade' },
+  { src: '/images/work/ig-reel-3.mp4', poster: '/images/work/surfside-thumb.jpg', label: 'Surfside — Brand Social' },
 ];
 
 /* The fan used to be fixed at 190×274 regardless of how large its container

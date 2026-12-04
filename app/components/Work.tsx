@@ -9,12 +9,20 @@ import { Reveal, RiseIn } from './fx';
    Replace placeholder images with real campaign assets.
 ──────────────────────────────────────────────────────────────────────────── */
 
+/* Titles follow one pattern: recognisable property or client, then what the
+   production actually was. A buyer searches "red carpet premiere video", not
+   "F4" — so the format term carries the keyword while the brand name stays
+   first. These become the /work/<slug> page titles when those ship.
+
+   `client` is who it was for; it used to say "Illusia Agency" on two cards,
+   which read as if we were our own client. `category` is the service, not a
+   year stamp. */
 const projects = [
   {
     id: 1,
-    client: 'Illusia Agency',
-    title: 'The Odyssey - Experiential Official Movie Premiere',
-    category: 'Movie Premiere',
+    client: 'Experiential Supply Co.',
+    title: 'The Odyssey — Official Movie Premiere Film',
+    category: 'Red Carpet & Premiere',
     year: '2026',
     img: '/images/work/odyssey-thumb.jpg',
     videoSrc: '/images/work/odyssey-web.mp4',
@@ -24,50 +32,50 @@ const projects = [
   },
   {
     id: 2,
-    client: 'Illusia Agency',
-    title: 'Devil Wears Prada 2',
-    category: '20th Century Studios',
+    client: '20th Century Studios',
+    title: 'The Devil Wears Prada 2 — Premiere Activation',
+    category: 'Red Carpet & Premiere',
     year: '2024',
     img: '/images/work/ig-thumb-1.jpg',
     videoSrc: '/images/work/dwp2-sizzle-web.mp4',
     thumbnail: '/images/work/ig-thumb-1.jpg',
-    alt: 'Devil Wears Prada 2 premiere content for 20th Century Studios',
+    alt: 'The Devil Wears Prada 2 premiere activation content for 20th Century Studios',
     wide: false,
   },
   {
     id: 3,
     client: 'Rove',
-    title: 'Rove - Summer Launch Hero',
-    category: 'Branding · Identity',
+    title: 'Rove — Summer Launch Campaign Film',
+    category: 'Brand Campaign',
     year: '2024',
     img: '/images/work/rove-thumb.jpg',
     videoSrc: '/images/work/rove-web.mp4',
     thumbnail: '/images/work/rove-thumb.jpg',
-    alt: 'Rove summer launch hero campaign',
+    alt: 'Rove summer launch campaign film by Illusia Agency',
     wide: false,
   },
   {
     id: 4,
-    client: 'Vertiports',
-    title: 'Joby NYC Launch',
-    category: 'Illusia Agency 2026',
+    client: 'Joby Aviation',
+    title: 'Joby Aviation — Vertiport Launch Film',
+    category: 'Event & Activation',
     year: '2026',
     img: '/images/work/joby.jpg',
     videoSrc: '/images/work/ig-reel-5.mp4',
     thumbnail: '/images/work/joby.jpg',
-    alt: 'Joby Aviation NYC vertiport launch event coverage',
+    alt: 'Joby Aviation vertiport launch event film by Illusia Agency',
     wide: false,
   },
   {
     id: 5,
-    client: '20th Century Fox',
-    title: 'Predator Red Carpet Premiere',
-    category: 'Video Marketing',
+    client: '20th Century Studios',
+    title: 'Predator: Badlands — Red Carpet Premiere',
+    category: 'Red Carpet & Premiere',
     year: '2025',
     img: '/images/work/predator-thumb.jpg',
     videoSrc: '/images/work/predator-web.mp4',
     thumbnail: '/images/work/predator-thumb.jpg',
-    alt: 'Predator red carpet premiere video for 20th Century Studios',
+    alt: 'Predator: Badlands red carpet premiere film for 20th Century Studios',
     thumbPosition: 'center 100%',
     wide: false,
   },

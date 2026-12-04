@@ -14,7 +14,7 @@ const examples = [
   },
   {
     id: 2,
-    title: 'Miami Swim Week — Renuvion',
+    title: 'Renuvion — Miami Swim Week',
     type: 'video',
     src: '/images/ai/miami-swim-web.mp4',
     poster: '/images/ai/miami-swim-thumb.jpg',
@@ -22,7 +22,7 @@ const examples = [
   },
   {
     id: 3,
-    title: 'Illusia × Madison Modern Social Recap',
+    title: 'Madison Modern — Social Recap',
     type: 'video',
     src: '/images/ai/madison-web.mp4',
     poster: '/images/ai/madison-thumb.jpg',
@@ -30,7 +30,7 @@ const examples = [
   },
   {
     id: 4,
-    title: 'Garmany Goodfellas Promo',
+    title: 'Garmany — Goodfellas Campaign Spot',
     type: 'video',
     src: '/images/ai/one-shot-web.mp4',
     poster: '/images/ai/garmany-thumb.jpg',
@@ -54,7 +54,7 @@ const examples = [
   },
   {
     id: 7,
-    title: 'Mike Tyson NYC Launch Video',
+    title: 'Tyson 2.0 — Citywide NYC Launch',
     type: 'video',
     src: '/images/ai/tyson-web.mp4',
     poster: '/images/ai/tyson-thumb.jpg',
