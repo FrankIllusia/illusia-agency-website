@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ADDRESS_LINE, SITE } from '@/lib/site';
+import { NAV, PAGES } from '@/lib/seo';
 
 /* ── Footer ──────────────────────────────────────────────────────────────────
    Does two SEO jobs the old homepage-only footer could not:
@@ -25,14 +26,24 @@ const SOCIALS = [
   { label: 'Facebook', href: SITE.social.facebook },
 ];
 
-const SITE_LINKS = [
-  { label: 'Work', href: '/#work' },
-  { label: 'Services', href: '/#services' },
-  { label: 'About', href: '/#about' },
-  { label: 'Our team', href: '/team' },
-  { label: 'Capabilities deck', href: '/our-deck' },
-  { label: 'Contact', href: '/#contact' },
+/* Company: the five tabs plus the deck, labels identical to the header so
+   Google sees one consistent anchor text per destination. */
+const COMPANY_LINKS = [
+  ...NAV.map(p => ({ label: p.label, href: p.path })),
+  { label: PAGES['/our-deck'].label, href: '/our-deck' },
 ];
+
+/* Services as they are named on /services. They point at the hub until the
+   detail pages ship, at which point each gets its own URL. */
+const SERVICE_LINKS = [
+  'Video Marketing',
+  'Social Media Strategy',
+  'Generative Content Production',
+  'Branding & Identity',
+  'Live Production',
+  'Website Design',
+  'Podcasting',
+].map(label => ({ label, href: '/services' }));
 
 const linkStyle: React.CSSProperties = {
   fontSize: '13px',
@@ -64,7 +75,7 @@ export default function Footer() {
           className="ftr-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.4fr 1fr 1fr',
+            gridTemplateColumns: '1.5fr 1fr 1.1fr 1fr',
             gap: '48px',
             paddingBottom: '48px',
           }}
@@ -116,22 +127,31 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Internal links — the crawl paths the hamburger nav cannot provide */}
-          <nav aria-label="Footer">
-            <p style={headingStyle}>Explore</p>
+          {/* Internal links — the site-wide crawl paths */}
+          <nav aria-label="Company">
+            <p style={headingStyle}>Company</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
-              {SITE_LINKS.map(l => (
-                <li key={l.href}>
-                  <Link href={l.href} style={linkStyle}>
-                    {l.label}
-                  </Link>
+              {COMPANY_LINKS.map(l => (
+                <li key={l.label}>
+                  <Link href={l.href} style={linkStyle}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Services">
+            <p style={headingStyle}>Services</p>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
+              {SERVICE_LINKS.map(l => (
+                <li key={l.label}>
+                  <Link href={l.href} style={linkStyle}>{l.label}</Link>
                 </li>
               ))}
             </ul>
           </nav>
 
           <div>
-            <p style={headingStyle}>Follow</p>
+            <p style={headingStyle}>Connect</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
               {SOCIALS.map(s => (
                 <li key={s.label}>
@@ -171,7 +191,7 @@ export default function Footer() {
 
       <style>{`
         footer a:hover { color: #fff !important; }
-        @media (max-width: 860px) {
+        @media (max-width: 1040px) {
           footer .ftr-grid { grid-template-columns: 1fr 1fr !important; gap: 36px !important; }
           footer .ftr-grid > div:first-child { grid-column: 1 / -1; }
         }

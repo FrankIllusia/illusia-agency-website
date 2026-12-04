@@ -1,19 +1,7 @@
 import type { Metadata } from 'next';
-import { SITE } from '@/lib/site';
+import { metadataFor } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Our Team | Illusia Agency — Directors, Editors & Producers, NJ & NYC',
-  description:
-    'Meet the 18-person in-house team behind Illusia Agency: co-founders Parker Russo and Danny Drew plus directors, videographers, editors, producers and social media managers in Howell, NJ.',
-  alternates: { canonical: '/team' },
-  openGraph: {
-    title: 'Our Team | Illusia Agency',
-    description:
-      'The 18-person in-house team behind Illusia Agency — directors, videographers, editors, producers and social media managers in Howell, NJ.',
-    url: `${SITE.url}/team`,
-    type: 'profile',
-  },
-};
+export const metadata: Metadata = metadataFor('/team');
 
 const team = [
   { name: 'Parker Russo',       role: 'Co-Founder, Chief Executive Officer',          img: '/images/team/parker.jpg'  },
@@ -48,10 +36,10 @@ export default function TeamPage() {
           color: '#fff',
           letterSpacing: '-0.03em',
           lineHeight: 1.0,
-          maxWidth: '640px',
+          maxWidth: '720px',
         }}>
-          The people<br />
-          <span style={{ fontStyle: 'italic', color: 'rgba(255,255,255,0.5)' }}>behind the work.</span>
+          Our Team:<br />
+          <span style={{ fontStyle: 'italic', color: 'rgba(255,255,255,0.5)' }}>The People Behind the Work</span>
         </h1>
       </div>
 

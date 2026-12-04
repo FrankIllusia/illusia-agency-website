@@ -7,6 +7,7 @@ import Services from './components/Services';
 import AISection from './components/AISection';
 import About from './components/About';
 import Team from './components/Team';
+import SectionLink from './components/SectionLink';
 
 export default function Home() {
   return (
@@ -14,12 +15,16 @@ export default function Home() {
       <Hero />
       <LogoParallax />
       <About />
+      <SectionLink href="/about" label="About us" />
       <Work />
+      <SectionLink href="/work" label="See all work" />
       <ParallaxVideo />
       <Clients />
       <Services />
+      <SectionLink href="/services" label="See all services" />
       <AISection />
       <Team />
+      <SectionLink href="/team" label="Meet the team" />
     </>
   );
 }

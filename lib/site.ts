@@ -30,10 +30,10 @@ export const SITE = {
     brands: '50+',
     founded: '2023',
     hq: 'Howell, NJ · NYC',
-    team: 18,
+    team: 17,
   },
   boilerplate:
-    'Illusia Agency is a social-first creative production company based in Howell, New Jersey, producing event and brand-activation video, short-form social content and brand films for brands and agencies across New Jersey, New York City and nationwide.',
+    'Illusia Agency is a social-first video production and content agency based in Howell, New Jersey, producing event and brand-activation video, short-form social content and brand films for brands and agencies across New Jersey, New York City and nationwide.',
   slogan: 'We make content impossible to scroll past.',
   founders: [
     { name: 'Parker Russo', jobTitle: 'Co-Founder & CEO', anchor: 'parker-russo' },
@@ -46,9 +46,14 @@ export const SITE = {
     linkedin: 'https://www.linkedin.com/company/illusia-agency',
     facebook: 'https://www.facebook.com/illusiaagency/',
   },
+  /* Not a social profile to link from the footer, but a real third-party
+     record Google reads, so it belongs in schema `sameAs`.
+     There is deliberately no X/Twitter entry: Illusia has no X profile
+     (Parker, 2026-12-03). */
+  crunchbase: 'https://www.crunchbase.com/organization/illusia-agency',
 } as const;
 
-export const SAME_AS: string[] = Object.values(SITE.social);
+export const SAME_AS: string[] = [...Object.values(SITE.social), SITE.crunchbase];
 
 /** "2212 US Highway 9, Howell, NJ 07731" — the one spelling of the address. */
 export const ADDRESS_LINE = `${SITE.address.streetAddress}, ${SITE.address.addressLocality}, ${SITE.address.addressRegion} ${SITE.address.postalCode}`;

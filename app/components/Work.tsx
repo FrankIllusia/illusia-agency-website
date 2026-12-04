@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import Link from 'next/link';
 import { Reveal, RiseIn } from './fx';
 
 /* ── Work / Projects section ─────────────────────────────────────────────────
@@ -72,7 +73,7 @@ const projects = [
   },
 ];
 
-export default function Work() {
+export default function Work({ showAllLink = true }: { showAllLink?: boolean }) {
   const [playing, setPlaying] = useState<number | null>(null);
   // Cards whose video has started at least once — keeps the thumbnail from
   // covering the paused frame when the user pauses mid-video.
@@ -101,13 +102,15 @@ export default function Work() {
                   </h2>
                 </RiseIn>
               </div>
+              {/* /work is a real page now, so this finally points at the thing
+                  it promises — and is hidden on /work itself, where it would
+                  only link back to the page you are already on. */}
               <Reveal delay={0.2}>
-                {/* Pointed at #contact, i.e. past the work it promised. Until
-                    /work ships, the capabilities deck is the real "all
-                    projects" page — and it had no inbound link at all. */}
-                <a href="/our-deck" style={{ fontSize: '12px', color: 'rgba(0,0,0,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', borderBottom: '1px solid rgba(0,0,0,0.2)', paddingBottom: '2px' }}>
-                  View All Projects →
-                </a>
+                {showAllLink && (
+                  <Link href="/work" style={{ fontSize: '12px', color: 'rgba(0,0,0,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', borderBottom: '1px solid rgba(0,0,0,0.2)', paddingBottom: '2px' }}>
+                    View All Projects →
+                  </Link>
+                )}
               </Reveal>
             </div>
 

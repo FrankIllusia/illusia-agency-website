@@ -1,17 +1,30 @@
 import { ADDRESS_LINE, SAME_AS, SITE } from './site';
+import { NAV, PAGES, canonicalFor, type PageKey } from './seo';
 
 /* ── JSON-LD ─────────────────────────────────────────────────────────────────
    One @graph in the root layout, so every page carries the entity. Third
    parties disagree about Illusia's basics (one place record says Freehold,
    another "Fort Plains"); this graph is the authoritative statement, and the
-   @id anchors let later service and case pages reference it instead of
-   restating it.
+   @id anchors let other pages reference it instead of restating it.
 
-   Every value comes from SITE, so schema and the visible footer can't drift.
+   Every value comes from SITE or lib/seo.ts, so schema, the visible footer and
+   the <title> tags can't drift.
 ──────────────────────────────────────────────────────────────────────────── */
 
 export const ORGANIZATION_ID = `${SITE.url}/#organization`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
+
+/* The services exactly as they are named on /services. Google reads these as
+   the catalogue; the names must match the visible headings. */
+const SERVICE_NAMES = [
+  'Video Marketing',
+  'Social Media Strategy',
+  'Generative Content Production',
+  'Branding & Identity',
+  'Live Production',
+  'Website Design',
+  'Podcasting',
+];
 
 export function organizationGraph() {
   return {
@@ -24,7 +37,15 @@ export function organizationGraph() {
         legalName: SITE.legalName,
         alternateName: [...SITE.alternateName],
         url: `${SITE.url}/`,
-        logo: `${SITE.url}/images/illusia-logo.png`,
+        // Square 512px icon: Google's logo guidance wants a square image, and
+        // the 436x349 wordmark fails it.
+        logo: {
+          '@type': 'ImageObject',
+          '@id': `${SITE.url}/#logo`,
+          url: `${SITE.url}/icon.png`,
+          width: 512,
+          height: 512,
+        },
         image: `${SITE.url}/og-image.jpg`,
         description: SITE.boilerplate,
         slogan: SITE.slogan,
@@ -50,12 +71,29 @@ export function organizationGraph() {
           latitude: SITE.geo.latitude,
           longitude: SITE.geo.longitude,
         },
-        openingHours: SITE.hours,
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '09:00',
+            closes: '18:00',
+          },
+        ],
         areaServed: [
           { '@type': 'State', name: 'New Jersey' },
           { '@type': 'City', name: 'New York City' },
           { '@type': 'AdministrativeArea', name: 'Monmouth County, NJ' },
           { '@type': 'Country', name: 'United States' },
+        ],
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            contactType: 'sales',
+            telephone: SITE.phone,
+            email: SITE.email,
+            areaServed: 'US',
+            availableLanguage: 'English',
+          },
         ],
         knowsAbout: [
           'social-first video production',
@@ -69,6 +107,14 @@ export function organizationGraph() {
           'live-stream production',
           'video podcast production',
         ],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Illusia Agency services',
+          itemListElement: SERVICE_NAMES.map(name => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name, url: `${SITE.url}/services` },
+          })),
+        },
         numberOfEmployees: { '@type': 'QuantitativeValue', value: SITE.stats.team },
         sameAs: SAME_AS,
       },
@@ -77,10 +123,40 @@ export function organizationGraph() {
         '@id': WEBSITE_ID,
         url: `${SITE.url}/`,
         name: SITE.name,
+        alternateName: ['Illusia', 'Illusia Agency NJ'],
+        description:
+          'Social-first video production and content agency in Howell, NJ serving New Jersey, New York City and nationwide.',
         publisher: { '@id': ORGANIZATION_ID },
         inLanguage: 'en-US',
+        // Deliberately no SearchAction: Google retired the sitelinks search box.
       },
     ],
+  };
+}
+
+/** Home › <Page>. Google shows this in place of the raw URL under the title. */
+export function breadcrumbGraph(path: Exclude<PageKey, '/'>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: PAGES[path].label, item: canonicalFor(path) },
+    ],
+  };
+}
+
+/* Google does not officially use this for sitelinks, but it is harmless and
+   other parsers read it. Labels match the visible nav exactly. */
+export function siteNavigationGraph() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': NAV.map(p => ({
+      '@type': 'SiteNavigationElement',
+      '@id': `${SITE.url}/#nav-${p.label.toLowerCase()}`,
+      name: p.label,
+      url: canonicalFor(p.path),
+    })),
   };
 }
 
