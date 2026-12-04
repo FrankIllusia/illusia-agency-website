@@ -118,10 +118,10 @@ export default function Hero() {
             {/* First paragraph under the hero — the passage engines and LLMs
                 quote. States who, what and where in plain language. */}
             <p style={{ fontSize: 'clamp(13px, 1.4vw, 15px)', color: 'rgba(255,255,255,0.4)', maxWidth: '660px', lineHeight: 1.75 }}>
-              Illusia Agency is a social-first creative production company based in Howell, New
-              Jersey. Our in-house team of directors, editors and producers films events, brand
-              activations, premieres and ongoing social content for brands and agencies in New
-              Jersey, New York City and nationwide, with priority edits delivered within 24 hours.
+              Illusia Agency is a social-first creative production company working across New
+              York City and New Jersey. Our in-house team of directors, editors and producers
+              films events, brand activations, premieres and ongoing social content for brands
+              and agencies nationwide, with priority edits delivered within 24 hours.
             </p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
               <a

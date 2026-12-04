@@ -15,6 +15,11 @@ export const SITE = {
   email: 'parker@illusiaagency.com',
   phone: '+1-732-757-2198',
   phoneDisplay: '(732) 757-2198',
+  /* The township is the registered address and has to match the Google
+     Business Profile character for character — local ranking and entity
+     matching both depend on that. It appears in the schema, the footer NAP
+     and on /contact, and deliberately nowhere else: the brand copy leads
+     with NYC and New Jersey (Parker, 2026-12-04). */
   address: {
     streetAddress: '2212 US Highway 9',
     addressLocality: 'Howell',
@@ -29,11 +34,11 @@ export const SITE = {
     views: '850M+',
     brands: '50+',
     founded: '2023',
-    hq: 'Howell, NJ · NYC',
+    hq: 'NYC · New Jersey',
     team: 17,
   },
   boilerplate:
-    'Illusia Agency is a social-first video production and content agency based in Howell, New Jersey, producing event and brand-activation video, short-form social content and brand films for brands and agencies across New Jersey, New York City and nationwide.',
+    'Illusia Agency is a social-first video production and content agency working across New York City and New Jersey, producing event and brand-activation video, short-form social content and brand films for brands and agencies nationwide.',
   slogan: 'We make content impossible to scroll past.',
   founders: [
     { name: 'Parker Russo', jobTitle: 'Co-Founder & CEO', anchor: 'parker-russo' },

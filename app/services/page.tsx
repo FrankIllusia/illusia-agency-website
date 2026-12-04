@@ -12,7 +12,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         path="/services"
-        intro="Illusia is a social-first video production and content agency in Howell, NJ. One in-house team handles strategy, production and distribution for brands and agencies across New Jersey, New York City and nationwide."
+        intro="Illusia is a social-first video production and content agency working across New York City and New Jersey. One in-house team handles strategy, production and distribution for brands and agencies nationwide."
       />
       {/* The enquiry form lives on /contact for this page, so the services
           list ends on a link there instead of repeating the form. */}

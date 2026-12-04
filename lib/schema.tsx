@@ -125,7 +125,7 @@ export function organizationGraph() {
         name: SITE.name,
         alternateName: ['Illusia', 'Illusia Agency NJ'],
         description:
-          'Social-first video production and content agency in Howell, NJ serving New Jersey, New York City and nationwide.',
+          'Social-first video production and content agency serving New York City, New Jersey and nationwide.',
         publisher: { '@id': ORGANIZATION_ID },
         inLanguage: 'en-US',
         // Deliberately no SearchAction: Google retired the sitelinks search box.

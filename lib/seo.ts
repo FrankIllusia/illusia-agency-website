@@ -31,7 +31,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     label: 'Home',
     title: 'Illusia Agency | Social-First Video Production, NJ & NYC',
     description:
-      'Social-first video production and content agency in Howell, NJ: event video, short-form social, brand films and UGC for NJ, NYC and national brands.',
+      'Social-first video production and content agency in New York City and New Jersey: event video, short-form social, brand films and UGC for national brands.',
     h1: 'Social-First Content Production Agency in NJ & NYC',
   },
   '/work': {
@@ -55,9 +55,9 @@ export const PAGES: Record<PageKey, PageSeo> = {
   '/about': {
     path: '/about',
     label: 'About',
-    title: 'About Illusia Agency | Howell, NJ Video Content Studio',
+    title: 'About Illusia Agency | NJ & NYC Video Content Studio',
     description:
-      'Illusia Agency is a social-first video production and content company in Howell, NJ, founded in 2023 by Parker Russo and Danny Drew. Meet the studio.',
+      'Illusia Agency is a social-first video production and content company in New Jersey and NYC, founded in 2023 by Parker Russo and Danny Drew. Meet the team.',
     h1: 'About Illusia Agency',
     inNav: true,
   },

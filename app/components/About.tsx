@@ -170,7 +170,7 @@ export default function About() {
                   <p
                     data-stat={item.stat}
                     style={{
-                      // "Howell, NJ · NYC" is twice the length of the figures
+                      // The HQ value is twice the length of the figures
                       // it sits beside and wrapped onto two lines at 24px,
                       // shunting its label out of alignment with the others.
                       fontSize: item.stat.length > 8 ? '17px' : '24px',
