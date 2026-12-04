@@ -60,5 +60,6 @@ public/images/ai/miami-swim.mp4
 public/images/ai/one-shot.mp4
 .image-originals/
 
-# Internal SEO brief — keep out of this public repo
+# Internal SEO briefs — keep out of this public repo
 CLAUDE-SEO-BRIEF*.md
+CLAUDE-SITELINKS-BRIEF*.md
