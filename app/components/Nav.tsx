@@ -2,18 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { scrollToEl } from './fx';
+import { NAV } from '@/lib/seo';
 
-/* Real routes, not hash fragments: these render as <a href> so the homepage
-   has a crawlable internal link graph. Work, Services and About are still
-   homepage sections, so they point at root-relative anchors — swap each one
-   for its own route as that page ships. Team is already a real page. */
-const links = [
-  { label: 'Work',     href: '/#work'     },
-  { label: 'Services', href: '/#services' },
-  { label: 'About',    href: '/#about'    },
-  { label: 'Team',     href: '/team'      },
-];
+/* Every tab is now its own page. Google treats /#work as the homepage, so
+   while these were anchors there was nothing for it to offer as a sitelink.
+   Labels come from lib/seo.ts so the header, the overlay, the footer and the
+   BreadcrumbList all use identical anchor text. */
+const links = NAV.map(p => ({ label: p.label, href: p.path }));
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,22 +33,19 @@ export default function Nav() {
     return () => window.removeEventListener('illusiaLoaded', onLoaded);
   }, []);
 
-  // Same-page anchors ("/#work") scroll through Lenis — native
-  // scrollIntoView fights it for scroll position and lands short. Anything
-  // else (and any anchor followed from another route) falls through to the
-  // link's own navigation.
-  const onNavClick = (href: string) => (e: React.MouseEvent) => {
-    setMenuOpen(false);
-    const hash = href.startsWith('/#') ? href.slice(1) : null;
-    if (!hash || window.location.pathname !== '/') return;
-    const el = document.querySelector(hash);
-    if (!el) return;
-    e.preventDefault();
-    scrollToEl(el);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <>
+      <style>{`
+        /* The pill keeps the hamburger on phones and tablets; from 900px the
+           five tabs show as text, which is the site-wide nav Google sees. */
+        @media (min-width: 900px) {
+          .nav-desktop { display: flex !important; }
+          .nav-burger  { display: none !important; }
+        }
+      `}</style>
+
       {/* Floating pill nav */}
       <div style={{
         position: 'fixed',
@@ -85,10 +77,38 @@ export default function Nav() {
           pointerEvents: 'all',
         }}>
 
-          {/* Left — hamburger */}
+          {/* Left — text nav on desktop, hamburger below 900px.
+              Both are in the server HTML: the desktop set is what Google
+              reads as the site-wide nav, and the overlay below is a real
+              list of <a> too, not markup that appears only after a click. */}
+          <div className="nav-desktop" style={{ display: 'none', alignItems: 'center', gap: '26px' }}>
+            {links.map(l => (
+              <Link
+                key={l.href}
+                href={l.href}
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(255,255,255,0.72)',
+                  textDecoration: 'none',
+                  whiteSpace: 'nowrap',
+                  transition: 'color 0.2s',
+                }}
+                onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.color = '#fff')}
+                onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.72)')}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+
           <button
+            className="nav-burger"
             onClick={() => setMenuOpen(o => !o)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
             style={{
               background: 'none', border: 'none', cursor: 'pointer',
               padding: '8px', display: 'flex', flexDirection: 'column',
@@ -132,8 +152,8 @@ export default function Nav() {
 
           {/* Right — CTA pill */}
           <a
-            href="/#contact"
-            onClick={onNavClick('/#contact')}
+            href="/contact"
+            onClick={closeMenu}
             style={{
               display: 'flex', alignItems: 'center', gap: '4px',
               background: '#fff',
@@ -173,7 +193,7 @@ export default function Nav() {
           <Link
             key={l.href}
             href={l.href}
-            onClick={onNavClick(l.href)}
+            onClick={closeMenu}
             style={{
               color: '#fff',
               fontSize: 'clamp(36px, 7vw, 72px)',
@@ -190,8 +210,8 @@ export default function Nav() {
           </Link>
         ))}
         <a
-          href="/#contact"
-          onClick={onNavClick('/#contact')}
+          href="/contact"
+          onClick={closeMenu}
           style={{
             marginTop: '32px',
             background: '#fff', color: '#000',
