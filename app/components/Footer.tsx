@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ADDRESS_LINE, SITE } from '@/lib/site';
-import { NAV, PAGES } from '@/lib/seo';
+import { NAV, PAGES, RESOURCE_PAGES, SERVICE_PAGES } from '@/lib/seo';
 
 /* ── Footer ──────────────────────────────────────────────────────────────────
    Does two SEO jobs the old homepage-only footer could not:
@@ -33,17 +33,15 @@ const COMPANY_LINKS = [
   { label: PAGES['/our-deck'].label, href: '/our-deck' },
 ];
 
-/* Services as they are named on /services. They point at the hub until the
-   detail pages ship, at which point each gets its own URL. */
+/* The three service detail pages, plus the hub. The other four live service
+   names stay on /services until they have pages of their own. */
 const SERVICE_LINKS = [
-  'Video Marketing',
-  'Social Media Strategy',
-  'Generative Content Production',
-  'Branding & Identity',
-  'Live Production',
-  'Website Design',
-  'Podcasting',
-].map(label => ({ label, href: '/services' }));
+  ...SERVICE_PAGES.map(p => ({ label: p.label, href: p.path })),
+  { label: 'All services', href: '/services' },
+];
+
+/* Locations and the FAQ. */
+const RESOURCE_LINKS = RESOURCE_PAGES.map(p => ({ label: p.label, href: p.path }));
 
 const linkStyle: React.CSSProperties = {
   fontSize: '13px',
@@ -75,7 +73,7 @@ export default function Footer() {
           className="ftr-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.5fr 1fr 1.1fr 1fr',
+            gridTemplateColumns: '1.4fr 0.9fr 1.1fr 1.1fr 0.9fr',
             gap: '48px',
             paddingBottom: '48px',
           }}
@@ -150,6 +148,17 @@ export default function Footer() {
             </ul>
           </nav>
 
+          <nav aria-label="Locations and resources">
+            <p style={headingStyle}>Where we work</p>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
+              {RESOURCE_LINKS.map(l => (
+                <li key={l.label}>
+                  <Link href={l.href} style={linkStyle}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <div>
             <p style={headingStyle}>Connect</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
@@ -191,7 +200,7 @@ export default function Footer() {
 
       <style>{`
         footer a:hover { color: #fff !important; }
-        @media (max-width: 1040px) {
+        @media (max-width: 1180px) {
           footer .ftr-grid { grid-template-columns: 1fr 1fr !important; gap: 36px !important; }
           footer .ftr-grid > div:first-child { grid-column: 1 / -1; }
         }

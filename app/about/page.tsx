@@ -3,7 +3,9 @@ import Link from 'next/link';
 import PageHeader from '../components/PageHeader';
 import About from '../components/About';
 import Clients from '../components/Clients';
-import { metadataFor } from '@/lib/seo';
+import { metadataFor, PAGES } from '@/lib/seo';
+import { pageGraph } from '@/lib/schema';
+import { LastUpdated } from '../components/PageSections';
 import { ADDRESS_LINE, SITE } from '@/lib/site';
 
 export const metadata: Metadata = metadataFor('/about');
@@ -13,6 +15,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         path="/about"
+        graph={pageGraph({ path: "/about" })}
         intro={SITE.boilerplate}
       />
       <About />
@@ -48,6 +51,7 @@ export default function AboutPage() {
           Monday to Friday, 9am to 6pm
         </address>
       </section>
+      <LastUpdated date={PAGES['/about'].updated ?? '2026-12-07'} />
     </>
   );
 }

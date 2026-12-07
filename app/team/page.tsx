@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { metadataFor } from '@/lib/seo';
+import { metadataFor, PAGES } from '@/lib/seo';
+import { JsonLd, pageGraph } from '@/lib/schema';
+import { LastUpdated } from '../components/PageSections';
 
 export const metadata: Metadata = metadataFor('/team');
 
@@ -136,6 +138,8 @@ export default function TeamPage() {
         </div>
       </div>
 
+      <JsonLd data={pageGraph({ path: '/team' })} />
+      <LastUpdated date={PAGES['/team'].updated ?? '2026-12-07'} />
     </div>
   );
 }

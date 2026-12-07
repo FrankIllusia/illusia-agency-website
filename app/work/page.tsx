@@ -4,7 +4,9 @@ import PageHeader from '../components/PageHeader';
 import Work from '../components/Work';
 import ParallaxVideo from '../components/ParallaxVideo';
 import Clients from '../components/Clients';
-import { metadataFor } from '@/lib/seo';
+import { metadataFor, PAGES } from '@/lib/seo';
+import { pageGraph } from '@/lib/schema';
+import { LastUpdated } from '../components/PageSections';
 
 export const metadata: Metadata = metadataFor('/work');
 
@@ -13,6 +15,7 @@ export default function WorkPage() {
     <>
       <PageHeader
         path="/work"
+        graph={pageGraph({ path: "/work" })}
         intro="Premieres, red carpets, brand activations and always-on social content, produced by Illusia's in-house team in New Jersey and New York City."
       />
       <Work showAllLink={false} />
@@ -29,6 +32,7 @@ export default function WorkPage() {
           <Link href="/contact" style={{ color: '#fff' }}>Start a project with Illusia</Link>.
         </p>
       </section>
+      <LastUpdated date={PAGES['/work'].updated ?? '2026-12-07'} />
     </>
   );
 }

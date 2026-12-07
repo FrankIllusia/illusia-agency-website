@@ -10,7 +10,20 @@ import { SITE } from './site';
    enforces both against the deployed site.
 ──────────────────────────────────────────────────────────────────────────── */
 
-export type PageKey = '/' | '/work' | '/services' | '/about' | '/team' | '/contact' | '/our-deck';
+export type PageKey =
+  | '/'
+  | '/work'
+  | '/services'
+  | '/about'
+  | '/team'
+  | '/contact'
+  | '/our-deck'
+  | '/services/event-video-production'
+  | '/services/social-media-content'
+  | '/services/white-label-agency-production'
+  | '/new-jersey-video-production'
+  | '/nyc-video-production'
+  | '/faq';
 
 export interface PageSeo {
   path: PageKey;
@@ -23,6 +36,12 @@ export interface PageSeo {
   ogType?: 'website' | 'profile';
   /** Omitted for the homepage, which is the breadcrumb root. */
   inNav?: boolean;
+  /** Breadcrumb parent. Service detail pages sit under /services; everything
+      else hangs straight off Home. */
+  parent?: PageKey;
+  /** ISO date behind the visible "Last updated" line and schema dateModified.
+      Only ever a real publish or update date. */
+  updated?: string;
 }
 
 export const PAGES: Record<PageKey, PageSeo> = {
@@ -36,6 +55,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
   },
   '/work': {
     path: '/work',
+    updated: '2026-12-07',
     label: 'Work',
     title: 'Our Work: Movie Premieres, Activations & Social | Illusia',
     description:
@@ -45,6 +65,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
   },
   '/services': {
     path: '/services',
+    updated: '2026-12-07',
     label: 'Services',
     title: 'Video Production & Social Content Services | Illusia',
     description:
@@ -54,6 +75,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
   },
   '/about': {
     path: '/about',
+    updated: '2026-12-07',
     label: 'About',
     title: 'About Illusia Agency | NJ & NYC Video Content Studio',
     description:
@@ -64,6 +86,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
   '/team': {
     path: '/team',
     label: 'Team',
+    updated: '2026-12-07',
     title: 'Our Team: Directors, Editors & Producers | Illusia Agency',
     description:
       "Meet Illusia's 17-person in-house team: co-founders Parker Russo and Danny Drew plus directors, videographers, editors, producers and social managers.",
@@ -88,7 +111,79 @@ export const PAGES: Record<PageKey, PageSeo> = {
       'How Illusia plugs in as a social-first production partner for brands, agencies and live events: services, output model, case studies, 850M+ views and team.',
     h1: 'Capabilities & Credentials 2026',
   },
+
+  '/services/event-video-production': {
+    path: '/services/event-video-production',
+    label: 'Event Video Production',
+    parent: '/services',
+    updated: '2026-12-07',
+    title: 'Event & Activation Video Production | NJ & NYC | Illusia',
+    description:
+      'Event and activation video for brands and agencies in NJ and NYC: multi-camera coverage, on-site editors, same-day social cuts and recap films within 24 hours.',
+    h1: 'Event & Brand Activation Video Production',
+  },
+  '/services/social-media-content': {
+    path: '/services/social-media-content',
+    label: 'Social Media Content',
+    parent: '/services',
+    updated: '2026-12-07',
+    title: 'Social Media Content Agency | NJ & NYC | Illusia',
+    description:
+      'Monthly short-form content programs for NJ and NYC brands: strategy, filming, editing, Reels and TikToks, posting and reporting from one in-house team.',
+    h1: 'Social Media Content Production & Management',
+  },
+  '/services/white-label-agency-production': {
+    path: '/services/white-label-agency-production',
+    label: 'White-Label Production',
+    parent: '/services',
+    updated: '2026-12-07',
+    title: 'White-Label Event & Content Production | Agencies | Illusia',
+    description:
+      'White-label production for experiential and creative agencies: crews, on-site editors and producers under your name and direction, in NJ, NYC and nationwide.',
+    h1: 'White-Label Production for Agencies',
+  },
+  '/new-jersey-video-production': {
+    path: '/new-jersey-video-production',
+    label: 'New Jersey Video Production',
+    updated: '2026-12-07',
+    title: 'New Jersey Video Production Company | Illusia, Howell',
+    description:
+      "Video and social content from Illusia's Howell, NJ studio: events, brand films and short-form social for brands across Monmouth County, the Shore and statewide.",
+    h1: 'New Jersey Video Production & Social Content',
+  },
+  '/nyc-video-production': {
+    path: '/nyc-video-production',
+    label: 'NYC Video Production',
+    updated: '2026-12-07',
+    title: 'NYC Video Production for Brands & Activations | Illusia',
+    description:
+      'Event, activation and social-first video in NYC: premieres, launches and brand content with same-day social cuts, from an NJ crew on site in all five boroughs.',
+    h1: 'New York City Video Production for Brands',
+  },
+  '/faq': {
+    path: '/faq',
+    label: 'FAQ',
+    updated: '2026-12-07',
+    title: 'Video Production FAQ: Turnaround, Process | Illusia',
+    description:
+      'How Illusia works: turnaround, lead time, white-label production, and what we deliver for event video and social content programs. Answers to common questions.',
+    h1: 'Video Production & Content FAQ',
+  },
 };
+
+/** The service detail pages, in the order they appear on /services. */
+export const SERVICE_PAGES: PageSeo[] = [
+  '/services/event-video-production',
+  '/services/social-media-content',
+  '/services/white-label-agency-production',
+].map(p => PAGES[p as PageKey]);
+
+/** Location pages plus the FAQ — the footer's second group. */
+export const RESOURCE_PAGES: PageSeo[] = [
+  '/new-jersey-video-production',
+  '/nyc-video-production',
+  '/faq',
+].map(p => PAGES[p as PageKey]);
 
 /** The five tabs, in nav order. /our-deck is footer-only. */
 export const NAV: PageSeo[] = ['/work', '/services', '/about', '/team', '/contact'].map(

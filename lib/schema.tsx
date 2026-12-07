@@ -1,6 +1,13 @@
 import { ADDRESS_LINE, SAME_AS, SITE } from './site';
 import { NAV, PAGES, canonicalFor, type PageKey } from './seo';
 
+export interface Faq {
+  q: string;
+  /** Must equal the visible answer character for character — both render from
+      this one array, so they cannot drift. */
+  a: string;
+}
+
 /* ── JSON-LD ─────────────────────────────────────────────────────────────────
    One @graph in the root layout, so every page carries the entity. Third
    parties disagree about Illusia's basics (one place record says Freehold,
@@ -16,14 +23,17 @@ export const WEBSITE_ID = `${SITE.url}/#website`;
 
 /* The services exactly as they are named on /services. Google reads these as
    the catalogue; the names must match the visible headings. */
-const SERVICE_NAMES = [
-  'Video Marketing',
-  'Social Media Strategy',
-  'Generative Content Production',
-  'Branding & Identity',
-  'Live Production',
-  'Website Design',
-  'Podcasting',
+/* The seven service names exactly as /services shows them. Where a detail
+   page exists, the Offer points at that URL instead of the hub. */
+const SERVICE_NAMES: Array<[name: string, path: string]> = [
+  ['Video Marketing', '/services/event-video-production'],
+  ['Social Media Strategy', '/services/social-media-content'],
+  ['Generative Content Production', '/services'],
+  ['Branding & Identity', '/services'],
+  ['Live Production', '/services'],
+  ['Website Design', '/services'],
+  ['Podcasting', '/services'],
+  ['White-label agency production', '/services/white-label-agency-production'],
 ];
 
 export function organizationGraph() {
@@ -110,9 +120,9 @@ export function organizationGraph() {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Illusia Agency services',
-          itemListElement: SERVICE_NAMES.map(name => ({
+          itemListElement: SERVICE_NAMES.map(([name, path]) => ({
             '@type': 'Offer',
-            itemOffered: { '@type': 'Service', name, url: `${SITE.url}/services` },
+            itemOffered: { '@type': 'Service', name, url: `${SITE.url}${path}` },
           })),
         },
         numberOfEmployees: { '@type': 'QuantitativeValue', value: SITE.stats.team },
@@ -134,16 +144,113 @@ export function organizationGraph() {
   };
 }
 
-/** Home › <Page>. Google shows this in place of the raw URL under the title. */
+/** Home › [Parent ›] Page. Walks the parent chain so a service detail page
+    reads Home › Services › Event Video Production, not Home › Event Video
+    Production. Google shows this in place of the raw URL under the title. */
+function breadcrumbItems(path: Exclude<PageKey, '/'>) {
+  const chain: PageKey[] = [];
+  let cursor: PageKey | undefined = path;
+  while (cursor && cursor !== '/') {
+    chain.unshift(cursor);
+    cursor = PAGES[cursor].parent;
+  }
+  return [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    ...chain.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 2,
+      name: PAGES[p].label,
+      item: canonicalFor(p),
+    })),
+  ];
+}
+
 export function breadcrumbGraph(path: Exclude<PageKey, '/'>) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-      { '@type': 'ListItem', position: 2, name: PAGES[path].label, item: canonicalFor(path) },
-    ],
+    itemListElement: breadcrumbItems(path),
   };
+}
+
+/** Visible trail for <PageHeader>, derived from the same chain as the schema. */
+export function breadcrumbTrail(path: Exclude<PageKey, '/'>) {
+  const chain: PageKey[] = [];
+  let cursor: PageKey | undefined = path;
+  while (cursor && cursor !== '/') {
+    chain.unshift(cursor);
+    cursor = PAGES[cursor].parent;
+  }
+  return chain.map(p => ({ label: PAGES[p].label, href: p, current: p === path }));
+}
+
+/* ── Content-page graph ──────────────────────────────────────────────────────
+   One @graph per page: the breadcrumb, an optional Service node, an optional
+   FAQPage, and a WebPage carrying dateModified. The FAQ entries come from the
+   same array the page renders, so the visible text and the structured text are
+   the same string by construction rather than by discipline.
+──────────────────────────────────────────────────────────────────────────── */
+export function pageGraph({
+  path,
+  service,
+  faqs,
+  areaServed,
+}: {
+  path: Exclude<PageKey, '/'>;
+  service?: { name: string; serviceType: string; description: string };
+  faqs?: Faq[];
+  areaServed?: Array<Record<string, string>>;
+}) {
+  const page = PAGES[path];
+  const url = canonicalFor(path);
+  const serviceId = `${url}#service`;
+
+  const nodes: Record<string, unknown>[] = [
+    { '@type': 'BreadcrumbList', itemListElement: breadcrumbItems(path) },
+  ];
+
+  if (service) {
+    nodes.push({
+      '@type': 'Service',
+      '@id': serviceId,
+      name: service.name,
+      serviceType: service.serviceType,
+      provider: { '@id': ORGANIZATION_ID },
+      areaServed: areaServed ?? [
+        { '@type': 'State', name: 'New Jersey' },
+        { '@type': 'City', name: 'New York City' },
+        { '@type': 'Country', name: 'United States' },
+      ],
+      url,
+      description: service.description,
+    });
+  }
+
+  if (faqs?.length) {
+    nodes.push({
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+  }
+
+  nodes.push({
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    ...(page.updated ? { dateModified: page.updated } : {}),
+    isPartOf: { '@id': WEBSITE_ID },
+    ...(service ? { about: { '@id': serviceId } } : {}),
+    publisher: { '@id': ORGANIZATION_ID },
+    inLanguage: 'en-US',
+  });
+
+  return { '@context': 'https://schema.org', '@graph': nodes };
 }
 
 /* Google does not officially use this for sitelinks, but it is harmless and

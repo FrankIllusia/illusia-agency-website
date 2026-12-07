@@ -15,6 +15,12 @@ const ROUTES: Array<{ path: PageKey; source: string }> = [
   { path: '/team', source: 'app/team/page.tsx' },
   { path: '/contact', source: 'app/contact/page.tsx' },
   { path: '/our-deck', source: 'public/our-deck/index.html' },
+  { path: '/services/event-video-production', source: 'app/services/event-video-production/page.tsx' },
+  { path: '/services/social-media-content', source: 'app/services/social-media-content/page.tsx' },
+  { path: '/services/white-label-agency-production', source: 'app/services/white-label-agency-production/page.tsx' },
+  { path: '/new-jersey-video-production', source: 'app/new-jersey-video-production/page.tsx' },
+  { path: '/nyc-video-production', source: 'app/nyc-video-production/page.tsx' },
+  { path: '/faq', source: 'app/faq/page.tsx' },
 ];
 
 /* Real last-modified dates, from git rather than the filesystem: Vercel builds
