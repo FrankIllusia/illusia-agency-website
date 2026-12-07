@@ -18,18 +18,22 @@ Key facts:
 - [About](https://illusiaagency.com/about): who Illusia is, founders, studio and clients
 - [Team](https://illusiaagency.com/team): the 17-person in-house team
 - [Contact](https://illusiaagency.com/contact): start a project — address, phone and enquiry form
+- [FAQ](https://illusiaagency.com/faq): turnaround, locations, white-label, and how to brief a project
 - [Capabilities & credentials deck](https://illusiaagency.com/our-deck): services, output model, case studies and team
 
 ## Services
-Illusia produces, as sections of the homepage today and as dedicated pages in progress:
-- Event & brand activation video: recap films, same-day social cuts, premieres, red carpets, launches, festivals, conferences
-- Social media content: monthly short-form content programs, strategy, posting
+- [Event & brand activation video](https://illusiaagency.com/services/event-video-production): multi-camera coverage, on-site editors, same-day social, recap films within 24 hours
+- [Social media content](https://illusiaagency.com/services/social-media-content): monthly short-form programs (strategy, shoot, edit, optional posting) in NJ and NYC
+- [White-label agency production](https://illusiaagency.com/services/white-label-agency-production): crews and producers under the agency's name and direction
 - Brand video production: brand films, commercials, campaign stills
 - UGC content production: creator-style short-form for organic and paid social
-- White-label agency production: crews, editors and producers under your agency's name
 - AI-generated campaigns
 - Live-stream production: Kick, Twitch, X, OBS builds
 - Video podcast production
+
+## Locations
+- [New Jersey video production](https://illusiaagency.com/new-jersey-video-production): Howell, NJ studio at 2212 US Highway 9; statewide coverage
+- [NYC video production](https://illusiaagency.com/nyc-video-production): NJ-based crews on site across the five boroughs; no NYC street address
 
 ## Selected work
 Case studies are published in the capabilities deck at https://illusiaagency.com/our-deck
@@ -40,6 +44,5 @@ Case studies are published in the capabilities deck at https://illusiaagency.com
 - Ready or Not 2 premiere BTS for Searchlight Pictures, produced for Experiential Supply Co.
 
 # Notes
-Dedicated service-detail, location and case-study pages (/services/*,
-/new-jersey-video-production, /nyc-video-production, /studio, /work/<project>, /faq) are in
-progress and will be added here as each goes live. Only URLs listed above currently resolve.
+Case-study pages (/work/<project>) and a dedicated /studio page are in progress and will be
+added here as each goes live. Only URLs listed above currently resolve.

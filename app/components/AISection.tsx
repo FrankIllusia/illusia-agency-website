@@ -38,7 +38,7 @@ const examples = [
   },
   {
     id: 5,
-    title: 'F4',
+    title: 'F4 — Movie Activation Recap Sizzle',
     type: 'video',
     src: '/images/ai/f4-web.mp4',
     poster: '/images/ai/f4-thumb.jpg',
@@ -62,7 +62,7 @@ const examples = [
   },
   {
     id: 8,
-    title: 'Lifetime Final',
+    title: 'Life Time Fitness New Jersey — 2026 Hero Film',
     type: 'video',
     src: '/images/ai/lifetime-web.mp4',
     poster: '/images/ai/lifetime-thumb.jpg',

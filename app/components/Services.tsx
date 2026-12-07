@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Link from 'next/link';
 import ContactForm from './ContactForm';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,10 +16,12 @@ const services = [
     title: 'Video Marketing',
     desc: 'Scroll-stopping video that converts. From brand films to social-first campaigns — tailored to every platform, designed for impact.',
     tags: ['Brand Films', 'Social Content', 'Campaign'],
+    more: [{ label: 'Event & brand activation video', href: '/services/event-video-production' }],
   },
   {
     num: '02',
     title: 'Social Media Strategy',
+    more: [{ label: 'Short-form social content programs', href: '/services/social-media-content' }],
     desc: "Data-driven organic growth across every major platform. We don't post content — we build audiences.",
     tags: ['Instagram', 'TikTok', 'YouTube'],
   },
@@ -151,6 +154,15 @@ export default function Services({ showContact = true }: { showContact?: boolean
                 </div>
                 <div style={{ overflow: 'hidden' }}>
                   <p className="srv-desc" style={{ fontSize: '14px', color: 'rgba(255,255,255,0.45)', lineHeight: 1.65, maxWidth: '560px' }}>{s.desc}</p>
+                  {'more' in s && (s as { more: Array<{ label: string; href: string }> }).more.map(m => (
+                    <Link
+                      key={m.href}
+                      href={m.href}
+                      style={{ display: 'inline-block', marginTop: '10px', fontSize: '13px', color: 'rgba(255,255,255,0.75)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                    >
+                      {m.label} →
+                    </Link>
+                  ))}
                 </div>
               </div>
               <div style={{ overflow: 'hidden', paddingTop: '4px' }}>

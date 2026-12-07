@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { PAGES, type PageKey } from '@/lib/seo';
-import { JsonLd, breadcrumbGraph } from '@/lib/schema';
+import { JsonLd, breadcrumbGraph, breadcrumbTrail } from '@/lib/schema';
 
 /* ── Page header ─────────────────────────────────────────────────────────────
    The top of every non-home page: a visible breadcrumb, the single <h1>, and
@@ -11,11 +11,16 @@ import { JsonLd, breadcrumbGraph } from '@/lib/schema';
 export default function PageHeader({
   path,
   intro,
+  graph,
 }: {
   path: Exclude<PageKey, '/'>;
-  intro?: string;
+  intro?: React.ReactNode;
+  /** A full page @graph (breadcrumb + Service + FAQPage + WebPage). When
+      omitted the header emits the breadcrumb on its own. */
+  graph?: object;
 }) {
   const page = PAGES[path];
+  const trail = breadcrumbTrail(path);
   return (
     <header style={{ maxWidth: '1400px', margin: '0 auto', padding: '120px 32px 48px' }}>
       <nav aria-label="Breadcrumb" style={{ marginBottom: '24px' }}>
@@ -37,10 +42,20 @@ export default function PageHeader({
               Home
             </Link>
           </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" style={{ color: 'rgba(255,255,255,0.7)' }}>
-            {page.label}
-          </li>
+          {trail.map(crumb => (
+            <li key={crumb.href} style={{ display: 'contents' }}>
+              <span aria-hidden="true">/</span>
+              {crumb.current ? (
+                <span aria-current="page" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                  {crumb.label}
+                </span>
+              ) : (
+                <Link href={crumb.href} style={{ color: 'rgba(255,255,255,0.45)', textDecoration: 'none' }}>
+                  {crumb.label}
+                </Link>
+              )}
+            </li>
+          ))}
         </ol>
       </nav>
 
@@ -58,7 +73,7 @@ export default function PageHeader({
       </h1>
 
       {intro && (
-        <p
+        <div
           style={{
             marginTop: '24px',
             fontSize: 'clamp(15px, 1.6vw, 18px)',
@@ -68,10 +83,10 @@ export default function PageHeader({
           }}
         >
           {intro}
-        </p>
+        </div>
       )}
 
-      <JsonLd data={breadcrumbGraph(path)} />
+      <JsonLd data={graph ?? breadcrumbGraph(path)} />
     </header>
   );
 }

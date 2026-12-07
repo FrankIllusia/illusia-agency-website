@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
@@ -42,6 +44,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <JsonLd data={organizationGraph()} />
         <JsonLd data={siteNavigationGraph()} />
+        {/* SEO-030. Vercel Analytics + Speed Insights need no measurement ID,
+            which is why they are the live measurement here: there is no GA4
+            property (Parker, 2026-12-07) and a placeholder G- id in committed
+            code would silently report to nothing. Speed Insights is the CWV
+            feed the audit had no baseline for. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

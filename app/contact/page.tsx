@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import PageHeader from '../components/PageHeader';
 import ContactForm from '../components/ContactForm';
-import { metadataFor } from '@/lib/seo';
+import { metadataFor, PAGES } from '@/lib/seo';
+import { pageGraph } from '@/lib/schema';
+import { LastUpdated } from '../components/PageSections';
 import { ADDRESS_LINE, SITE } from '@/lib/site';
 
 export const metadata: Metadata = metadataFor('/contact');
@@ -13,6 +15,7 @@ export default function ContactPage() {
     <>
       <PageHeader
         path="/contact"
+        graph={pageGraph({ path: "/contact" })}
         intro="Tell us the date, the location, the deliverables you need and when the first asset has to post. Serving New Jersey, New York City and nationwide."
       />
 
@@ -39,6 +42,7 @@ export default function ContactPage() {
       <div style={{ paddingBottom: '120px' }}>
         <ContactForm heading={null} eyebrow={null} withAnchor={false} />
       </div>
+      <LastUpdated date={PAGES['/contact'].updated ?? '2026-12-07'} />
     </>
   );
 }
