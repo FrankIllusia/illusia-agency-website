@@ -5,8 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import VideoOrbit from './VideoOrbit';
 import { ParallaxY, Reveal, ScrubText } from './fx';
-import Link from 'next/link';
-import { ADDRESS_LINE, SITE } from '@/lib/site';
+import { SITE } from '@/lib/site';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,45 +98,6 @@ export default function About() {
           </p>
         </Reveal>
         <div style={{ height: '1px', background: 'rgba(255,255,255,0.1)', marginBottom: '56px' }} />
-
-        {/* ── Entity block (SEO-036 / A1) ───────────────────────────────────
-            A short, factual, quotable paragraph: who, where, founded, by whom,
-            team size, what we make, how fast. This is the passage answer
-            engines lift when asked "what is Illusia Agency" — it is written to
-            be extracted, not to be read as marketing. Renders on / and /about,
-            since both mount this component. */}
-        <div style={{ marginBottom: '56px', maxWidth: '820px' }}>
-          <h2
-            style={{
-              fontSize: '13px',
-              fontWeight: 600,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.4)',
-              marginBottom: '16px',
-            }}
-          >
-            What is Illusia Agency?
-          </h2>
-          <p style={{ fontSize: 'clamp(15px, 1.6vw, 17px)', color: 'rgba(255,255,255,0.62)', lineHeight: 1.8 }}>
-            Illusia Agency (Illusia Agency LLC, formerly PJR Agency) is a social-first video
-            production and content agency based at{' '}
-            <Link href="/new-jersey-video-production" style={{ color: '#fff' }}>
-              {ADDRESS_LINE}
-            </Link>
-            . Founded in {SITE.foundingDate} by {SITE.founders[0].name} and {SITE.founders[1].name},
-            a {SITE.stats.team}-person in-house team produces{' '}
-            <Link href="/services/event-video-production" style={{ color: '#fff' }}>
-              event and brand-activation video
-            </Link>
-            ,{' '}
-            <Link href="/services/social-media-content" style={{ color: '#fff' }}>
-              short-form social content
-            </Link>
-            , brand films and UGC for brands and agencies across New Jersey, New York City and
-            nationwide, with priority edits delivered within 24 hours.
-          </p>
-        </div>
 
         {/* Large statement — lights up word by word as you scroll past it */}
         <ScrubText>
