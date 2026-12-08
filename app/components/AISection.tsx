@@ -6,10 +6,10 @@ import { Reveal } from './fx';
 const examples = [
   {
     id: 1,
-    title: 'Carmelo Anthony — STAYME7O Brooklyn Tour',
+    title: 'BLADE — Nice to Cannes',
     type: 'video',
-    src: '/images/ai/carmelo-web.mp4',
-    poster: '/images/ai/carmelo-thumb.jpg',
+    src: '/images/ai/blade-web.mp4',
+    poster: '/images/ai/blade-thumb.jpg',
     tool: 'Video',
   },
   {
