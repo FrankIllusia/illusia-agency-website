@@ -46,10 +46,10 @@ const examples = [
   },
   {
     id: 6,
-    title: 'Aegean Love Story',
+    title: 'Expedia Group — Fall Release Recap',
     type: 'video',
-    src: '/images/ai/aegean-web.mp4',
-    poster: '/images/ai/aegean-thumb.jpg',
+    src: '/images/ai/expedia-web.mp4',
+    poster: '/images/ai/expedia-thumb.jpg',
     tool: 'Video',
   },
   {
