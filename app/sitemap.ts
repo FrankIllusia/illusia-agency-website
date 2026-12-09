@@ -21,6 +21,13 @@ const ROUTES: Array<{ path: PageKey; source: string }> = [
   { path: '/new-jersey-video-production', source: 'app/new-jersey-video-production/page.tsx' },
   { path: '/nyc-video-production', source: 'app/nyc-video-production/page.tsx' },
   { path: '/faq', source: 'app/faq/page.tsx' },
+  { path: '/social-first-content', source: 'app/social-first-content/page.tsx' },
+  { path: '/content-creation-agency-nyc', source: 'app/content-creation-agency-nyc/page.tsx' },
+  { path: '/guides', source: 'app/guides/page.tsx' },
+  {
+    path: '/guides/how-to-choose-a-content-agency-nyc',
+    source: 'app/guides/how-to-choose-a-content-agency-nyc/page.tsx',
+  },
 ];
 
 /* Real last-modified dates, from git rather than the filesystem: Vercel builds

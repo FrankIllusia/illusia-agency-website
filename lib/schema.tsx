@@ -1,4 +1,4 @@
-import { ADDRESS_LINE, SAME_AS, SITE } from './site';
+import { ADDRESS_LINE, ENTITY_SHORT, SAME_AS, SITE } from './site';
 import { NAV, PAGES, canonicalFor, type PageKey } from './seo';
 
 export interface Faq {
@@ -89,9 +89,22 @@ export function organizationGraph() {
             closes: '18:00',
           },
         ],
+        /* NYC first, and the two boroughs with public proof named explicitly.
+           No NYC `address`, `geo` or `location` anywhere in the graph: the
+           only physical location is Howell. */
         areaServed: [
-          { '@type': 'State', name: 'New Jersey' },
-          { '@type': 'City', name: 'New York City' },
+          {
+            '@type': 'City',
+            name: 'New York City',
+            sameAs: 'https://en.wikipedia.org/wiki/New_York_City',
+          },
+          { '@type': 'AdministrativeArea', name: 'Manhattan, New York' },
+          { '@type': 'AdministrativeArea', name: 'Brooklyn, New York' },
+          {
+            '@type': 'State',
+            name: 'New Jersey',
+            sameAs: 'https://en.wikipedia.org/wiki/New_Jersey',
+          },
           { '@type': 'AdministrativeArea', name: 'Monmouth County, NJ' },
           { '@type': 'Country', name: 'United States' },
         ],
@@ -106,6 +119,10 @@ export function organizationGraph() {
           },
         ],
         knowsAbout: [
+          'social-first content',
+          'content creation',
+          'social media content production',
+          'NYC event and activation video',
           'social-first video production',
           'event and brand activation video',
           'short-form video',
@@ -134,8 +151,7 @@ export function organizationGraph() {
         url: `${SITE.url}/`,
         name: SITE.name,
         alternateName: ['Illusia', 'Illusia Agency NJ'],
-        description:
-          'Social-first video production and content agency serving New York City, New Jersey and nationwide.',
+        description: ENTITY_SHORT,
         publisher: { '@id': ORGANIZATION_ID },
         inLanguage: 'en-US',
         // Deliberately no SearchAction: Google retired the sitelinks search box.
@@ -190,20 +206,65 @@ export function breadcrumbTrail(path: Exclude<PageKey, '/'>) {
    same array the page renders, so the visible text and the structured text are
    the same string by construction rather than by discipline.
 ──────────────────────────────────────────────────────────────────────────── */
+/** NYC plus the two boroughs with public proof. Queens, the Bronx and Staten
+    Island are deliberately absent: Illusia has shot there or not, but nothing
+    public says so, and `areaServed` is a factual claim (Parker, 2026-12-09). */
+/** A schema.org place node. `sameAs` is optional, so the whole array cannot be
+    typed as Record<string, string>. */
+export interface AreaServed {
+  '@type': 'City' | 'State' | 'AdministrativeArea' | 'Country';
+  name: string;
+  sameAs?: string;
+}
+
+export const NYC_AREA_SERVED: AreaServed[] = [
+  { '@type': 'City', name: 'New York City', sameAs: 'https://en.wikipedia.org/wiki/New_York_City' },
+  { '@type': 'AdministrativeArea', name: 'Manhattan, New York' },
+  { '@type': 'AdministrativeArea', name: 'Brooklyn, New York' },
+];
+
+/** Where a page makes no specific claim: the two states and the country. */
+const DEFAULT_AREA_SERVED: AreaServed[] = [
+  { '@type': 'City', name: 'New York City' },
+  { '@type': 'State', name: 'New Jersey' },
+  { '@type': 'Country', name: 'United States' },
+];
+
 export function pageGraph({
   path,
   service,
+  article,
   faqs,
   areaServed,
 }: {
   path: Exclude<PageKey, '/'>;
-  service?: { name: string; serviceType: string; description: string };
+  service?: {
+    name: string;
+    serviceType: string | string[];
+    description: string;
+    /** Sub-services this page sells, as an OfferCatalog. */
+    offers?: Array<[name: string, path: string]>;
+    /** A sibling Service, defined on another page. Carries name and url as
+        well as the @id, so a parser reading only this page still knows what
+        the reference is rather than seeing a pointer into nothing. */
+    isRelatedTo?: { name: string; path: string };
+  };
+  /** An explainer or guide page. Emits an Article node, and points the
+      WebPage's `about` at it instead of at a Service. */
+  article?: {
+    headline: string;
+    datePublished: string;
+    /** The term the article defines, as a DefinedTerm. */
+    defines?: { name: string; description: string };
+  };
   faqs?: Faq[];
-  areaServed?: Array<Record<string, string>>;
+  areaServed?: AreaServed[];
 }) {
   const page = PAGES[path];
   const url = canonicalFor(path);
   const serviceId = `${url}#service`;
+  const articleId = `${url}#article`;
+  const webPageId = `${url}#webpage`;
 
   const nodes: Record<string, unknown>[] = [
     { '@type': 'BreadcrumbList', itemListElement: breadcrumbItems(path) },
@@ -216,13 +277,56 @@ export function pageGraph({
       name: service.name,
       serviceType: service.serviceType,
       provider: { '@id': ORGANIZATION_ID },
-      areaServed: areaServed ?? [
-        { '@type': 'State', name: 'New Jersey' },
-        { '@type': 'City', name: 'New York City' },
-        { '@type': 'Country', name: 'United States' },
-      ],
+      areaServed: areaServed ?? DEFAULT_AREA_SERVED,
       url,
       description: service.description,
+      ...(service.offers
+        ? {
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: `${page.label} services`,
+              itemListElement: service.offers.map(([name, p]) => ({
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', name, url: `${SITE.url}${p}` },
+              })),
+            },
+          }
+        : {}),
+      ...(service.isRelatedTo
+        ? {
+            isRelatedTo: {
+              '@type': 'Service',
+              '@id': `${SITE.url}${service.isRelatedTo.path}#service`,
+              name: service.isRelatedTo.name,
+              url: `${SITE.url}${service.isRelatedTo.path}`,
+            },
+          }
+        : {}),
+    });
+  }
+
+  if (article) {
+    nodes.push({
+      '@type': 'Article',
+      '@id': articleId,
+      headline: article.headline,
+      description: page.description,
+      url,
+      mainEntityOfPage: { '@id': webPageId },
+      author: { '@id': ORGANIZATION_ID },
+      publisher: { '@id': ORGANIZATION_ID },
+      datePublished: article.datePublished,
+      dateModified: page.updated ?? article.datePublished,
+      inLanguage: 'en-US',
+      ...(article.defines
+        ? {
+            about: {
+              '@type': 'DefinedTerm',
+              name: article.defines.name,
+              description: article.defines.description,
+            },
+          }
+        : {}),
     });
   }
 
@@ -239,13 +343,14 @@ export function pageGraph({
 
   nodes.push({
     '@type': 'WebPage',
-    '@id': `${url}#webpage`,
+    '@id': webPageId,
     url,
     name: page.title,
     description: page.description,
     ...(page.updated ? { dateModified: page.updated } : {}),
     isPartOf: { '@id': WEBSITE_ID },
-    ...(service ? { about: { '@id': serviceId } } : {}),
+    // An explainer is about its Article; a money page is about its Service.
+    ...(article ? { about: { '@id': articleId } } : service ? { about: { '@id': serviceId } } : {}),
     publisher: { '@id': ORGANIZATION_ID },
     inLanguage: 'en-US',
   });

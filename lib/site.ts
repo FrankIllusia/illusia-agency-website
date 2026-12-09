@@ -7,6 +7,18 @@
    one public views figure, one team size, one founding year.
 ──────────────────────────────────────────────────────────────────────────── */
 
+/** ENTITY-1 — the short entity sentence. Goes in the WebSite schema
+    `description`, page meta, GBP and the LinkedIn tagline. `SITE.boilerplate`
+    (ENTITY-2) is this string plus one detail sentence, concatenated below, so
+    the short and long forms cannot drift apart. */
+export const ENTITY_SHORT =
+  'Illusia Agency is a social-first content and video production agency serving New York City and New Jersey.';
+
+/** The detail sentence that turns ENTITY-1 into ENTITY-2. Separate only so the
+    concatenation above stays visible; never use it on its own. */
+const ENTITY_DETAIL =
+  'Based in Howell, New Jersey, its 17-person in-house team produces event and brand-activation video, short-form social content, brand films and UGC for brands and agencies, working brand-direct or as a white-label production partner.';
+
 export const SITE = {
   url: 'https://illusiaagency.com',
   name: 'Illusia Agency',
@@ -37,8 +49,13 @@ export const SITE = {
     hq: 'NYC · New Jersey',
     team: 17,
   },
-  boilerplate:
-    'Illusia Agency is a social-first video production and content agency working across New York City and New Jersey, producing event and brand-activation video, short-form social content and brand films for brands and agencies nationwide.',
+  /* ENTITY-2: the one entity sentence, long form. AI answers repeat the
+     sentence they see most consistently, so this exact string is the homepage
+     "Who We Are" paragraph, the /about intro, the first /faq answer, the
+     Organization `description` and the llms.txt blockquote. Change it once and
+     it changes in all five. It leads with New York City and New Jersey;
+     Howell appears only in the second sentence, as the team's origin. */
+  boilerplate: `${ENTITY_SHORT} ${ENTITY_DETAIL}`,
   slogan: 'We make content impossible to scroll past.',
   founders: [
     { name: 'Parker Russo', jobTitle: 'Co-Founder & CEO', anchor: 'parker-russo' },
@@ -57,6 +74,12 @@ export const SITE = {
      (Parker, 2026-12-03). */
   crunchbase: 'https://www.crunchbase.com/organization/illusia-agency',
 } as const;
+
+/** The one true way to state where Illusia is, used on every NYC mention.
+    Parker confirmed this wording on 2026-12-09: on site in NYC, based in NJ,
+    and never an implied NYC office. */
+export const LOCATION_LINE =
+  'Based in Howell, New Jersey and regularly on site in New York City.';
 
 export const SAME_AS: string[] = [...Object.values(SITE.social), SITE.crunchbase];
 

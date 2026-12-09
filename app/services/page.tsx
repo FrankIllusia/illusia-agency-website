@@ -15,7 +15,7 @@ export default function ServicesPage() {
       <PageHeader
         path="/services"
         graph={pageGraph({ path: "/services" })}
-        intro="Illusia is a social-first video production and content agency working across New York City and New Jersey. One in-house team handles strategy, production and distribution for brands and agencies nationwide."
+        intro="Illusia Agency is a social-first content and video production agency serving New York City and New Jersey. One in-house team handles strategy, production and distribution for brands and agencies nationwide."
       />
       {/* The enquiry form lives on /contact for this page, so the services
           list ends on a link there instead of repeating the form. */}

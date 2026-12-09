@@ -23,7 +23,11 @@ export type PageKey =
   | '/services/white-label-agency-production'
   | '/new-jersey-video-production'
   | '/nyc-video-production'
-  | '/faq';
+  | '/faq'
+  | '/social-first-content'
+  | '/content-creation-agency-nyc'
+  | '/guides'
+  | '/guides/how-to-choose-a-content-agency-nyc';
 
 export interface PageSeo {
   path: PageKey;
@@ -50,7 +54,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     label: 'Home',
     title: 'Illusia Agency | Social-First Video Production, NJ & NYC',
     description:
-      'Social-first video production and content agency in New York City and New Jersey: event video, short-form social, brand films and UGC for national brands.',
+      'Social-first content and video production agency serving New York City and New Jersey: event video, short-form social, brand films and UGC for national brands.',
     h1: 'Social-First Content Production Agency in NJ & NYC',
   },
   '/work': {
@@ -79,7 +83,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     label: 'About',
     title: 'About Illusia Agency | NJ & NYC Video Content Studio',
     description:
-      'Illusia Agency is a social-first video production and content company in New Jersey and NYC, founded in 2023 by Parker Russo and Danny Drew. Meet the team.',
+      'Illusia Agency is a social-first content and video production agency serving NYC and New Jersey, founded in 2023 by Parker Russo and Danny Drew. Meet the team.',
     h1: 'About Illusia Agency',
     inNav: true,
   },
@@ -151,23 +155,71 @@ export const PAGES: Record<PageKey, PageSeo> = {
       "Video and social content from Illusia's Howell, NJ studio: events, brand films and short-form social for brands across Monmouth County, the Shore and statewide.",
     h1: 'New Jersey Video Production & Social Content',
   },
+  /* The NYC hub. Slug deliberately unchanged — it has link equity and a
+     rename would cost it — but the title, H1 and copy now cover social-first
+     content and not only activation video (GEO-NYC-002). The old description
+     claimed "all five boroughs"; public proof is Manhattan and Brooklyn, so
+     it says "on site in NYC" instead. */
   '/nyc-video-production': {
     path: '/nyc-video-production',
     label: 'NYC Video Production',
-    updated: '2026-12-07',
-    title: 'NYC Video Production for Brands & Activations | Illusia',
+    updated: '2026-12-09',
+    title: 'NYC Social-First Content & Video Production | Illusia',
     description:
-      'Event, activation and social-first video in NYC: premieres, launches and brand content with same-day social cuts, from an NJ crew on site in all five boroughs.',
-    h1: 'New York City Video Production for Brands',
+      'Social-first content and video for NYC brands: activation coverage, monthly content programs and same-day social cuts from a Howell, NJ team on site in NYC.',
+    h1: 'Social-First Content & Video Production in New York City',
   },
   '/faq': {
     path: '/faq',
     label: 'FAQ',
-    updated: '2026-12-07',
+    updated: '2026-12-09',
     title: 'Video Production FAQ: Turnaround, Process | Illusia',
     description:
       'How Illusia works: turnaround, lead time, white-label production, and what we deliver for event video and social content programs. Answers to common questions.',
     h1: 'Video Production & Content FAQ',
+  },
+
+  /* ── The GEO pages (2026-12-09) ──────────────────────────────────────────
+     Topic pages, not location doorways. /social-first-content defines the
+     term; /content-creation-agency-nyc answers the monthly-pipeline buyer,
+     which is a different question from the hub's event coverage; the guides
+     exist to be cited. */
+  '/social-first-content': {
+    path: '/social-first-content',
+    label: 'Social-First Content',
+    updated: '2026-12-09',
+    title: 'What Is Social-First Content? A Guide | Illusia Agency',
+    description:
+      'Social-first content is made for how people watch on Instagram, TikTok and YouTube Shorts. See the formats, process and turnaround, from Illusia Agency.',
+    h1: 'What Is Social-First Content?',
+  },
+  '/content-creation-agency-nyc': {
+    path: '/content-creation-agency-nyc',
+    label: 'Content Creation for NYC Brands',
+    updated: '2026-12-09',
+    title: 'Content Creation Agency for NYC Brands | Illusia',
+    description:
+      'Content creation for NYC brands: strategy, on-location shoots, Reels, TikToks and photo from one in-house team. Based in Howell, NJ, regularly on site in NYC.',
+    h1: 'Content Creation for New York City Brands',
+  },
+  '/guides': {
+    path: '/guides',
+    label: 'Guides',
+    updated: '2026-12-09',
+    title: 'Guides | Illusia Agency',
+    description:
+      'Plain-language guides from Illusia Agency on social-first content, content creation and choosing a production partner in New York City and New Jersey.',
+    h1: 'Guides',
+  },
+  '/guides/how-to-choose-a-content-agency-nyc': {
+    path: '/guides/how-to-choose-a-content-agency-nyc',
+    label: 'How to Choose a Content Agency in NYC',
+    parent: '/guides',
+    updated: '2026-12-09',
+    title: 'How to Choose a Content Agency in NYC | Illusia',
+    description:
+      'Nine questions to ask before hiring a content creation agency in New York City: scope, in-house vs outsourced, turnaround, pricing models, proof and ownership.',
+    h1: 'How to Choose a Content Agency in New York City',
   },
 };
 
@@ -178,10 +230,19 @@ export const SERVICE_PAGES: PageSeo[] = [
   '/services/white-label-agency-production',
 ].map(p => PAGES[p as PageKey]);
 
-/** Location pages plus the FAQ — the footer's second group. */
+/** "Where we work" in the footer — the location pages plus the NYC content
+    page, which is a location-intent page even though its slug reads as a
+    service. */
 export const RESOURCE_PAGES: PageSeo[] = [
   '/new-jersey-video-production',
   '/nyc-video-production',
+  '/content-creation-agency-nyc',
+].map(p => PAGES[p as PageKey]);
+
+/** "Resources" in the footer — the explainer, the guides hub and the FAQ. */
+export const LEARN_PAGES: PageSeo[] = [
+  '/social-first-content',
+  '/guides',
   '/faq',
 ].map(p => PAGES[p as PageKey]);
 

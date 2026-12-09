@@ -16,12 +16,18 @@ const services = [
     title: 'Video Marketing',
     desc: 'Scroll-stopping video that converts. From brand films to social-first campaigns — tailored to every platform, designed for impact.',
     tags: ['Brand Films', 'Social Content', 'Campaign'],
-    more: [{ label: 'Event & brand activation video', href: '/services/event-video-production' }],
+    more: [
+      { label: 'Event & brand activation video', href: '/services/event-video-production' },
+      { label: 'What social-first content is', href: '/social-first-content' },
+    ],
   },
   {
     num: '02',
     title: 'Social Media Strategy',
-    more: [{ label: 'Short-form social content programs', href: '/services/social-media-content' }],
+    more: [
+      { label: 'Short-form social content programs', href: '/services/social-media-content' },
+      { label: 'Content creation for NYC brands', href: '/content-creation-agency-nyc' },
+    ],
     desc: "Data-driven organic growth across every major platform. We don't post content — we build audiences.",
     tags: ['Instagram', 'TikTok', 'YouTube'],
   },

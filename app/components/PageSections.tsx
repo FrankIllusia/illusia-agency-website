@@ -57,6 +57,24 @@ export function P({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** A sourcing or caveat line under a claim — smaller and dimmer than body
+    copy, because it qualifies the paragraph above rather than continuing it. */
+export function Note({ children }: { children: React.ReactNode }) {
+  return (
+    <p
+      style={{
+        fontSize: '13px',
+        color: 'rgba(255,255,255,0.35)',
+        lineHeight: 1.7,
+        maxWidth: PROSE_MAX,
+        marginBottom: '18px',
+      }}
+    >
+      {children}
+    </p>
+  );
+}
+
 export function List({ items }: { items: React.ReactNode[] }) {
   return (
     <ul
@@ -110,21 +128,38 @@ export function A({ href, children }: { href: string; children: React.ReactNode 
 /* ── Key facts ───────────────────────────────────────────────────────────────
    The <dl> answer engines lift wholesale. Same five rows on every money page;
    `worksWith` is the only line that changes per page. */
-export function KeyFacts({ worksWith }: { worksWith?: string }) {
+export function KeyFacts({
+  worksWith,
+  /* An explainer page has no single buyer, so it drops the row rather than
+     inventing one. */
+  omitWorksWith = false,
+  /** Page-specific rows, appended after Team. */
+  extra,
+}: {
+  worksWith?: string;
+  omitWorksWith?: boolean;
+  extra?: Array<[string, React.ReactNode]>;
+}) {
   const rows: Array<[string, React.ReactNode]> = [
     ['Based in', `Howell, New Jersey (${ADDRESS_LINE})`],
-    ['Serves', 'New Jersey, New York City, and nationwide'],
+    // NYC first, matching the entity sentence and the footer tagline.
+    ['Serves', 'New York City, New Jersey, and nationwide'],
     [
       'Turnaround',
       'Priority deliverables within 24 hours; same-day vertical social cuts when editors are on site',
     ],
     ['Lead time', 'Typically 2–3 weeks, or faster when the date requires it'],
-    [
-      'Works with',
-      worksWith ??
-        'Brand teams and experiential / creative agencies (brand-direct or white-label)',
-    ],
+    ...(omitWorksWith
+      ? []
+      : ([
+          [
+            'Works with',
+            worksWith ??
+              'Brand teams and experiential / creative agencies (brand-direct or white-label)',
+          ],
+        ] as Array<[string, React.ReactNode]>)),
     ['Team', `${SITE.stats.team}-person in-house team`],
+    ...(extra ?? []),
   ];
 
   return (
@@ -207,6 +242,176 @@ export function FaqList({
           </div>
         ))}
       </div>
+    </Section>
+  );
+}
+
+/* ── Table ───────────────────────────────────────────────────────────────────
+   Comparison and figures tables. Scrolls inside its own container, so a
+   narrow screen never makes the page body scroll sideways. Plain <table>
+   markup on purpose: it is the shape a parser can read as rows and columns. */
+export function Table({
+  caption,
+  head,
+  rows,
+}: {
+  caption?: string;
+  head: string[];
+  rows: React.ReactNode[][];
+}) {
+  return (
+    <div
+      style={{
+        maxWidth: PROSE_MAX,
+        margin: '0 0 32px',
+        border: '1px solid rgba(255,255,255,0.1)',
+        borderRadius: '10px',
+        overflowX: 'auto',
+      }}
+    >
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14.5px', minWidth: '520px' }}>
+        {caption && (
+          <caption
+            style={{
+              captionSide: 'top',
+              textAlign: 'left',
+              padding: '14px 20px 0',
+              fontSize: '11px',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: 'rgba(255,255,255,0.38)',
+            }}
+          >
+            {caption}
+          </caption>
+        )}
+        <thead>
+          <tr>
+            {head.map(h => (
+              <th
+                key={h}
+                scope="col"
+                style={{
+                  textAlign: 'left',
+                  padding: '14px 20px',
+                  fontSize: '11px',
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(255,255,255,0.45)',
+                  fontWeight: 600,
+                  borderBottom: '1px solid rgba(255,255,255,0.12)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((cell, j) => (
+                <td
+                  key={j}
+                  style={{
+                    padding: '14px 20px',
+                    color: j === 0 ? 'rgba(255,255,255,0.78)' : 'rgba(255,255,255,0.58)',
+                    lineHeight: 1.65,
+                    verticalAlign: 'top',
+                    borderTop: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.07)',
+                  }}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/* ── Numbered steps ──────────────────────────────────────────────────────────
+   Numbered because the order is real: you cannot edit before you shoot. Used
+   only where that holds. */
+export function Steps({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ol style={{ listStyle: 'none', padding: 0, margin: '0 0 24px', display: 'grid', gap: '14px', maxWidth: PROSE_MAX }}>
+      {items.map((item, i) => (
+        <li
+          key={i}
+          style={{
+            fontSize: '15.5px',
+            color: 'rgba(255,255,255,0.58)',
+            lineHeight: 1.75,
+            display: 'grid',
+            gridTemplateColumns: '28px 1fr',
+            gap: '12px',
+          }}
+        >
+          <span
+            style={{
+              fontSize: '11px',
+              letterSpacing: '0.08em',
+              color: 'rgba(255,255,255,0.35)',
+              paddingTop: '0.42em',
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/* ── NYC proof module (GEO-NYC-007) ──────────────────────────────────────────
+   The same four public NYC jobs wherever NYC proof is needed, as <h3> plus a
+   paragraph rather than a card, so the copy is crawlable text. Parker approved
+   naming all four on 2026-12-09; each is already public on Illusia's LinkedIn
+   or the site. No view counts or budgets on these: none are public. */
+export const NYC_PROOF: Array<{ title: string; body: string }> = [
+  {
+    title: 'Tyson 2.0 — citywide NYC launch',
+    body: 'Illusia wrote the storyline, cast across New York and delivered a 1:50 film built around Mike Tyson’s in-store appearances for the brand’s citywide launch.',
+  },
+  {
+    title: 'Carmelo Anthony, STAYME7O — Brooklyn tour',
+    body: 'Tour coverage in Brooklyn for Carmelo Anthony’s STAYME7O, shot and edited by Illusia. The cut is in the capabilities deck.',
+  },
+  {
+    title: 'Lotto × Greenberg’s Bagels × Capicú — Brooklyn',
+    body: 'A Brooklyn block party for Lotto with Greenberg’s Bagels and Capicú, closing out summer 2026: custom domino tables, merch and a collaboration bagel. Illusia filmed and edited the day.',
+  },
+  {
+    title: 'The Hunger Games: Sunrise on the Reaping — Manhattan',
+    body: 'Captured Experiential Supply Co.’s multi-room Manhattan build for The Hunger Games: Sunrise on the Reaping: crowd reactions outside, the exhibit rooms inside and a fast edit that matched the energy of the launch.',
+  },
+];
+
+export function NycProof({ heading = 'New York City work' }: { heading?: string }) {
+  return (
+    <Section heading={heading}>
+      <div style={{ display: 'grid', gap: '26px', maxWidth: PROSE_MAX }}>
+        {NYC_PROOF.map(item => (
+          <div key={item.title}>
+            <h3 style={{ fontSize: '17px', fontWeight: 600, color: '#fff', marginBottom: '8px', lineHeight: 1.4 }}>
+              {item.title}
+            </h3>
+            <p style={{ fontSize: '15.5px', color: 'rgba(255,255,255,0.58)', lineHeight: 1.8, margin: 0 }}>
+              {item.body}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p style={{ fontSize: '15.5px', color: 'rgba(255,255,255,0.58)', lineHeight: 1.8, maxWidth: PROSE_MAX, marginTop: '24px' }}>
+        More in the <A href="/work">full premiere and activation work</A> and the{' '}
+        <A href="/our-deck">capabilities and credentials deck</A>.
+      </p>
     </Section>
   );
 }

@@ -7,15 +7,26 @@ import {
   KeyFacts,
   LastUpdated,
   List,
+  NycProof,
   P,
   QuestionSection,
   Section,
 } from '../components/PageSections';
 import { metadataFor, PAGES } from '@/lib/seo';
-import { pageGraph, type Faq } from '@/lib/schema';
+import { NYC_AREA_SERVED, pageGraph, type Faq } from '@/lib/schema';
 
 const PATH = '/nyc-video-production';
 export const metadata: Metadata = metadataFor(PATH);
+
+/* The NYC hub. It used to be framed only around activation video; it now also
+   has to answer "social-first content agency NYC" and "content creation agency
+   NYC", which is why the services and definition H2s sit near the top. The
+   monthly-pipeline buyer gets their own page at /content-creation-agency-nyc —
+   this one stays the hub: who Illusia is in NYC, and the event work.
+
+   Nothing on this page claims five boroughs. Public NYC proof is Manhattan and
+   Brooklyn, so the page says "across New York City" and names only those two
+   (Parker, 2026-12-09). */
 
 const FAQS: Faq[] = [
   {
@@ -34,6 +45,18 @@ const FAQS: Faq[] = [
     q: 'Who have you worked with in New York?',
     a: 'Public examples include the Tyson 2.0 citywide NYC launch and the Carmelo Anthony STAYME7O Brooklyn tour, plus premiere and activation work for brands and agencies already named on our Work page.',
   },
+  {
+    q: 'Do you make social-first content, or only event video?',
+    a: 'Both. Illusia produces event and activation video and monthly social content programs, including Reels, TikToks and YouTube Shorts, all planned for how each platform is watched. Many NYC clients start with one event and move to a monthly program once they see the same-day cuts.',
+  },
+  {
+    q: 'Can you handle a monthly content program in New York City?',
+    a: 'Yes. A monthly program covers strategy, shoot days, editing into Reels, TikToks and Shorts, optional posting and reporting. Shoots happen on location in New York City or at our Howell, NJ studio. The minimum term is usually three months.',
+  },
+  {
+    q: 'Do you have an office in New York City?',
+    a: 'No. Illusia is based in Howell, New Jersey, about an hour from Manhattan, and its crews are regularly on site in New York City. We do not list an NYC street address.',
+  },
 ];
 
 export default function NycPage() {
@@ -41,47 +64,76 @@ export default function NycPage() {
     <>
       <PageHeader
         path={PATH}
-        intro="Illusia Agency is based in Howell, New Jersey, and works on site across New York City: premieres, brand activations, launches and social-first content with same-day social cuts and priority deliverables within 24 hours. Public NYC work includes the Tyson 2.0 citywide launch, Joby Aviation project work, and the Carmelo Anthony STAYME7O Brooklyn tour."
+        intro="Illusia Agency is a social-first content and video production agency serving New York City and New Jersey. Based in Howell, New Jersey and regularly on site in New York City, its in-house team shoots activations, premieres and monthly social content, with priority deliverables within 24 hours and same-day vertical cuts when editors are on site."
         graph={pageGraph({
           path: PATH,
           service: {
-            name: 'New York City video production',
-            serviceType: 'Video production service',
+            name: 'Social-first content and video production in New York City',
+            serviceType: 'Social-first content and video production',
             description:
-              'Event, activation and social-first video production on site across New York City, delivered by an in-house crew based in Howell, New Jersey.',
+              'Illusia Agency is a social-first content and video production agency serving New York City and New Jersey. Based in Howell, New Jersey and regularly on site in New York City, its in-house team shoots activations, premieres and monthly social content, with priority deliverables within 24 hours.',
+            offers: [
+              ['Event and activation video production', '/services/event-video-production'],
+              ['Monthly social media content', '/services/social-media-content'],
+              ['Content creation for NYC brands', '/content-creation-agency-nyc'],
+              ['White-label agency production', '/services/white-label-agency-production'],
+            ],
           },
           faqs: FAQS,
           // areaServed only — deliberately no New York postal address, because
           // there is no New York office to claim.
-          areaServed: [
-            { '@type': 'City', name: 'New York City' },
-            { '@type': 'State', name: 'New York' },
-            { '@type': 'Country', name: 'United States' },
-          ],
+          areaServed: NYC_AREA_SERVED,
         })}
       />
 
       <Section>
-        <KeyFacts worksWith="Brand teams and experiential / creative agencies working in the five boroughs" />
-      </Section>
-
-      {/* First two FAQs promoted to question-style H2s */}
-      <QuestionSection faq={FAQS[0]} />
-      <QuestionSection faq={FAQS[1]} />
-
-      <Section heading="Public New York work">
-        <List
-          items={[
-            'Tyson 2.0 citywide NYC launch — Illusia wrote the storyline, cast across New York and delivered a 1:50 film built around Mike Tyson’s in-store appearances.',
-            'Carmelo Anthony STAYME7O Brooklyn tour.',
-            'Premiere and activation coverage for studio and brand partners already named on the Work page.',
+        <KeyFacts
+          worksWith="Brand teams and experiential / creative agencies working in New York City"
+          extra={[
+            [
+              'Services in NYC',
+              'Event and activation video, monthly social content programs, brand films, UGC-style content, white-label production',
+            ],
           ]}
         />
+      </Section>
+
+      <Section heading="What NYC services does Illusia offer?">
         <P>
-          See <A href="/work">the full premiere and activation work</A>, or the{' '}
-          <A href="/our-deck">capabilities and credentials deck</A>.
+          Illusia produces event and activation video, monthly social content programs, brand films
+          and UGC-style content in New York City, and works with agencies as a white-label
+          production partner. Most NYC clients are brand teams and experiential agencies that need
+          fast social cuts from live events or a steady monthly content pipeline.
+        </P>
+        <List
+          items={[
+            <>
+              <A href="/services/event-video-production">Event and activation video</A> — premieres,
+              launches, pop-ups and immersive builds, with on-site editors.
+            </>,
+            <>
+              <A href="/services/social-media-content">Monthly social content</A> and{' '}
+              <A href="/content-creation-agency-nyc">content creation for NYC brands</A> — a steady
+              pipeline rather than a single shoot.
+            </>,
+            <>
+              <A href="/services/white-label-agency-production">White-label production</A> — crews
+              and producers under your agency&apos;s name and creative direction.
+            </>,
+          ]}
+        />
+      </Section>
+
+      <Section heading="What is social-first content?">
+        <P>
+          Social-first content is video and photo planned, shot and edited for Instagram, TikTok and
+          YouTube Shorts from the start: vertical frames, a hook in the first seconds and fast
+          pacing. Read the full{' '}
+          <A href="/social-first-content">guide to social-first content</A>.
         </P>
       </Section>
+
+      <NycProof />
 
       <Section heading="Activation and premiere coverage">
         <P>
@@ -101,7 +153,16 @@ export default function NycPage() {
           <A href="/services/social-media-content">monthly social content programs</A> — shooting
           on location across the city, then editing into Reels, TikToks and Shorts.
         </P>
+        <P>
+          For a steady monthly pipeline, see our{' '}
+          <A href="/content-creation-agency-nyc">content creation program for NYC brands</A>.
+        </P>
       </Section>
+
+      {/* Two of the FAQs promoted to question-style H2s — the logistics ones a
+          New York producer asks first. */}
+      <QuestionSection faq={FAQS[0]} />
+      <QuestionSection faq={FAQS[1]} />
 
       <Section heading="Logistics">
         <P>
@@ -120,7 +181,7 @@ export default function NycPage() {
         <P>
           Illusia does not list a New York City street address. The studio and the team are in{' '}
           <A href="/new-jersey-video-production">Howell, New Jersey</A>, about an hour from
-          Manhattan, and crews work on site across the five boroughs.
+          Manhattan, and crews work on site across New York City.
         </P>
       </Section>
 
@@ -139,16 +200,17 @@ export default function NycPage() {
         </P>
         <P>
           What we do not do is claim a New York office. The studio is in New Jersey, the crews are
-          on site in the five boroughs, and the address on every listing says so.
+          on site in New York City, and the address on every listing says so.
         </P>
       </Section>
 
-      <FaqList faqs={FAQS} heading="NYC video production FAQ" />
+      <FaqList faqs={FAQS} heading="NYC content and video production FAQ" />
 
       <Cta>
         Filming in New York?{' '}
         <A href="/contact">Send the date, the location and the run of show</A> and we will scope
-        the crew and the edit plan.
+        the crew and the edit plan. For an ongoing program, see{' '}
+        <A href="/content-creation-agency-nyc">content creation for NYC brands</A>.
       </Cta>
 
       <LastUpdated date={PAGES[PATH].updated!} />

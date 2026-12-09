@@ -3,8 +3,15 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Link from 'next/link';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const heroLink: React.CSSProperties = {
+  color: 'rgba(255,255,255,0.75)',
+  textDecoration: 'underline',
+  textUnderlineOffset: '3px',
+};
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -118,10 +125,23 @@ export default function Hero() {
             {/* First paragraph under the hero — the passage engines and LLMs
                 quote. States who, what and where in plain language. */}
             <p style={{ fontSize: 'clamp(13px, 1.4vw, 15px)', color: 'rgba(255,255,255,0.4)', maxWidth: '660px', lineHeight: 1.75 }}>
-              Illusia Agency is a social-first creative production company working across New
+              Illusia Agency is a social-first content and video production agency serving New
               York City and New Jersey. Our in-house team of directors, editors and producers
               films events, brand activations, premieres and ongoing social content for brands
               and agencies nationwide, with priority edits delivered within 24 hours.
+            </p>
+            {/* Two crawlable links out of the hero: the topic page and the NYC
+                hub. The hero is otherwise a dead end for the link graph. */}
+            <p style={{ fontSize: 'clamp(13px, 1.4vw, 15px)', color: 'rgba(255,255,255,0.4)', maxWidth: '660px', lineHeight: 1.75 }}>
+              Learn{' '}
+              <Link href="/social-first-content" style={heroLink}>
+                what social-first content is
+              </Link>
+              , or see{' '}
+              <Link href="/nyc-video-production" style={heroLink}>
+                how we work in New York City
+              </Link>
+              .
             </p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
               <a

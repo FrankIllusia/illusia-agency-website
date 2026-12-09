@@ -12,7 +12,7 @@ import {
   Section,
 } from '../../components/PageSections';
 import { metadataFor, PAGES } from '@/lib/seo';
-import { pageGraph, type Faq } from '@/lib/schema';
+import { NYC_AREA_SERVED, pageGraph, type Faq } from '@/lib/schema';
 
 const PATH = '/services/social-media-content';
 export const metadata: Metadata = metadataFor(PATH);
@@ -50,11 +50,18 @@ export default function SocialMediaContentPage() {
           path: PATH,
           service: {
             name: 'Social media content production',
-            serviceType: 'Social media content production',
+            // Two serviceTypes: "content creation" is the term NYC buyers and
+            // AI answers actually use for this.
+            serviceType: ['Social media content production', 'Content creation'],
             description:
               'Monthly short-form content programs for brands: content pillars, shoot days, editing, optional posting and community management, and reporting.',
+            isRelatedTo: {
+              name: 'Content creation for New York City brands',
+              path: '/content-creation-agency-nyc',
+            },
           },
           faqs: FAQS,
+          areaServed: [...NYC_AREA_SERVED, { '@type': 'State', name: 'New Jersey' }],
         })}
       />
 
@@ -113,9 +120,16 @@ export default function SocialMediaContentPage() {
         <P>
           At the Howell studio or on location across{' '}
           <A href="/new-jersey-video-production">New Jersey</A> and{' '}
-          <A href="/nyc-video-production">New York City</A>. For one-off events rather than a
-          monthly program, see{' '}
+          <A href="/nyc-video-production">New York City</A>. New York brands on a monthly cadence
+          can read how the program runs in the city on{' '}
+          <A href="/content-creation-agency-nyc">content creation for NYC brands</A>. For one-off
+          events rather than a monthly program, see{' '}
           <A href="/services/event-video-production">event and brand activation video</A>.
+        </P>
+        <P>
+          New to the term? The{' '}
+          <A href="/social-first-content">guide to what social-first content means</A> covers the
+          formats, the process and how much comes out of a shoot day.
         </P>
       </Section>
 

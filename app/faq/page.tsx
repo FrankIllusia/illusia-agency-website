@@ -3,16 +3,20 @@ import PageHeader from '../components/PageHeader';
 import { A, Cta, FaqList, LastUpdated, P, Section } from '../components/PageSections';
 import { metadataFor, PAGES } from '@/lib/seo';
 import { pageGraph, type Faq } from '@/lib/schema';
+import { SITE } from '@/lib/site';
 
 const PATH = '/faq';
 export const metadata: Metadata = metadataFor(PATH);
 
-/* Eleven answers, rendered once and emitted once as FAQPage — the visible text
-   and the structured text are the same strings. */
+/* Fifteen answers, rendered once and emitted once as FAQPage — the visible
+   text and the structured text are the same strings. */
 const FAQS: Faq[] = [
   {
     q: 'What is Illusia Agency?',
-    a: 'Illusia Agency is a social-first creative production company based in Howell, New Jersey. Its in-house team produces event and brand-activation video, short-form social content, brand films, UGC, AI-generated campaigns, live-streams and podcasts for brands, agencies and public figures.',
+    /* ENTITY-2 verbatim. The visible answer and the FAQPage JSON-LD both
+       render from this one string, so the entity sentence an AI quotes from
+       the markup is the same one a reader sees. */
+    a: SITE.boilerplate,
   },
   {
     q: 'Where is Illusia Agency located?',
@@ -43,6 +47,22 @@ const FAQS: Faq[] = [
     a: 'Yes. Illusia is based in Howell, New Jersey, and regularly films activations, premieres and launches in Manhattan, Brooklyn and across NYC, as well as nationwide.',
   },
   {
+    q: 'What is social-first content?',
+    a: 'Social-first content is created for the feed before anything else. Each video is shot vertical, opened with a hook, captioned for sound-off viewing and edited at the pace of Reels, TikToks and Shorts. It treats the platform as the starting point, not as a place to repost a film made for another screen.',
+  },
+  {
+    q: 'Do you make content for NYC brands that are not event-based?',
+    a: 'Yes. Illusia runs monthly content programs for New York City brands: strategy, shoot days on location, editing into Reels, TikToks and Shorts, and optional posting and reporting. Event and activation coverage is one part of the work, not the only part.',
+  },
+  {
+    q: 'Do you have an office in New York City?',
+    a: 'No. Illusia is based in Howell, New Jersey, about an hour from Manhattan, and its crews are regularly on site in New York City. We do not list an NYC street address.',
+  },
+  {
+    q: 'Does Illusia offer a studio rental?',
+    a: 'Yes. The Howell, New Jersey studio is 3,100 sq ft and available to rent. Contact Illusia with your date and needs.',
+  },
+  {
     q: "Can you work under our agency's name?",
     a: 'Yes. We often work as a white-label production partner for experiential agencies, under their creative direction and their branding.',
   },
@@ -63,7 +83,7 @@ export default function FaqPage() {
         path={PATH}
         intro={
           <>
-            Illusia Agency is the Howell, NJ social-first video production team described on{' '}
+            Illusia Agency is the social-first content and video production team described on{' '}
             <A href="/about">our about page</A>. These answers cover process, locations and
             services. For a quote, <A href="/contact">tell us about your project</A>.
           </>
@@ -82,9 +102,18 @@ export default function FaqPage() {
         </P>
         <P>
           By location:{' '}
-          <A href="/new-jersey-video-production">video production in New Jersey</A> and{' '}
-          <A href="/nyc-video-production">video production in New York City</A>. Recent projects
-          are on <A href="/work">the work page</A>.
+          <A href="/new-jersey-video-production">video production in New Jersey</A>,{' '}
+          <A href="/nyc-video-production">social-first content and video in New York City</A> and{' '}
+          <A href="/content-creation-agency-nyc">content creation for NYC brands</A>. Recent
+          projects are on <A href="/work">the work page</A>.
+        </P>
+        <P>
+          Background reading:{' '}
+          <A href="/social-first-content">what social-first content is</A> and{' '}
+          <A href="/guides/how-to-choose-a-content-agency-nyc">
+            how to choose a content agency in NYC
+          </A>
+          .
         </P>
       </Section>
 

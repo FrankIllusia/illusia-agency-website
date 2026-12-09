@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ADDRESS_LINE, SITE } from '@/lib/site';
-import { NAV, PAGES, RESOURCE_PAGES, SERVICE_PAGES } from '@/lib/seo';
+import { LEARN_PAGES, NAV, PAGES, RESOURCE_PAGES, SERVICE_PAGES } from '@/lib/seo';
 
 /* ── Footer ──────────────────────────────────────────────────────────────────
    Does two SEO jobs the old homepage-only footer could not:
@@ -40,8 +40,12 @@ const SERVICE_LINKS = [
   { label: 'All services', href: '/services' },
 ];
 
-/* Locations and the FAQ. */
+/* Locations, including the NYC content page. */
 const RESOURCE_LINKS = RESOURCE_PAGES.map(p => ({ label: p.label, href: p.path }));
+
+/* The explainer, the guides hub and the FAQ — the pages that exist to be read
+   and cited rather than to sell a service. */
+const LEARN_LINKS = LEARN_PAGES.map(p => ({ label: p.label, href: p.path }));
 
 const linkStyle: React.CSSProperties = {
   fontSize: '13px',
@@ -73,7 +77,7 @@ export default function Footer() {
           className="ftr-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.4fr 0.9fr 1.1fr 1.1fr 0.9fr',
+            gridTemplateColumns: '1.3fr 0.8fr 1fr 1fr 1fr 0.8fr',
             gap: '48px',
             paddingBottom: '48px',
           }}
@@ -120,8 +124,8 @@ export default function Footer() {
                 marginTop: '16px',
               }}
             >
-              Social-first video and content production for brands and agencies in New Jersey, New
-              York City and nationwide.
+              Social-first content and video production for brands and agencies in New York City,
+              New Jersey and nationwide.
             </p>
           </div>
 
@@ -152,6 +156,17 @@ export default function Footer() {
             <p style={headingStyle}>Where we work</p>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
               {RESOURCE_LINKS.map(l => (
+                <li key={l.label}>
+                  <Link href={l.href} style={linkStyle}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Resources">
+            <p style={headingStyle}>Resources</p>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
+              {LEARN_LINKS.map(l => (
                 <li key={l.label}>
                   <Link href={l.href} style={linkStyle}>{l.label}</Link>
                 </li>

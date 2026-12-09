@@ -6,7 +6,7 @@ import ParallaxVideo from '../components/ParallaxVideo';
 import Clients from '../components/Clients';
 import { metadataFor, PAGES } from '@/lib/seo';
 import { pageGraph } from '@/lib/schema';
-import { LastUpdated } from '../components/PageSections';
+import { LastUpdated, NycProof } from '../components/PageSections';
 
 export const metadata: Metadata = metadataFor('/work');
 
@@ -16,9 +16,12 @@ export default function WorkPage() {
       <PageHeader
         path="/work"
         graph={pageGraph({ path: "/work" })}
-        intro="Premieres, red carpets, brand activations and always-on social content, produced by Illusia's in-house team in New Jersey and New York City."
+        intro="Premieres, red carpets, brand activations and always-on social content, produced by Illusia's in-house team across New York City and New Jersey."
       />
       <Work showAllLink={false} />
+      {/* The NYC subsection under the grid — the same four public NYC jobs the
+          NYC pages carry (GEO-NYC-007), as crawlable text rather than cards. */}
+      <NycProof heading="New York City" />
       <ParallaxVideo />
       <Clients />
       <section style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 32px 120px' }}>
@@ -32,7 +35,7 @@ export default function WorkPage() {
           <Link href="/contact" style={{ color: '#fff' }}>Start a project with Illusia</Link>.
         </p>
       </section>
-      <LastUpdated date={PAGES['/work'].updated ?? '2026-12-07'} />
+      <LastUpdated date={PAGES['/work'].updated!} />
     </>
   );
 }
