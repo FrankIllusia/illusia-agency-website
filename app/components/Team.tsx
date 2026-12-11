@@ -21,6 +21,7 @@ const team = [
   { name: 'Jordin Hugger',      role: 'Content & Brand Coordinator',                img: '/images/team/jordin.jpg'  },
   { name: 'Alex "Lecky" Harford', role: 'Videographer',                             img: '/images/team/lecky-v2.jpg' },
   { name: 'Sofia Lynn',         role: 'Social Media Manager',                       img: '/images/team/sofia-v2.jpg' },
+  { name: 'Aaron Tolete',       role: 'Videographer, Editor',                       img: '/images/team/aaron.jpg'   },
   { name: 'Kevin Drew',         role: 'Podcast Production Manager',                 img: '/images/team/kevin.jpg'   },
 ];
 

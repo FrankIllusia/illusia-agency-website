@@ -51,7 +51,7 @@ export default function NewJerseyPage() {
     <>
       <PageHeader
         path={PATH}
-        intro="Illusia Agency is a video and social content production company headquartered at 2212 US Highway 9 in Howell, New Jersey. A 17-person in-house team films events, brand films and short-form social content for brands and agencies across Monmouth County, the Jersey Shore and statewide, and travels to New York City and nationwide, with priority edits within 24 hours."
+        intro={`Illusia Agency is a video and social content production company headquartered at 2212 US Highway 9 in Howell, New Jersey. A ${SITE.stats.team}-person in-house team films events, brand films and short-form social content for brands and agencies across Monmouth County, the Jersey Shore and statewide, and travels to New York City and nationwide, with priority edits within 24 hours.`}
         graph={pageGraph({
           path: PATH,
           service: {

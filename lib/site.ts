@@ -7,6 +7,13 @@
    one public views figure, one team size, one founding year.
 ──────────────────────────────────────────────────────────────────────────── */
 
+/** Headcount. The public roster on /team and the homepage carousel must have
+    exactly this many people in it — scripts/seo-check.mjs asserts that the
+    schema's numberOfEmployees matches, and every sentence below that states a
+    team size is built from this constant rather than typing the digits again.
+    Went 17 -> 18 when Aaron Tolete joined (2026-12-11). */
+export const TEAM_SIZE = 18;
+
 /** ENTITY-1 — the short entity sentence. Goes in the WebSite schema
     `description`, page meta, GBP and the LinkedIn tagline. `SITE.boilerplate`
     (ENTITY-2) is this string plus one detail sentence, concatenated below, so
@@ -17,7 +24,7 @@ export const ENTITY_SHORT =
 /** The detail sentence that turns ENTITY-1 into ENTITY-2. Separate only so the
     concatenation above stays visible; never use it on its own. */
 const ENTITY_DETAIL =
-  'Based in Howell, New Jersey, its 17-person in-house team produces event and brand-activation video, short-form social content, brand films and UGC for brands and agencies, working brand-direct or as a white-label production partner.';
+  `Based in Howell, New Jersey, its ${TEAM_SIZE}-person in-house team produces event and brand-activation video, short-form social content, brand films and UGC for brands and agencies, working brand-direct or as a white-label production partner.`;
 
 export const SITE = {
   url: 'https://illusiaagency.com',
@@ -47,7 +54,7 @@ export const SITE = {
     brands: '50+',
     founded: '2023',
     hq: 'NYC · New Jersey',
-    team: 17,
+    team: TEAM_SIZE,
   },
   /* ENTITY-2: the one entity sentence, long form. AI answers repeat the
      sentence they see most consistently, so this exact string is the homepage

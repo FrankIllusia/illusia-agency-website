@@ -15,6 +15,7 @@ import {
 } from '../components/PageSections';
 import { metadataFor, PAGES } from '@/lib/seo';
 import { NYC_AREA_SERVED, pageGraph, type Faq } from '@/lib/schema';
+import { SITE } from '@/lib/site';
 
 const PATH = '/content-creation-agency-nyc';
 export const metadata: Metadata = metadataFor(PATH);
@@ -56,7 +57,7 @@ export default function ContentCreationNycPage() {
     <>
       <PageHeader
         path={PATH}
-        intro="Illusia Agency is a content creation agency for New York City brands that need a steady supply of Reels, TikToks and photo. Its 17-person in-house team, based in Howell, New Jersey and regularly on site in New York City, plans, shoots and edits the content, with posting and reporting available."
+        intro={`Illusia Agency is a content creation agency for New York City brands that need a steady supply of Reels, TikToks and photo. Its ${SITE.stats.team}-person in-house team, based in Howell, New Jersey and regularly on site in New York City, plans, shoots and edits the content, with posting and reporting available.`}
         graph={pageGraph({
           path: PATH,
           service: {

@@ -93,7 +93,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     updated: '2026-12-07',
     title: 'Our Team: Directors, Editors & Producers | Illusia Agency',
     description:
-      "Meet Illusia's 17-person in-house team: co-founders Parker Russo and Danny Drew plus directors, videographers, editors, producers and social managers.",
+      `Meet Illusia's ${SITE.stats.team}-person in-house team: co-founders Parker Russo and Danny Drew plus directors, videographers, editors, producers and social managers.`,
     h1: 'Our Team: The People Behind the Work',
     ogType: 'profile',
     inNav: true,

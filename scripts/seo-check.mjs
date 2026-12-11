@@ -7,7 +7,22 @@
           node scripts/seo-check.mjs http://localhost:3311
 ──────────────────────────────────────────────────────────────────────────── */
 
+import { readFileSync } from 'node:fs';
+
 const ORIGIN = (process.argv[2] || 'https://illusiaagency.com').replace(/\/$/, '');
+
+/* Read the headcount out of lib/site.ts rather than restating it here: this
+   check exists to catch the schema drifting from the roster, and it cannot do
+   that if it carries its own copy of the number. */
+const TEAM_SIZE = Number(
+  readFileSync(new URL('../lib/site.ts', import.meta.url), 'utf8').match(
+    /export const TEAM_SIZE = (\d+)/
+  )?.[1]
+);
+if (!TEAM_SIZE) {
+  console.error('seo-check: could not read TEAM_SIZE from lib/site.ts');
+  process.exit(2);
+}
 const TABS = ['/work', '/services', '/about', '/team', '/contact'];
 
 const pick = (html, re) => (html.match(re) || [])[1]?.trim();
@@ -72,8 +87,13 @@ for (const url of urls) {
 
   // Team size
   const emp = pick(html, /"numberOfEmployees":\{[^}]*"value":(\d+)/);
-  if (emp && emp !== '17') fail(path, `numberOfEmployees ${emp} (want 17)`);
-  if (/1 8-person|18-person|18 person/i.test(html)) fail(path, 'copy still says 18-person');
+  if (emp && emp !== String(TEAM_SIZE)) fail(path, `numberOfEmployees ${emp} (want ${TEAM_SIZE})`);
+  /* Any headcount stated in visible copy has to be the real one. Written
+     generically rather than as a blocklist of last year's wrong number: when
+     the roster grows, the only thing that should need editing is TEAM_SIZE. */
+  for (const m of html.matchAll(/(\d+)[\s-]person/gi)) {
+    if (m[1] !== String(TEAM_SIZE)) fail(path, `copy says ${m[1]}-person (want ${TEAM_SIZE})`);
+  }
 
   // Nav: real links, no fragments
   const hrefs = [...html.matchAll(/href="(\/[^"#]*)"/g)].map(m => m[1]);

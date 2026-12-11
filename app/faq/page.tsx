@@ -28,7 +28,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'How many people work at Illusia?',
-    a: 'Illusia has a 17-person in-house team of directors, videographers, editors, producers and social managers.',
+    a: `Illusia has a ${SITE.stats.team}-person in-house team of directors, videographers, editors, producers and social managers.`,
   },
   {
     q: 'Which brands has Illusia worked with?',

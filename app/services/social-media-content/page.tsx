@@ -13,6 +13,7 @@ import {
 } from '../../components/PageSections';
 import { metadataFor, PAGES } from '@/lib/seo';
 import { NYC_AREA_SERVED, pageGraph, type Faq } from '@/lib/schema';
+import { SITE } from '@/lib/site';
 
 const PATH = '/services/social-media-content';
 export const metadata: Metadata = metadataFor(PATH);
@@ -45,7 +46,7 @@ export default function SocialMediaContentPage() {
     <>
       <PageHeader
         path={PATH}
-        intro="Illusia plans, films and edits short-form social content for brands every month — Reels, TikToks, Shorts and photos — and can run posting and community management, shooting at our Howell, NJ studio or on location in New Jersey and New York City, with one 17-person in-house team accountable for the work."
+        intro={`Illusia plans, films and edits short-form social content for brands every month — Reels, TikToks, Shorts and photos — and can run posting and community management, shooting at our Howell, NJ studio or on location in New Jersey and New York City, with one ${SITE.stats.team}-person in-house team accountable for the work.`}
         graph={pageGraph({
           path: PATH,
           service: {
