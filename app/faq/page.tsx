@@ -59,6 +59,14 @@ const FAQS: Faq[] = [
     a: 'No. Illusia is based in Howell, New Jersey, about an hour from Manhattan, and its crews are regularly on site in New York City. We do not list an NYC street address.',
   },
   {
+    q: 'Do you travel to Los Angeles?',
+    a: 'Yes. Illusia is regularly on site in Los Angeles for red carpet premieres, brand activations and screenings, travelling from Howell, New Jersey with its own crew, gear and editors. We do not list an LA street address.',
+  },
+  {
+    q: 'Will you travel to our city for a shoot?',
+    a: 'Yes. Illusia travels nationwide from Howell, New Jersey. Recent out-of-market work includes Los Angeles, a nine-day embed in Texas, and the Mummy truck campaign at Coachella and in Las Vegas. Travel is quoted separately from the production scope.',
+  },
+  {
     q: 'Does Illusia offer a studio rental?',
     a: 'Yes. The Howell, New Jersey studio is 3,100 sq ft and available to rent. Contact Illusia with your date and needs.',
   },
@@ -106,6 +114,8 @@ export default function FaqPage() {
         </P>
         <P>
           By location:{' '}
+          <A href="/los-angeles-video-production">video production in Los Angeles</A>,{' '}
+          <A href="/national-video-production">travel and national production</A>,{' '}
           <A href="/new-jersey-video-production">video production in New Jersey</A>,{' '}
           <A href="/nyc-video-production">social-first content and video in New York City</A> and{' '}
           <A href="/content-creation-agency-nyc">content creation for NYC brands</A>. Recent

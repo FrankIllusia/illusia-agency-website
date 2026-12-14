@@ -29,6 +29,8 @@ export type PageKey =
   | '/guides'
   | '/guides/how-to-choose-a-content-agency-nyc'
   | '/studio'
+  | '/los-angeles-video-production'
+  | '/national-video-production'
   | '/work/tyson-2-0-nyc-launch'
   | '/work/carmelo-anthony-stayme7o-brooklyn'
   | '/work/the-odyssey-premiere'
@@ -240,6 +242,32 @@ export const PAGES: Record<PageKey, PageSeo> = {
     h1: 'Content & Podcast Studio in Howell, NJ',
   },
 
+  /* ── Los Angeles (2026-12-14) ───────────────────────────────────────────
+     Illusia flies to LA for premieres and activations and wants to be booked
+     for it. The head term "video production los angeles" belongs to agencies
+     with LA addresses and is not winnable from New Jersey, so the hub targets
+     what Illusia actually does there — premieres, activations, out-of-market
+     single-night carpets — and /national-video-production takes the travel
+     intent, where being NJ-based is the product rather than the handicap. */
+  '/los-angeles-video-production': {
+    path: '/los-angeles-video-production',
+    label: 'Los Angeles Video Production',
+    updated: '2026-12-14',
+    title: 'Los Angeles Video Production & Social Content | Illusia',
+    description:
+      'Premiere, activation and social-first video production in Los Angeles: a travel crew on site in LA from New Jersey, with sizzles cut and delivered in 24 hours.',
+    h1: 'Video Production & Social Content in Los Angeles',
+  },
+  '/national-video-production': {
+    path: '/national-video-production',
+    label: 'National Video Production',
+    updated: '2026-12-14',
+    title: 'National Video Production: One Crew, Any City | Illusia',
+    description:
+      'Fly out a full video crew instead of hiring locals city by city: Illusia travels from New Jersey to Los Angeles and nationwide for premieres and activations.',
+    h1: 'National Video Production: One Crew, Any City',
+  },
+
   /* ── Case studies (SEO-028 / GEO-NYC-011) ────────────────────────────────
      One page per project, all under /work. The detail used to live only
      inside /our-deck, where nothing could crawl or quote it. Every fact on
@@ -321,6 +349,8 @@ export const RESOURCE_PAGES: PageSeo[] = [
   '/new-jersey-video-production',
   '/nyc-video-production',
   '/content-creation-agency-nyc',
+  '/los-angeles-video-production',
+  '/national-video-production',
   '/studio',
 ].map(p => PAGES[p as PageKey]);
 

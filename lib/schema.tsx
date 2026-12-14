@@ -106,6 +106,16 @@ export function organizationGraph() {
             sameAs: 'https://en.wikipedia.org/wiki/New_Jersey',
           },
           { '@type': 'AdministrativeArea', name: 'Monmouth County, NJ' },
+          {
+            '@type': 'City',
+            name: 'Los Angeles',
+            sameAs: 'https://en.wikipedia.org/wiki/Los_Angeles',
+          },
+          {
+            '@type': 'State',
+            name: 'California',
+            sameAs: 'https://en.wikipedia.org/wiki/California',
+          },
           { '@type': 'Country', name: 'United States' },
         ],
         contactPoint: [
@@ -120,6 +130,9 @@ export function organizationGraph() {
         ],
         knowsAbout: [
           'social-first content',
+          'travel video production crews',
+          'out-of-market premiere coverage',
+          'multi-city brand activation video',
           'content creation',
           'social media content production',
           'NYC event and activation video',
@@ -228,6 +241,15 @@ const DEFAULT_AREA_SERVED: AreaServed[] = [
   { '@type': 'City', name: 'New York City' },
   { '@type': 'State', name: 'New Jersey' },
   { '@type': 'Country', name: 'United States' },
+];
+
+/** Los Angeles, for the LA pages' Service nodes. California is included
+    because Coachella (the Mummy campaign) is real California work that is not
+    Los Angeles. No LA address, geo or location anywhere: the only physical
+    location is Howell. */
+export const LA_AREA_SERVED: AreaServed[] = [
+  { '@type': 'City', name: 'Los Angeles', sameAs: 'https://en.wikipedia.org/wiki/Los_Angeles' },
+  { '@type': 'State', name: 'California', sameAs: 'https://en.wikipedia.org/wiki/California' },
 ];
 
 export function pageGraph({

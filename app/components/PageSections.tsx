@@ -518,6 +518,55 @@ export const NYC_PROOF: Array<{ title: string; body: string; href?: string }> = 
   },
 ];
 
+/* ── Los Angeles proof module (2026-12-14) ───────────────────────────────────
+   Three real LA jobs, approved for naming by Parker on 2026-12-14. Until now
+   all three lived only inside the noindexed pitch decks, where nothing could
+   crawl or quote them.
+
+   Scope, crew and turnaround are published because they are what a buyer is
+   actually choosing between. The "Investment" figures in those decks are
+   client pricing and are deliberately not here. */
+export const LA_PROOF: Array<{ title: string; body: string; href?: string }> = [
+  {
+    title: 'Predator: Badlands — 20th Century Studios red carpet premiere, Los Angeles',
+    body: 'An out-of-market carpet on a single-night window: two videographers in and out without slowing the line, covering arrivals and the step-and-repeat, in-costume character moments, the marquee and the crowd, cut into a 1:00 premiere recap for social.',
+  },
+  {
+    title: 'Hoppers — Shark Sedan activation, Los Angeles',
+    body: 'Three shoot days across three different parts of LA, including a Hollywood Blvd premiere and the Canary Tree and animatronic elements. Each day was cut and delivered inside 24 hours, so the campaign had new work every day it ran, plus a premiere recap and an edited photo gallery.',
+  },
+  {
+    title: 'Ready or Not 2 — custom 4D screening at OBB Studios, Los Angeles',
+    body: 'A built 4D screening environment for roughly 150 guests, covered from a 14-camera rig across fixed and reaction angles with an on-site DIT. A full dry run and low-light testing ran the day before, effects were cued to the film, and every frame was back with the studio within eight hours of wrap.',
+    href: '/work/ready-or-not-2-premiere-bts',
+  },
+];
+
+export function LaProof({ heading = 'Los Angeles work' }: { heading?: string }) {
+  return (
+    <Section heading={heading}>
+      <div style={{ display: 'grid', gap: '26px', maxWidth: PROSE_MAX }}>
+        {LA_PROOF.map(item => (
+          <div key={item.title}>
+            <h3 style={{ fontSize: '17px', fontWeight: 600, color: '#fff', marginBottom: '8px', lineHeight: 1.4 }}>
+              {item.href ? <A href={item.href}>{item.title}</A> : item.title}
+            </h3>
+            <p style={{ fontSize: '15.5px', color: 'rgba(255,255,255,0.58)', lineHeight: 1.8, margin: 0 }}>
+              {item.body}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p style={{ fontSize: '15.5px', color: 'rgba(255,255,255,0.58)', lineHeight: 1.8, maxWidth: PROSE_MAX, marginTop: '24px' }}>
+        Illusia has also shot in California beyond Los Angeles — the{' '}
+        <A href="/work/the-mummy-clipping-campaign">Mummy truck campaign</A> was captured at
+        Coachella and in Las Vegas. See{' '}
+        <A href="/work">all premieres and activations</A>.
+      </p>
+    </Section>
+  );
+}
+
 export function NycProof({ heading = 'New York City work' }: { heading?: string }) {
   return (
     <Section heading={heading}>

@@ -29,6 +29,11 @@ const ROUTES: Array<{ path: PageKey; source: string }> = [
     source: 'app/guides/how-to-choose-a-content-agency-nyc/page.tsx',
   },
   { path: '/studio', source: 'app/studio/page.tsx' },
+  {
+    path: '/los-angeles-video-production',
+    source: 'app/los-angeles-video-production/page.tsx',
+  },
+  { path: '/national-video-production', source: 'app/national-video-production/page.tsx' },
   { path: '/work/tyson-2-0-nyc-launch', source: 'app/work/tyson-2-0-nyc-launch/page.tsx' },
   {
     path: '/work/carmelo-anthony-stayme7o-brooklyn',

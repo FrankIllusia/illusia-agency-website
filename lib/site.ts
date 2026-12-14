@@ -88,6 +88,12 @@ export const SITE = {
 export const LOCATION_LINE =
   'Based in Howell, New Jersey and regularly on site in New York City.';
 
+/** The same, for Los Angeles. Illusia has no LA address either: the crew
+    flies out, which for a premiere or a multi-day activation is the product
+    rather than a caveat (Parker, 2026-12-14). */
+export const LA_LOCATION_LINE =
+  'Based in Howell, New Jersey and regularly on site in Los Angeles.';
+
 export const SAME_AS: string[] = [...Object.values(SITE.social), SITE.crunchbase];
 
 /** "2212 US Highway 9, Howell, NJ 07731" — the one spelling of the address. */

@@ -6,7 +6,7 @@ import ParallaxVideo from '../components/ParallaxVideo';
 import Clients from '../components/Clients';
 import { CASE_PAGES, metadataFor, PAGES } from '@/lib/seo';
 import { pageGraph } from '@/lib/schema';
-import { A, LastUpdated, NycProof, Section } from '../components/PageSections';
+import { A, LaProof, LastUpdated, NycProof, Section } from '../components/PageSections';
 
 export const metadata: Metadata = metadataFor('/work');
 
@@ -39,6 +39,7 @@ export default function WorkPage() {
       {/* The NYC subsection under the grid — the same four public NYC jobs the
           NYC pages carry (GEO-NYC-007), as crawlable text rather than cards. */}
       <NycProof heading="New York City" />
+      <LaProof heading="Los Angeles" />
       <ParallaxVideo />
       <Clients />
       <section style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 32px 120px' }}>

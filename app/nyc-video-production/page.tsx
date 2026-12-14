@@ -177,6 +177,16 @@ export default function NycPage() {
         </P>
       </Section>
 
+      <Section heading="Beyond New York">
+        <P>
+          The same travelling crew covers premieres and activations in{' '}
+          <A href="/los-angeles-video-production">Los Angeles</A> and nationwide. If a campaign
+          runs in more than one market, see{' '}
+          <A href="/national-video-production">national video production</A> for how one crew is
+          scoped across cities.
+        </P>
+      </Section>
+
       <Section heading="Where we are based">
         <P>
           Illusia does not list a New York City street address. The studio and the team are in{' '}

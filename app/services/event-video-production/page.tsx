@@ -178,6 +178,18 @@ export default function EventVideoProductionPage() {
         </P>
 
         <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#fff', margin: '28px 0 10px', lineHeight: 1.4 }}>
+          Premieres and activations in Los Angeles
+        </h3>
+        <P>
+          Illusia travels to Los Angeles for red carpet premieres, multi-day brand activations and
+          built screening environments, with an editor on the trip so sizzles are cut and delivered
+          inside 24 hours. See{' '}
+          <A href="/los-angeles-video-production">video production in Los Angeles</A>, or how a
+          travelling crew is scoped on{' '}
+          <A href="/national-video-production">national video production</A>.
+        </P>
+
+        <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#fff', margin: '28px 0 10px', lineHeight: 1.4 }}>
           Event video in New Jersey
         </h3>
         <P>
