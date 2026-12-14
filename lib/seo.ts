@@ -121,7 +121,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     label: 'Capabilities deck',
     title: 'Capabilities & Credentials 2026 | Illusia Agency',
     description:
-      'How Illusia plugs in as a social-first production partner for brands, agencies and live events: services, output model, case studies, 850M+ views and team.',
+      'How Illusia plugs in as a social-first production partner for brands, agencies and live events: services, output model, case studies, 900M+ views and team.',
     h1: 'Capabilities & Credentials 2026',
   },
 

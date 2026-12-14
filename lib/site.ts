@@ -50,7 +50,7 @@ export const SITE = {
   hours: 'Mo-Fr 09:00-18:00',
   foundingDate: '2023',
   stats: {
-    views: '850M+',
+    views: '900M+',
     brands: '50+',
     founded: '2023',
     hq: 'NYC · New Jersey',

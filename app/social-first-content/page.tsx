@@ -178,7 +178,7 @@ export default function SocialFirstContentPage() {
 
       <Section heading="What results has Illusia's social-first content produced?">
         <P>
-          Illusia&apos;s work has reached 850M+ organic views across its client programs, and one
+          Illusia&apos;s work has reached 900M+ organic views across its client programs, and one
           public example, the Mummy clipping campaign for Experiential Supply Co., reached 11.9M
           views on a $6,125 distribution budget. Results vary by brand, platform and budget, and
           Illusia scopes goals before any shoot.
@@ -187,7 +187,7 @@ export default function SocialFirstContentPage() {
           caption="The figures on this page, and where each comes from"
           head={['Fact', 'Figure', 'Source']}
           rows={[
-            ['Organic views across client work', '850M+', 'Illusia homepage stat'],
+            ['Organic views across client work', '900M+', 'Illusia homepage stat'],
             ['Active brands', '50+', 'Illusia homepage stat'],
             ['Priority deliverable turnaround', 'Within 24 hours', 'Illusia service pages'],
             [
