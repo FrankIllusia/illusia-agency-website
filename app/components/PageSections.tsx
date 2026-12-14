@@ -369,19 +369,144 @@ export function Steps({ items }: { items: React.ReactNode[] }) {
   );
 }
 
+/* ── Case-study summary ──────────────────────────────────────────────────────
+   The <dl> at the top of every case page. Rows are passed in rather than fixed,
+   because a row only appears when the fact behind it is public — a project with
+   no published results simply has no Results row, instead of an empty one. */
+export function CaseFacts({ rows }: { rows: Array<[string, React.ReactNode]> }) {
+  return (
+    <dl
+      style={{
+        margin: '0 0 40px',
+        maxWidth: PROSE_MAX,
+        border: '1px solid rgba(255,255,255,0.1)',
+        borderRadius: '10px',
+        padding: '8px 24px',
+      }}
+    >
+      {rows.map(([term, def], i) => (
+        <div
+          key={term}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '150px 1fr',
+            gap: '16px',
+            padding: '14px 0',
+            borderTop: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.07)',
+          }}
+        >
+          <dt
+            style={{
+              fontSize: '11px',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: 'rgba(255,255,255,0.38)',
+              paddingTop: '3px',
+            }}
+          >
+            {term}
+          </dt>
+          <dd style={{ margin: 0, fontSize: '15px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.7 }}>
+            {def}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/* ── Video ───────────────────────────────────────────────────────────────────
+   `preload="none"` so a 20 MB file is only fetched when someone presses play,
+   and a poster so the slot is never an empty black box. `controls` always:
+   these are films to watch, not background texture. */
+export function Film({
+  src,
+  poster,
+  label,
+  vertical = false,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+  vertical?: boolean;
+}) {
+  return (
+    <div style={{ maxWidth: vertical ? '380px' : PROSE_MAX, margin: '0 0 32px' }}>
+      <video
+        controls
+        preload="none"
+        poster={poster}
+        aria-label={label}
+        playsInline
+        style={{
+          width: '100%',
+          display: 'block',
+          borderRadius: '10px',
+          background: '#111',
+          aspectRatio: vertical ? '9 / 16' : '16 / 9',
+          objectFit: 'cover',
+        }}
+      >
+        <source src={src} type="video/mp4" />
+        Your browser cannot play this video.
+      </video>
+    </div>
+  );
+}
+
+/* A poster with a link, for films that exist on the site only as separate
+   parts. Showing a still and saying where the film is beats stitching files
+   together or pretending a single asset exists. */
+export function FilmStill({
+  poster,
+  alt,
+  caption,
+}: {
+  poster: string;
+  alt: string;
+  caption: React.ReactNode;
+}) {
+  return (
+    <div style={{ maxWidth: PROSE_MAX, margin: '0 0 32px' }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={poster}
+        alt={alt}
+        width={1280}
+        height={720}
+        loading="lazy"
+        decoding="async"
+        style={{
+          width: '100%',
+          display: 'block',
+          borderRadius: '10px',
+          filter: 'grayscale(100%)',
+          objectFit: 'cover',
+          aspectRatio: '16 / 9',
+        }}
+      />
+      <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.4)', lineHeight: 1.7, marginTop: '12px' }}>
+        {caption}
+      </p>
+    </div>
+  );
+}
+
 /* ── NYC proof module (GEO-NYC-007) ──────────────────────────────────────────
    The same four public NYC jobs wherever NYC proof is needed, as <h3> plus a
    paragraph rather than a card, so the copy is crawlable text. Parker approved
    naming all four on 2026-12-09; each is already public on Illusia's LinkedIn
    or the site. No view counts or budgets on these: none are public. */
-export const NYC_PROOF: Array<{ title: string; body: string }> = [
+export const NYC_PROOF: Array<{ title: string; body: string; href?: string }> = [
   {
     title: 'Tyson 2.0 — citywide NYC launch',
     body: 'Illusia wrote the storyline, cast across New York and delivered a 1:50 film built around Mike Tyson’s in-store appearances for the brand’s citywide launch.',
+    href: '/work/tyson-2-0-nyc-launch',
   },
   {
     title: 'Carmelo Anthony, STAYME7O — Brooklyn tour',
     body: 'Tour coverage in Brooklyn for Carmelo Anthony’s STAYME7O, shot and edited by Illusia. The cut is in the capabilities deck.',
+    href: '/work/carmelo-anthony-stayme7o-brooklyn',
   },
   {
     title: 'Lotto × Greenberg’s Bagels × Capicú — Brooklyn',
@@ -400,7 +525,9 @@ export function NycProof({ heading = 'New York City work' }: { heading?: string 
         {NYC_PROOF.map(item => (
           <div key={item.title}>
             <h3 style={{ fontSize: '17px', fontWeight: 600, color: '#fff', marginBottom: '8px', lineHeight: 1.4 }}>
-              {item.title}
+              {/* Only the two items with case pages link; the rest have
+                  nowhere to go yet and stay as plain headings. */}
+              {item.href ? <A href={item.href}>{item.title}</A> : item.title}
             </h3>
             <p style={{ fontSize: '15.5px', color: 'rgba(255,255,255,0.58)', lineHeight: 1.8, margin: 0 }}>
               {item.body}

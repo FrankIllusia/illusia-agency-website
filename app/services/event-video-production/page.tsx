@@ -41,6 +41,10 @@ const FAQS: Faq[] = [
     q: 'Do you shoot photo and video at the same time?',
     a: 'Yes. The photo and video crews work in sync, so one day can produce a recap film, social cutdowns, a photo gallery, interviews and PR string-outs.',
   },
+  {
+    q: 'Do you film corporate events, sales kickoffs and town halls?',
+    a: 'Yes. Illusia films corporate and internal events such as sales kickoffs, town halls, conferences and summits across New Jersey, New York City and nationwide. Deliverables include a recap film, same-day internal-comms cuts when editors are on site, and speaker edits and long-form deliverables.',
+  },
 ];
 
 export default function EventVideoProductionPage() {
@@ -91,6 +95,30 @@ export default function EventVideoProductionPage() {
         </P>
       </Section>
 
+      {/* Corporate and internal events (SEO-044). No client names or metrics:
+          none of this work is public yet. */}
+      <Section heading="Corporate events, sales kickoffs and town halls">
+        <P>
+          Yes. Illusia films corporate and internal events such as sales kickoffs, town halls,
+          conferences and summits across New Jersey, New York City and nationwide. Crews scale from
+          one or two shooters to multi-camera main-stage coverage, and the deliverables can be cut
+          for internal comms as well as social, press or paid.
+        </P>
+        <List
+          items={[
+            'Recap film of the day or the full program.',
+            'Same-day internal-comms cuts when editors are on site.',
+            'Speaker edits and long-form deliverables.',
+            'Crowd, atmosphere and sponsor integrations.',
+            'Raw media organization and handoff.',
+          ]}
+        />
+        <P>
+          Tell us how the content will be used (organic, paid, press or internal) when you brief
+          us, and we scope the edit plan around it.
+        </P>
+      </Section>
+
       <Section heading="How it works">
         <List
           items={[
@@ -119,10 +147,20 @@ export default function EventVideoProductionPage() {
       <Section heading="Selected work">
         <List
           items={[
-            'The Odyssey official movie premiere.',
-            'Ready or Not 2 premiere BTS for Searchlight Pictures, produced for Experiential Supply Co.',
-            'Joby Aviation Project Nexus.',
-            'The Mummy truck at Coachella and Las Vegas.',
+            <>
+              <A href="/work/the-odyssey-premiere">The Odyssey official movie premiere</A>.
+            </>,
+            <>
+              <A href="/work/ready-or-not-2-premiere-bts">Ready or Not 2 premiere BTS</A> for
+              Searchlight Pictures, produced for Experiential Supply Co.
+            </>,
+            <>
+              <A href="/work/joby-project-nexus">Joby Aviation Project Nexus</A>.
+            </>,
+            <>
+              <A href="/work/the-mummy-clipping-campaign">The Mummy truck</A> at Coachella and Las
+              Vegas.
+            </>,
           ]}
         />
         <P>
@@ -137,6 +175,17 @@ export default function EventVideoProductionPage() {
           travel nationwide. Read more about{' '}
           <A href="/new-jersey-video-production">video production in New Jersey</A> or{' '}
           <A href="/nyc-video-production">event video production in NYC</A>.
+        </P>
+
+        <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#fff', margin: '28px 0 10px', lineHeight: 1.4 }}>
+          Event video in New Jersey
+        </h3>
+        <P>
+          Illusia is based at 2212 US Highway 9 in Howell, New Jersey, and films events across
+          Monmouth County, the Jersey Shore and statewide. Crews cover launches, premieres,
+          conferences and brand activations with multi-camera capture, on-site editors and priority
+          deliverables within 24 hours. See{' '}
+          <A href="/new-jersey-video-production">video production in New Jersey</A>.
         </P>
       </Section>
 

@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
       { source: "/case-studies", destination: "/work",  permanent: true },
       { source: "/our-work",   destination: "/work",    permanent: true },
       { source: "/service",    destination: "/services", permanent: true },
+      // The short STAYME7O slug, in case it is ever linked (brief 2b).
+      {
+        source: "/work/stayme7o",
+        destination: "/work/carmelo-anthony-stayme7o-brooklyn",
+        permanent: true,
+      },
     ];
   },
   // The decks are self-contained static pages under public/. Next does not

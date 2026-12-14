@@ -88,9 +88,13 @@ export default function WhiteLabelPage() {
 
       <Section heading="A public example">
         <P>
-          The Ready or Not 2 premiere BTS film for Searchlight Pictures was produced for
-          Experiential Supply Co. Illusia documented the full build — load-in, rig, rehearsal and
-          show night — and the finished film became that agency&apos;s pitch reel.
+          The{' '}
+          <A href="/work/ready-or-not-2-premiere-bts">
+            Ready or Not 2 premiere BTS film for Searchlight Pictures
+          </A>{' '}
+          was produced for Experiential Supply Co. Illusia documented the full build — load-in,
+          rig, rehearsal and show night — and the finished film became that agency&apos;s pitch
+          reel.
         </P>
         <P>
           More in the <A href="/our-deck">capabilities and credentials deck</A>, or see{' '}

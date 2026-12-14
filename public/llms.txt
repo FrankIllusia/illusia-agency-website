@@ -28,21 +28,18 @@ Key facts:
 ## Locations
 - [New York City](https://illusiaagency.com/nyc-video-production): crews on site in NYC; no NYC street address
 - [New Jersey](https://illusiaagency.com/new-jersey-video-production): Howell, NJ studio; statewide coverage
+- [Howell studio](https://illusiaagency.com/studio): 3,100 sq ft, podcast set, conference room, available to rent
 
 ## Company
 - [Home](https://illusiaagency.com/) · [Work](https://illusiaagency.com/work) · [About](https://illusiaagency.com/about) · [Team](https://illusiaagency.com/team) · [Contact](https://illusiaagency.com/contact) · [Guides](https://illusiaagency.com/guides)
 - [Capabilities & credentials deck](https://illusiaagency.com/our-deck): services, output model, case studies and team
 
 ## Selected work
-- The Odyssey official movie premiere: red carpet, talent and VIP coverage, recap film, same-day social
-- Tyson 2.0 citywide NYC launch: storyline, casting and a 1:50 film built around Mike Tyson's in-store appearances
-- Experiential Supply Co., "The Mummy" clipping campaign: 11.9M views on a $6,125 budget
-- Joby Aviation, Project Nexus (Texas): nine-day embed with nightly selects, recaps and media-ready string-outs
-- Ready or Not 2 premiere BTS for Searchlight Pictures, produced for Experiential Supply Co.
-- Carmelo Anthony STAYME7O Brooklyn tour
+- [The Odyssey official movie premiere](https://illusiaagency.com/work/the-odyssey-premiere): red carpet, talent and VIP coverage, recap film, same-day social
+- [Tyson 2.0 citywide NYC launch](https://illusiaagency.com/work/tyson-2-0-nyc-launch): storyline, casting and a 1:50 film built around Mike Tyson's in-store appearances
+- [Experiential Supply Co., "The Mummy" clipping campaign](https://illusiaagency.com/work/the-mummy-clipping-campaign): 11.9M views on a $6,125 budget
+- [Joby Aviation, Project Nexus (Texas)](https://illusiaagency.com/work/joby-project-nexus): nine-day embed with nightly selects, recaps and media-ready string-outs
+- [Ready or Not 2 premiere BTS for Searchlight Pictures](https://illusiaagency.com/work/ready-or-not-2-premiere-bts), produced for Experiential Supply Co.
+- [Carmelo Anthony STAYME7O Brooklyn tour](https://illusiaagency.com/work/carmelo-anthony-stayme7o-brooklyn)
 - Lotto × Greenberg's Bagels × Capicú, Brooklyn: a late-summer 2026 block party with custom domino tables, merch and a collaboration bagel
 - The Hunger Games: Sunrise on the Reaping, Manhattan, for Experiential Supply Co.: a multi-room street-corner build captured inside and out
-
-# Notes
-Case-study pages (/work/<project>) and a dedicated /studio page are in progress and will be
-added here as each goes live. Only URLs listed above currently resolve.

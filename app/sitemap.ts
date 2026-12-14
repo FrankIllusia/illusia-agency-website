@@ -28,6 +28,22 @@ const ROUTES: Array<{ path: PageKey; source: string }> = [
     path: '/guides/how-to-choose-a-content-agency-nyc',
     source: 'app/guides/how-to-choose-a-content-agency-nyc/page.tsx',
   },
+  { path: '/studio', source: 'app/studio/page.tsx' },
+  { path: '/work/tyson-2-0-nyc-launch', source: 'app/work/tyson-2-0-nyc-launch/page.tsx' },
+  {
+    path: '/work/carmelo-anthony-stayme7o-brooklyn',
+    source: 'app/work/carmelo-anthony-stayme7o-brooklyn/page.tsx',
+  },
+  { path: '/work/the-odyssey-premiere', source: 'app/work/the-odyssey-premiere/page.tsx' },
+  {
+    path: '/work/ready-or-not-2-premiere-bts',
+    source: 'app/work/ready-or-not-2-premiere-bts/page.tsx',
+  },
+  {
+    path: '/work/the-mummy-clipping-campaign',
+    source: 'app/work/the-mummy-clipping-campaign/page.tsx',
+  },
+  { path: '/work/joby-project-nexus', source: 'app/work/joby-project-nexus/page.tsx' },
 ];
 
 /* Real last-modified dates, from git rather than the filesystem: Vercel builds

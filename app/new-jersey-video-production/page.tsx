@@ -18,6 +18,26 @@ import { ADDRESS_LINE, SITE } from '@/lib/site';
 const PATH = '/new-jersey-video-production';
 export const metadata: Metadata = metadataFor(PATH);
 
+/* The three head terms the NJ page did not answer as questions: "video
+   production company New Jersey", "Jersey Shore" and "event videography New
+   Jersey". Each renders as its own H2 with the answer in the first sentence,
+   and the same objects are appended to the visible FAQ and the FAQPage
+   JSON-LD, so all three copies are one string. */
+const HEAD_TERMS: Faq[] = [
+  {
+    q: 'Who is a video production company in New Jersey for brands?',
+    a: 'Illusia Agency is a video production company in New Jersey for brands and agencies. Headquartered at 2212 US Highway 9 in Howell, its in-house team films events, brand films and short-form social content across Monmouth County, the Jersey Shore and statewide, with priority edits within 24 hours. Public New Jersey work includes the Garmany Goodfellas campaign spot, Dana Ford Lincoln and Manasquan Bank.',
+  },
+  {
+    q: 'Do you film at the Jersey Shore (Red Bank, Asbury Park, Long Branch)?',
+    a: 'Yes. From our Howell studio in Monmouth County, we film across the Jersey Shore, including Red Bank, Asbury Park and Long Branch, as well as Ocean County. Because the team is in Monmouth County, a shoot at the Shore or in Red Bank is a short drive rather than a travel day.',
+  },
+  {
+    q: 'Do you offer event videography in New Jersey?',
+    a: 'Yes. Illusia provides event videography in New Jersey for launches, premieres, conferences and brand activations, with multi-camera coverage, photo and video in sync, and on-site editors when the schedule calls for it. Priority deliverables land within 24 hours, and vertical social cuts can post the same day.',
+  },
+];
+
 const FAQS: Faq[] = [
   {
     q: 'Do you film outside Monmouth County?',
@@ -60,7 +80,7 @@ export default function NewJerseyPage() {
             description:
               'Video and social content production from a Howell, New Jersey studio: events, brand films and short-form social for brands across Monmouth County, the Jersey Shore and statewide.',
           },
-          faqs: [LOCATION_ANSWER, ...FAQS],
+          faqs: [LOCATION_ANSWER, ...FAQS, ...HEAD_TERMS],
           areaServed: [
             { '@type': 'State', name: 'New Jersey' },
             { '@type': 'AdministrativeArea', name: 'Monmouth County, NJ' },
@@ -83,7 +103,8 @@ export default function NewJerseyPage() {
           short-form content days — and is available for rental.
         </P>
         <P>
-          For recurring content shot at the studio or on location, see{' '}
+          More about <A href="/studio">the Howell studio</A>, including rental. For recurring
+          content shot at the studio or on location, see{' '}
           <A href="/services/social-media-content">monthly social content programs</A>.
         </P>
         <div
@@ -119,6 +140,17 @@ export default function NewJerseyPage() {
             'Statewide, and on site in New York City.',
           ]}
         />
+      </Section>
+
+      {/* The three head-term questions, each as its own H2 (SEO-043). */}
+      <QuestionSection faq={HEAD_TERMS[0]} />
+      <QuestionSection faq={HEAD_TERMS[1]} />
+      <Section heading={HEAD_TERMS[2].q}>
+        <P>{HEAD_TERMS[2].a}</P>
+        <P>
+          The full scope is on the{' '}
+          <A href="/services/event-video-production">event and brand activation video</A> page.
+        </P>
       </Section>
 
       <Section heading="New Jersey work">
@@ -169,7 +201,7 @@ export default function NewJerseyPage() {
         </P>
       </Section>
 
-      <FaqList faqs={FAQS} heading="New Jersey video production FAQ" />
+      <FaqList faqs={[...FAQS, ...HEAD_TERMS]} heading="New Jersey video production FAQ" />
 
       <Cta>
         Based in New Jersey and need a production team?{' '}

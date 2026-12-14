@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PageHeader from '../components/PageHeader';
 import ContactForm from '../components/ContactForm';
 import { metadataFor, PAGES } from '@/lib/seo';
@@ -35,6 +36,12 @@ export default function ContactPage() {
           <a href={`mailto:${SITE.email}`} style={{ color: 'rgba(255,255,255,0.55)' }}>{SITE.email}</a><br />
           Monday to Friday, 9am to 6pm
         </address>
+        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.45)', marginTop: '16px' }}>
+          <Link href="/studio" style={{ color: 'rgba(255,255,255,0.7)' }}>
+            Visit the studio
+          </Link>{' '}
+          — 3,100 sq ft in Howell, with a podcast set, available for rental.
+        </p>
       </section>
 
       {/* The page already carries its own <h1>, so the form renders headingless

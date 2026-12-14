@@ -234,6 +234,9 @@ export function pageGraph({
   path,
   service,
   article,
+  creativeWork,
+  video,
+  place,
   faqs,
   areaServed,
 }: {
@@ -257,6 +260,35 @@ export function pageGraph({
     /** The term the article defines, as a DefinedTerm. */
     defines?: { name: string; description: string };
   };
+  /** A case-study page. Emits a CreativeWork, which the WebPage points at
+      with `mainEntity` — the project is what the page is, not a topic it
+      covers. */
+  creativeWork?: {
+    name: string;
+    description: string;
+    genre?: string;
+    /** The client or subject, when it is an organisation we can name. */
+    about?: string;
+    locationCreated?: AreaServed;
+    image?: string;
+  };
+  /** Only ever set where a single real video file is embedded on the page.
+      Durations come from probing the actual file, never estimated, and
+      `uploadDate` is deliberately absent: nothing in the repo records when
+      these were first published, and a deploy timestamp is not that date. */
+  video?: {
+    name: string;
+    description: string;
+    thumbnailUrl: string;
+    contentUrl: string;
+    /** ISO 8601, e.g. PT1M50S. */
+    duration: string;
+  };
+  /** A physical location page (the studio). */
+  place?: {
+    name: string;
+    description: string;
+  };
   faqs?: Faq[];
   areaServed?: AreaServed[];
 }) {
@@ -264,6 +296,9 @@ export function pageGraph({
   const url = canonicalFor(path);
   const serviceId = `${url}#service`;
   const articleId = `${url}#article`;
+  const workId = `${url}#creativework`;
+  const videoId = `${url}#video`;
+  const placeId = `${url}#place`;
   const webPageId = `${url}#webpage`;
 
   const nodes: Record<string, unknown>[] = [
@@ -330,6 +365,58 @@ export function pageGraph({
     });
   }
 
+  if (creativeWork) {
+    nodes.push({
+      '@type': 'CreativeWork',
+      '@id': workId,
+      name: creativeWork.name,
+      url,
+      description: creativeWork.description,
+      creator: { '@id': ORGANIZATION_ID },
+      ...(creativeWork.about ? { about: { '@type': 'Organization', name: creativeWork.about } } : {}),
+      ...(creativeWork.locationCreated ? { locationCreated: creativeWork.locationCreated } : {}),
+      ...(creativeWork.genre ? { genre: creativeWork.genre } : {}),
+      ...(creativeWork.image ? { image: `${SITE.url}${creativeWork.image}` } : {}),
+      ...(video ? { video: { '@id': videoId } } : {}),
+    });
+  }
+
+  if (video) {
+    nodes.push({
+      '@type': 'VideoObject',
+      '@id': videoId,
+      name: video.name,
+      description: video.description,
+      thumbnailUrl: [`${SITE.url}${video.thumbnailUrl}`],
+      contentUrl: `${SITE.url}${video.contentUrl}`,
+      duration: video.duration,
+      publisher: { '@id': ORGANIZATION_ID },
+    });
+  }
+
+  if (place) {
+    nodes.push({
+      '@type': 'Place',
+      '@id': placeId,
+      name: place.name,
+      url,
+      description: place.description,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SITE.address.streetAddress,
+        addressLocality: SITE.address.addressLocality,
+        addressRegion: SITE.address.addressRegion,
+        postalCode: SITE.address.postalCode,
+        addressCountry: SITE.address.addressCountry,
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: SITE.geo.latitude,
+        longitude: SITE.geo.longitude,
+      },
+    });
+  }
+
   if (faqs?.length) {
     nodes.push({
       '@type': 'FAQPage',
@@ -349,8 +436,18 @@ export function pageGraph({
     description: page.description,
     ...(page.updated ? { dateModified: page.updated } : {}),
     isPartOf: { '@id': WEBSITE_ID },
-    // An explainer is about its Article; a money page is about its Service.
-    ...(article ? { about: { '@id': articleId } } : service ? { about: { '@id': serviceId } } : {}),
+    /* A case study IS its project, so the project is `mainEntity`. An
+       explainer is about its Article, a money page about its Service, and the
+       studio page about the Place it describes. */
+    ...(creativeWork
+      ? { mainEntity: { '@id': workId } }
+      : article
+        ? { about: { '@id': articleId } }
+        : place
+          ? { about: { '@id': placeId } }
+          : service
+            ? { about: { '@id': serviceId } }
+            : {}),
     publisher: { '@id': ORGANIZATION_ID },
     inLanguage: 'en-US',
   });

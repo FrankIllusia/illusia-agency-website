@@ -27,7 +27,14 @@ export type PageKey =
   | '/social-first-content'
   | '/content-creation-agency-nyc'
   | '/guides'
-  | '/guides/how-to-choose-a-content-agency-nyc';
+  | '/guides/how-to-choose-a-content-agency-nyc'
+  | '/studio'
+  | '/work/tyson-2-0-nyc-launch'
+  | '/work/carmelo-anthony-stayme7o-brooklyn'
+  | '/work/the-odyssey-premiere'
+  | '/work/ready-or-not-2-premiere-bts'
+  | '/work/the-mummy-clipping-campaign'
+  | '/work/joby-project-nexus';
 
 export interface PageSeo {
   path: PageKey;
@@ -221,6 +228,83 @@ export const PAGES: Record<PageKey, PageSeo> = {
       'Nine questions to ask before hiring a content creation agency in New York City: scope, in-house vs outsourced, turnaround, pricing models, proof and ownership.',
     h1: 'How to Choose a Content Agency in New York City',
   },
+
+  /* ── The studio (SEO-029) ────────────────────────────────────────────── */
+  '/studio': {
+    path: '/studio',
+    label: 'Howell Studio',
+    updated: '2026-12-14',
+    title: 'Content & Podcast Studio in Howell, NJ | Illusia Agency',
+    description:
+      "Illusia's 3,100 sq ft studio in Howell, NJ, with a podcast set and conference room: in-studio shoots, video podcasts and studio rental in Monmouth County.",
+    h1: 'Content & Podcast Studio in Howell, NJ',
+  },
+
+  /* ── Case studies (SEO-028 / GEO-NYC-011) ────────────────────────────────
+     One page per project, all under /work. The detail used to live only
+     inside /our-deck, where nothing could crawl or quote it. Every fact on
+     these pages comes from the deck or the live site — where a figure is not
+     public, the section is omitted rather than filled in. */
+  '/work/tyson-2-0-nyc-launch': {
+    path: '/work/tyson-2-0-nyc-launch',
+    label: 'Tyson 2.0 Citywide NYC Launch',
+    parent: '/work',
+    updated: '2026-12-14',
+    title: 'Tyson 2.0 Citywide NYC Launch Commercial | Illusia',
+    description:
+      "Tyson 2.0's citywide NYC launch commercial: Illusia wrote the storyline, cast bikers across the city and built a 1:50 film around in-store appearances.",
+    h1: 'Tyson 2.0 Citywide NYC Launch Commercial',
+  },
+  '/work/carmelo-anthony-stayme7o-brooklyn': {
+    path: '/work/carmelo-anthony-stayme7o-brooklyn',
+    label: 'Carmelo Anthony STAYME7O Brooklyn Tour',
+    parent: '/work',
+    updated: '2026-12-14',
+    title: 'Carmelo Anthony STAYME7O Brooklyn Tour Coverage | Illusia',
+    description:
+      "Tour coverage in Brooklyn for Carmelo Anthony's STAYME7O, shot and edited by Illusia, a social-first content and video production agency serving NYC and NJ.",
+    h1: 'Carmelo Anthony STAYME7O: Brooklyn Tour Coverage',
+  },
+  '/work/the-odyssey-premiere': {
+    path: '/work/the-odyssey-premiere',
+    label: 'The Odyssey Official Movie Premiere',
+    parent: '/work',
+    updated: '2026-12-14',
+    title: 'The Odyssey Premiere: Event Video Case Study | Illusia',
+    description:
+      'The Odyssey official movie premiere, covered by Illusia: red carpet, talent and VIP, photo gallery, recap film and same-day social. 323K+ views across social.',
+    h1: 'The Odyssey: Official Movie Premiere',
+  },
+  '/work/ready-or-not-2-premiere-bts': {
+    path: '/work/ready-or-not-2-premiere-bts',
+    label: 'Ready or Not 2 Premiere BTS',
+    parent: '/work',
+    updated: '2026-12-14',
+    title: 'Ready or Not 2 Premiere BTS for Searchlight | Illusia',
+    description:
+      'BTS film of the Ready or Not 2 premiere build for Searchlight Pictures, made for Experiential Supply Co.: load-in, rig, rehearsal and show night.',
+    h1: 'Ready or Not 2 Premiere: Behind-the-Scenes Film for Searchlight Pictures',
+  },
+  '/work/the-mummy-clipping-campaign': {
+    path: '/work/the-mummy-clipping-campaign',
+    label: 'The Mummy Clipping Campaign',
+    parent: '/work',
+    updated: '2026-12-14',
+    title: 'The Mummy: 11.9M Views on a $6,125 Budget | Illusia',
+    description:
+      'The Mummy truck, shot at Coachella and Las Vegas for Experiential Supply Co.: 91 creators, 506 approved clips, 11.9M views and a $0.51 effective CPM.',
+    h1: 'The Mummy: 11.9M Views on a $6,125 Budget',
+  },
+  '/work/joby-project-nexus': {
+    path: '/work/joby-project-nexus',
+    label: 'Joby Aviation Project Nexus',
+    parent: '/work',
+    updated: '2026-12-14',
+    title: 'Joby Aviation Project Nexus, Texas: Event & PR Content',
+    description:
+      "Joby Aviation Project Nexus in Texas: Illusia embedded for nine days, turning each day's coverage into photo selects, recaps and media-ready string-outs.",
+    h1: 'Joby Aviation Project Nexus, Texas: Event and PR Content',
+  },
 };
 
 /** The service detail pages, in the order they appear on /services. */
@@ -237,6 +321,18 @@ export const RESOURCE_PAGES: PageSeo[] = [
   '/new-jersey-video-production',
   '/nyc-video-production',
   '/content-creation-agency-nyc',
+  '/studio',
+].map(p => PAGES[p as PageKey]);
+
+/** The case-study pages, NYC first (GEO-NYC-011). One list drives the /work
+    hub section, the sitemap and llms.txt, so a new case page is added once. */
+export const CASE_PAGES: PageSeo[] = [
+  '/work/tyson-2-0-nyc-launch',
+  '/work/carmelo-anthony-stayme7o-brooklyn',
+  '/work/the-odyssey-premiere',
+  '/work/ready-or-not-2-premiere-bts',
+  '/work/the-mummy-clipping-campaign',
+  '/work/joby-project-nexus',
 ].map(p => PAGES[p as PageKey]);
 
 /** "Resources" in the footer — the explainer, the guides hub and the FAQ. */

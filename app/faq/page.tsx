@@ -63,6 +63,10 @@ const FAQS: Faq[] = [
     a: 'Yes. The Howell, New Jersey studio is 3,100 sq ft and available to rent. Contact Illusia with your date and needs.',
   },
   {
+    q: 'Where does Illusia shoot in-studio?',
+    a: 'At the Howell, New Jersey studio: about 3,100 sq ft with a podcast set and a conference room, used for product content, interviews, podcasts and short-form content days.',
+  },
+  {
     q: "Can you work under our agency's name?",
     a: 'Yes. We often work as a white-label production partner for experiential agencies, under their creative direction and their branding.',
   },
@@ -106,6 +110,10 @@ export default function FaqPage() {
           <A href="/nyc-video-production">social-first content and video in New York City</A> and{' '}
           <A href="/content-creation-agency-nyc">content creation for NYC brands</A>. Recent
           projects are on <A href="/work">the work page</A>.
+        </P>
+        <P>
+          The studio: <A href="/studio">the Howell content and podcast studio</A>, including
+          rental.
         </P>
         <P>
           Background reading:{' '}
