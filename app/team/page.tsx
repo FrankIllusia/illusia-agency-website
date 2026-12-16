@@ -7,7 +7,7 @@ export const metadata: Metadata = metadataFor('/team');
 
 const team = [
   { name: 'Parker Russo',       role: 'Co-Founder, Chief Executive Officer',          img: '/images/team/parker.jpg'  },
-  { name: 'Danny Drew',         role: 'Co-Founder, Director of Videography',          img: '/images/team/danny.jpg'   },
+  { name: 'Danny Drew',         role: 'Co-Founder, Executive Creative Director',          img: '/images/team/danny.jpg'   },
   { name: 'Frank Bonilla',      role: 'Managing Director, Executive Producer',        img: '/images/team/frank.jpg'   },
   { name: 'Jack Masella',       role: 'Executive Producer, Videographer',             img: '/images/team/jack.jpg'    },
   { name: 'Chris Corradino',    role: 'Lead Director, Videographer',                  img: '/images/team/chris.jpg'   },

@@ -24,7 +24,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Who founded Illusia Agency?',
-    a: 'Parker Russo (Co-Founder & CEO) and Danny Drew (Co-Founder, Director of Videography). The company was formerly known as PJR Agency. It was founded in 2023.',
+    a: 'Parker Russo (Co-Founder & CEO) and Danny Drew (Co-Founder, Executive Creative Director). The company was formerly known as PJR Agency. It was founded in 2023.',
   },
   {
     q: 'How many people work at Illusia?',

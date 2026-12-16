@@ -66,7 +66,7 @@ export const SITE = {
   slogan: 'We make content impossible to scroll past.',
   founders: [
     { name: 'Parker Russo', jobTitle: 'Co-Founder & CEO', anchor: 'parker-russo' },
-    { name: 'Danny Drew', jobTitle: 'Co-Founder, Director of Videography', anchor: 'danny-drew' },
+    { name: 'Danny Drew', jobTitle: 'Co-Founder, Executive Creative Director', anchor: 'danny-drew' },
   ],
   social: {
     instagram: 'https://www.instagram.com/illusiaagency',
