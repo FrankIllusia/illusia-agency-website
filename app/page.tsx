@@ -17,11 +17,11 @@ export default function Home() {
       <LogoParallax />
       <About />
       <SectionLink href="/about" label="About us" />
+      <StatementBand />
       <Work />
       <SectionLink href="/work" label="See all work" />
       <ParallaxVideo />
       <Clients />
-      <StatementBand />
       <Services />
       <SectionLink href="/services" label="See all services" />
       <AISection />

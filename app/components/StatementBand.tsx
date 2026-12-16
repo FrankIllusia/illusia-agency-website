@@ -25,8 +25,11 @@ gsap.registerPlugin(ScrollTrigger);
 ──────────────────────────────────────────────────────────────────────────── */
 
 const PHRASE = 'We Breathe Social Content';
-/* Enough repeats that a wide monitor never reaches the end of one half. */
-const REPEATS = 6;
+/* One copy of the phrase measures about 1.3x the viewport width at every
+   size the clamp produces, so three per half is already ~4x the screen —
+   more than the loop and the scroll offset can ever consume. Six doubled the
+   composited layer for nothing, which is felt on a phone before a desktop. */
+const REPEATS = 3;
 
 export default function StatementBand() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -67,7 +70,7 @@ export default function StatementBand() {
       ref={rootRef}
       className="sb"
       aria-label={PHRASE}
-      style={{ padding: '96px 0 104px', overflow: 'hidden' }}
+      style={{ overflow: 'hidden' }}
     >
       {/* aria-hidden on the visual rows: the phrase is on the section once,
           so a screen reader hears it a single time rather than twelve. */}
@@ -85,6 +88,7 @@ export default function StatementBand() {
       </div>
 
       <style>{`
+        .sb { padding: 96px 0 104px; }
         .sb-row { overflow: hidden; width: 100%; }
         .sb-track {
           display: flex;
@@ -121,8 +125,14 @@ export default function StatementBand() {
         }
 
         @media (max-width: 760px) {
-          .sb-fill, .sb-outline { animation-duration: 24s; }
-          .sb-outline { animation-duration: 30s; }
+          /* Less dead space either side on a phone, where the band is a
+             larger share of the screen than it is on a monitor. */
+          .sb { padding: 56px 0 60px; }
+          .sb-fill, .sb-outline { animation-duration: 22s; }
+          .sb-outline { animation-duration: 28s; }
+          /* A hairline stroke at 42px reads thinner than the same stroke at
+             132px, so it needs a touch more weight to survive. */
+          .sb-outline { -webkit-text-stroke-width: 1.1px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .sb-fill, .sb-outline { animation: none; }
