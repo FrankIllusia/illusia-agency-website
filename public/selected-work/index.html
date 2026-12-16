@@ -544,6 +544,7 @@ html.mono .covh .covco{color:inherit}
        or ?for=Name for a manual send. Without either it reads "Illusia". -->
   <div class="frame" id="cover"><section class="slide">
     <div class="brandglow"><i></i><i></i><i></i></div><div class="grain"></div>
+    <img class="watermark" src="/experiential-examples/logo/illusia-mark.svg" alt="">
     <div class="cov">
       <div class="cov-l">
         <div class="slate"><span class="cobrand">Illusia<span data-company-wrap hidden><span class="cx">×</span><img class="cblogo" data-company-logo alt="" hidden><span data-company></span></span></span></div>
@@ -1175,6 +1176,15 @@ html.light,html.light body{background:#ECEAE5;color:#141416}
 html.light .slide{background:#F7F5F1;color:#141416}
 html.light .slide.lift{background:radial-gradient(110% 70% at 50% -10%,color-mix(in srgb,var(--b1) 9%,transparent) 0%,transparent 60%),#F7F5F1}
 html.light .watermark{filter:blur(8px) invert(1);opacity:.045}
+
+/* The cover is the one slide where the mark is placed rather than tucked into
+   a corner: its left column is empty between the wordmark and the headline,
+   and in light mode the inverted mark only reads against the lime part of the
+   gradient, which is that same upper-left area. Slightly less blur and a
+   little more opacity than the corner treatment, because here it is doing the
+   work of filling the void rather than just signing the slide. */
+#cover .watermark{left:112px;top:84px;right:auto;bottom:auto;width:640px;filter:blur(6px)}
+html.light #cover .watermark{filter:blur(7px) invert(1);opacity:.06}
 html.light .brandglow{background:#FBFAF7}
 html.light .brandglow i{opacity:.42}html.light .brandglow i:nth-child(2){opacity:.3}html.light .brandglow i:nth-child(3){opacity:.14}
 html.light .grain{opacity:.06;mix-blend-mode:multiply}
