@@ -8,6 +8,7 @@ import AISection from './components/AISection';
 import About from './components/About';
 import Team from './components/Team';
 import SectionLink from './components/SectionLink';
+import StatementBand from './components/StatementBand';
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <SectionLink href="/work" label="See all work" />
       <ParallaxVideo />
       <Clients />
+      <StatementBand />
       <Services />
       <SectionLink href="/services" label="See all services" />
       <AISection />
