@@ -478,6 +478,53 @@ html.mono .covh .covco{color:inherit}
    still occupies its box and a container that takes its height from the video
    does not collapse.
    ═══════════════════════════════════════════════════════════════════════ */
+/* The affordance. Nothing about a still frame says it opens, so both the films
+   and the photographs carry the same glyph, surfacing on hover the way the
+   transport bar does. On a player it is a real control, because the poster
+   itself is already bound to play; on a photograph the whole tile is the
+   target, so the glyph is a hint and takes no pointer. */
+.vexp{position:absolute;right:14px;top:14px;z-index:3;
+  width:34px;height:34px;padding:0;border-radius:11px;cursor:zoom-in;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(10,10,12,.6);-webkit-backdrop-filter:blur(26px) saturate(150%);
+  backdrop-filter:blur(26px) saturate(150%);
+  border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+  opacity:0;transition:opacity .22s,background .22s}
+.vexp svg{width:15px;height:15px;fill:none;stroke:rgba(255,255,255,.94);
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vexp-hint{pointer-events:none}
+.player:hover .vexp,.player:focus-within .vexp,.card:hover .vexp{opacity:1}
+.vexp:hover,.vexp:focus-visible{background:rgba(10,10,12,.78)}
+.player.playing .vexp{opacity:0}
+.player.playing:hover .vexp{opacity:1}
+.player.sm .vexp{width:26px;height:26px;right:9px;top:9px;border-radius:9px}
+.player.sm .vexp svg{width:12px;height:12px}
+
+
+/* ── Expand-to-fullscreen ────────────────────────────────────────────────────
+   The markup and the JS for this were already here; only the CSS was never
+   ported, so the glyph had no size and the overlay rendered inline in the page
+   flow at z-index auto instead of over it. Both blocks come from
+   /experiential-examples unchanged, so the decks behave identically. */
+#lightbox{position:fixed;inset:0;z-index:100;display:none;
+  align-items:center;justify-content:center;padding:44px 44px 64px;
+  background:rgba(18,18,16,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  cursor:zoom-out}
+#lightbox.on{display:flex}
+#lightbox img,#lightbox video{max-width:100%;max-height:100%;width:auto;height:auto;
+  border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.55);background:#000}
+#lightbox .lbclose{position:absolute;right:26px;top:26px;width:40px;height:40px;padding:0;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+#lightbox .lbclose svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+#lightbox .lbcap{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+  max-width:80%;text-align:center;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.7)}
+/* The overlay must never print — it is a screen affordance, and in the PDF it
+   would paper over the slide underneath. Matches the print rules below. */
+@media print{ #lightbox{display:none!important} }
+
 .filmposter{display:none}
 @media print{
   video[poster]{visibility:hidden!important}
