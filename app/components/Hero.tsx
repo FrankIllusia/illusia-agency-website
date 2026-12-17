@@ -116,12 +116,16 @@ export default function Hero() {
               Trusted by hundreds of brands. Seen by hundreds of millions. Built by one creative team.
             </p>
             {/* First paragraph under the hero — the passage engines and LLMs
-                quote. States who, what and where in plain language. */}
+                quote. Opens with the locked entity sentence, then says plainly
+                what Illusia makes. It used to lead on "directors, editors and
+                producers", which read like a film company rather than a social
+                content team (Parker, 2026-12-17). */}
             <p style={{ fontSize: 'clamp(13px, 1.4vw, 15px)', color: 'rgba(255,255,255,0.4)', maxWidth: '660px', lineHeight: 1.75 }}>
               Illusia Agency is a social-first content and video production agency serving New
-              York City and New Jersey. Our in-house team of directors, editors and producers
-              films events, brand activations, premieres and ongoing social content for brands
-              and agencies nationwide, with priority edits delivered within 24 hours.
+              York City and New Jersey. We make social media content for brands and agencies
+              nationwide — events, brand activations, premieres and ongoing monthly programs —
+              shot and edited by one in-house team, with priority edits delivered within 24
+              hours.
             </p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
               <a
