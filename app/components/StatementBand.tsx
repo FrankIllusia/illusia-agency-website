@@ -93,7 +93,18 @@ export default function StatementBand() {
         .sb-track {
           display: flex;
           width: max-content;
-          font-family: var(--font-heading);
+          /* Deliberately NOT var(--font-heading).
+             -webkit-text-stroke outlines every contour in a glyph, and
+             variable fonts keep their overlapping contours unmerged, because
+             unioned outlines cannot interpolate between weights. Stroking one
+             therefore draws the crossbar of an A, the arms of an F and every
+             other internal seam as its own shape. Inter does it at every
+             weight; so does the macOS system face, which is also variable.
+             A static grotesque has merged outlines and strokes cleanly, and
+             Helvetica/Arial are on effectively every machine, so the band
+             costs no extra font download. Verified against both, filled and
+             outlined. */
+          font-family: 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif;
           font-weight: 700;
           font-size: clamp(42px, 8.4vw, 132px);
           line-height: 0.98;
