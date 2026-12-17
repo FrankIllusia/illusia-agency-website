@@ -135,7 +135,7 @@ export default function ParallaxVideo() {
       {/* ── Glass treatment ──────────────────────────────────────────────────
           Three stacked layers that together stop the eye settling on the
           softness of the upscale: a top/bottom scrim, a vignette that pulls
-          attention to the centre of frame, and fine grain over the top. */}
+          attention to the center of frame, and fine grain over the top. */}
       <div style={{
         ...layer,
         background:

@@ -48,7 +48,7 @@ export default function StatementBand() {
         scrub: 0.8,
         onUpdate: self => {
           // -0.5..0.5 across the band's travel through the viewport, so the
-          // rows sit at their neutral offset when the band is centred.
+          // rows sit at their neutral offset when the band is centered.
           const p = self.progress - 0.5;
           gsap.set(topRef.current, { xPercent: p * -14 });
           gsap.set(botRef.current, { xPercent: p * 14 });

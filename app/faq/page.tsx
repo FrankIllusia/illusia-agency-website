@@ -60,7 +60,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Do you travel to Los Angeles?',
-    a: 'Yes. Illusia is regularly on site in Los Angeles for red carpet premieres, brand activations and screenings, travelling from Howell, New Jersey with its own crew, gear and editors. We do not list an LA street address.',
+    a: 'Yes. Illusia is regularly on site in Los Angeles for red carpet premieres, brand activations and screenings, traveling from Howell, New Jersey with its own crew, gear and editors. We do not list an LA street address.',
   },
   {
     q: 'Will you travel to our city for a shoot?',

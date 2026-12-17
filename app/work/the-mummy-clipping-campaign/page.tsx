@@ -117,7 +117,7 @@ export default function MummyCasePage() {
       </Section>
 
       <Cta>
-        Have footage that should be travelling further?{' '}
+        Have footage that should be traveling further?{' '}
         <A href="/contact">Tell us the campaign, the budget and the window</A> and we will scope
         capture and distribution together.
       </Cta>

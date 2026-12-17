@@ -104,7 +104,7 @@ export default function WhiteLabelPage() {
 
       <Section heading="Where we work">
         <P>
-          Based in Howell, NJ, regularly on site in New York City, and travelling nationwide. Read
+          Based in Howell, NJ, regularly on site in New York City, and traveling nationwide. Read
           about <A href="/new-jersey-video-production">video production in New Jersey</A> and{' '}
           <A href="/nyc-video-production">video production in NYC</A>, or how{' '}
           <A href="/services/event-video-production">event and activation coverage</A> runs on a

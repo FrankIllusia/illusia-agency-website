@@ -179,7 +179,7 @@ export default function NycPage() {
 
       <Section heading="Beyond New York">
         <P>
-          The same travelling crew covers premieres and activations in{' '}
+          The same traveling crew covers premieres and activations in{' '}
           <A href="/los-angeles-video-production">Los Angeles</A> and nationwide. If a campaign
           runs in more than one market, see{' '}
           <A href="/national-video-production">national video production</A> for how one crew is

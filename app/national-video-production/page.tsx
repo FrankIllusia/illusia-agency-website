@@ -35,14 +35,14 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Is it cheaper to hire a local crew in each city?',
-    a: 'On the day rate, sometimes. Across a campaign, usually not. A different crew in every market means re-briefing every time, inconsistent footage that has to be graded into line, and a separate editor who has not seen the other cities. One travelling team removes all three.',
+    a: 'On the day rate, sometimes. Across a campaign, usually not. A different crew in every market means re-briefing every time, inconsistent footage that has to be graded into line, and a separate editor who has not seen the other cities. One traveling team removes all three.',
   },
   {
     q: 'How is travel quoted?',
     a: 'Separately from the production scope, so you can see what the shoot costs and what moving the crew costs. Send the dates and the cities and we will break both out before you commit to anything.',
   },
   {
-    q: 'How fast can you deliver while travelling?',
+    q: 'How fast can you deliver while traveling?',
     a: 'An editor travels with the crew, so the footage never leaves the team. On a three-day Los Angeles activation each day was cut and delivered inside 24 hours, and on a built screening in LA every frame was back with the studio within eight hours of wrap.',
   },
   {
@@ -91,7 +91,7 @@ export default function NationalVideoProductionPage() {
         />
       </Section>
 
-      <Section heading="What does a travelling video crew actually include?">
+      <Section heading="What does a traveling video crew actually include?">
         <P>
           A crew that arrives as a unit: videographers who have worked together before, their own
           camera and lighting package rather than a local hire, and an editor on the trip. That last
@@ -109,7 +109,7 @@ export default function NationalVideoProductionPage() {
         />
       </Section>
 
-      <Section heading="Where Illusia has travelled">
+      <Section heading="Where Illusia has traveled">
         <Table
           caption="Recent out-of-market work"
           head={['Market', 'Project', 'What it needed']}
@@ -165,7 +165,7 @@ export default function NationalVideoProductionPage() {
           Agencies use Illusia as a{' '}
           <A href="/services/white-label-agency-production">white-label production partner</A> when
           a client activates somewhere the agency has no crew. The deliverables carry the
-          agency&apos;s branding, and the travelling team works under its creative direction.
+          agency&apos;s branding, and the traveling team works under its creative direction.
         </P>
       </Section>
 

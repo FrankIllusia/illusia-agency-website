@@ -185,7 +185,7 @@ export default function EventVideoProductionPage() {
           built screening environments, with an editor on the trip so sizzles are cut and delivered
           inside 24 hours. See{' '}
           <A href="/los-angeles-video-production">video production in Los Angeles</A>, or how a
-          travelling crew is scoped on{' '}
+          traveling crew is scoped on{' '}
           <A href="/national-video-production">national video production</A>.
         </P>
 

@@ -22,7 +22,7 @@ export const ORGANIZATION_ID = `${SITE.url}/#organization`;
 export const WEBSITE_ID = `${SITE.url}/#website`;
 
 /* The services exactly as they are named on /services. Google reads these as
-   the catalogue; the names must match the visible headings. */
+   the catalog; the names must match the visible headings. */
 /* The seven service names exactly as /services shows them. Where a detail
    page exists, the Offer points at that URL instead of the hub. */
 const SERVICE_NAMES: Array<[name: string, path: string]> = [
@@ -289,7 +289,7 @@ export function pageGraph({
     name: string;
     description: string;
     genre?: string;
-    /** The client or subject, when it is an organisation we can name. */
+    /** The client or subject, when it is an organization we can name. */
     about?: string;
     locationCreated?: AreaServed;
     image?: string;

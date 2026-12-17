@@ -66,7 +66,7 @@ export default function JobyCasePage() {
         </P>
       </Section>
 
-      <Section heading="How the story travelled">
+      <Section heading="How the story traveled">
         <P>
           Every night we turned that day&apos;s coverage into usable assets: photo selects, recap
           videos and media-ready string-outs that could move immediately across Joby&apos;s
@@ -99,7 +99,7 @@ export default function JobyCasePage() {
         <P>
           Multi-day embeds run on the same footing as{' '}
           <A href="/services/event-video-production">event and brand activation video</A>, and
-          agencies producing this kind of programme can use Illusia as a{' '}
+          agencies producing this kind of program can use Illusia as a{' '}
           <A href="/services/white-label-agency-production">white-label production partner</A>.
         </P>
         <P>

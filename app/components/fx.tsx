@@ -7,7 +7,7 @@
 
    These are presentation-neutral on purpose: every wrapper is a plain block
    that inherits layout from its parent, so dropping one around existing markup
-   animates it without moving it. Nothing here sets colour, size, or spacing.
+   animates it without moving it. Nothing here sets color, size, or spacing.
 
    Smooth scrolling is Lenis rather than GSAP's ScrollSmoother: ScrollSmoother
    transforms a wrapper element, and `position: sticky` (Hero, LogoParallax,

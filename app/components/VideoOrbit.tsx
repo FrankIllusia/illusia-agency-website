@@ -18,7 +18,7 @@ const CARD_RATIO = 16 / 9;      // height as a multiple of width
 const OVERLAP_RATIO = 0.25;     // how far each card tucks under its neighbour
 const HEADROOM_RATIO = 0.17;    // clearance above AND below the row: the top
                                 // absorbs the hover lift, the bottom keeps the
-                                // cards off the frame edge so they sit centred
+                                // cards off the frame edge so they sit centered
 const RAISE_RATIO = 0.11;       // hover lift
 const FILL = 0.94;              // fraction of the container the fan occupies
 const MIN_W = 96;
