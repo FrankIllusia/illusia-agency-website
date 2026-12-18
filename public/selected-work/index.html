@@ -346,6 +346,11 @@ img{display:block;max-width:100%}
 .ent{display:grid;grid-template-columns:1fr 1062px;gap:28px;margin-top:26px;flex:1;align-items:stretch}
 .ent .quad{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px}
 .ent .vert{display:flex;flex-direction:column;justify-content:space-between}
+/* The Enterprise column used to hold one 9:16 film at full column width.
+   Two of them sit side by side instead, which is the only way to fit a second
+   vertical on this slide without a new one (Parker, 2026-12-18). They are
+   smaller than the quad's tiles as a result — that is the trade. */
+.vpair{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:end}
 .ent .vert .tile{width:300px}
 .ent .quad{align-content:end}
 .tile .who{font-size:21px}
@@ -560,7 +565,7 @@ html.mono .covh .covco{color:inherit}
         <ol class="toc">
           <li><a href="#about"><span>02</span><div>Who we are<small>One team, in house · NJ / NYC</small></div></a></li>
           <li><a href="#recent"><span>03</span><div>Some recent work<small>Odyssey · Devil Wears Prada 2 · Ciara · Tyson · Celsius</small></div></a></li>
-          <li><a href="#enterprise"><span>04</span><div>Enterprise<small>Salesforce · Joby · Blade F1 · Expedia · TruNorth</small></div></a></li>
+          <li><a href="#enterprise"><span>04</span><div>Enterprise<small>Salesforce · Joby · Anne Klein · Expedia · TruNorth</small></div></a></li>
           <li><a href="#contact"><span>05</span><div>Let's scope it<small data-from-email>frank@illusiaagency.com</small></div></a></li>
         </ol>
       </div>
@@ -707,7 +712,7 @@ html.mono .covh .covco{color:inherit}
     <div class="pad wide">
       <div class="slate"><span class="wm">Illusia<span data-company-wrap hidden> × <img class="slogo" data-company-logo alt="" hidden><span data-company></span></span></span><span class="tag">Enterprise · <span class="folio">04</span></span></div>
       <div class="ent">
-        <div class="vert"><div class="enttitle"><h2 class="d2">Enterprise.</h2><p class="tag" style="margin-top:14px">Conferences · launches · operations</p></div><div class="tile"><div class="player card sm" id="n3" style="aspect-ratio:9/16">
+        <div class="vert"><div class="enttitle"><h2 class="d2">Enterprise.</h2><p class="tag" style="margin-top:14px">Conferences · launches · operations</p></div><div class="vpair"><div class="tile"><div class="player card sm" id="n3" style="aspect-ratio:9/16">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
           <img class="filmposter" src="/experiential-examples/img/expedia-poster.jpg" alt="" aria-hidden="true"><video id="n3v" playsinline preload="none" poster="/experiential-examples/img/expedia-poster.jpg" src="/experiential-examples/img/expedia-recap.mp4"></video>
           <span class="vcap">Expedia Group · Product launch</span>
@@ -719,7 +724,19 @@ html.mono .covh .covco{color:inherit}
             <span class="vtime">0:00</span>
           </div>
           <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
-        </div><p class="who">Expedia Group</p><p class="what">Product launch</p></div></div>
+        </div><p class="who">Expedia Group</p><p class="what">Product launch</p></div><div class="tile"><div class="player card sm" id="n8" style="aspect-ratio:9/16">
+          <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
+          <img class="filmposter" src="/selected-work/img/anneklein-ss27-poster.jpg" alt="" aria-hidden="true"><video id="n8v" playsinline preload="none" poster="/selected-work/img/anneklein-ss27-poster.jpg" src="/selected-work/img/anneklein-ss27.mp4"></video>
+          <span class="vcap">WHP Global · Anne Klein SS27 social reel</span>
+          <button class="vbig" aria-label="Play WHP Global · Anne Klein SS27 social reel"><span></span></button>
+          <button class="vexp" aria-label="Expand this film"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+          <div class="vbar">
+            <button class="vbtn" data-play aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="vtrack"><i></i></div>
+            <span class="vtime">0:00</span>
+          </div>
+          <p class="filmnote">Watch the film — illusiaagency.com/selected-work</p>
+        </div><p class="who">WHP Global</p><p class="what">Anne Klein SS27 social reel</p></div></div></div>
         <div class="quad"><div class="tile"><div class="player card sm" id="n1" style="aspect-ratio:16/9">
           <a class="filmlink" href="https://illusiaagency.com/selected-work" aria-label="Watch the film at illusiaagency.com"></a>
           <img class="filmposter" src="/experiential-examples/img/salesforce-poster.jpg" alt="" aria-hidden="true"><video id="n1v" playsinline preload="none" poster="/experiential-examples/img/salesforce-poster.jpg" src="/experiential-examples/img/salesforce-adweek.mp4"></video>
